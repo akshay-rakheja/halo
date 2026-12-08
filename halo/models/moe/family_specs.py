@@ -248,6 +248,8 @@ GEMMA4 = MoEFamilySpec(
     supports_fp32_non_ep_params=False,
     # The sibling router passes only pre-weighted (indices, weights), with nothing to re-derive.
     supports_routing_replay=False,
+    # The dense E2B and E4B checkpoints: `gemma4` over a `gemma4_text` tower with `enable_moe_block: false`.
+    synced_dense_towers=("gemma4_text",),
 )
 # The remote-code revisions spell the expert container ``routed_experts`` and the shared expert in the singular.
 GLM4 = MoEFamilySpec(

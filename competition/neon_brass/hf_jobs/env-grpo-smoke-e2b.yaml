@@ -1,0 +1,78 @@
+# Environmental GRPO smoke: Gemma 4 E2B on native_math, 3 steps, one trainer GPU and one vLLM server job.
+# Proves, for E2B: the gemma4 tool-call parser, the stock template under rollout_thinking: false, and the
+# full-weight sync into vLLM (needs the GEMMA4 spec's synced_dense_towers on the work branch, overlaid in the job).
+# Launch: bash competition/neon_brass/hf_jobs/launch_env_grpo_smoke.sh
+# Serve with: vllm serve google/gemma-4-E2B-it --weight-transfer-config '{"backend":"nccl"}' --return-tokens-as-token-ids
+#   --logprobs-mode processed_logprobs --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4
+
+# --- Model ---
+model_name_or_path: google/gemma-4-E2B-it
+attn_implementation: sdpa          # Gemma 4's global layers run head_dim 512, which no FlashAttention kernel takes
+# No chat_template pin: E2B's stock template writes no thought channel with thinking off and reads enable_thinking,
+# which rollout_thinking: false needs. The 26B-derived gemma4-reasoning-effort.jinja would open every turn with a
+# closed channel E2B never writes. The server serves the checkpoint's own template, so the two renders agree.
+rollout_thinking: false
+
+# --- LoRA on the language model's attention (the towers' Gemma4ClippableLinear are excluded by PEFT) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+# --- Environment ---
+environment_type: native_math
+max_turns: 4
+rewards:
+  - source: environment
+environment_kwargs:
+  max_tool_calls_per_turn: 4
+
+# --- Ray workers (the rtx-pro-6000 flavor has 23 vCPUs) ---
+rollout_actor_budget: 16
+
+# --- vLLM server (the job overrides rollout_server_url with the network-group alias) ---
+rollout_server_url: "http://localhost:8000"
+rollout_connection_timeout: 1200.0   # the server job pulls its image and the checkpoint in parallel with ours
+request_timeout: 300.0
+episode_timeout: 900
+
+# --- Rollout generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 1024
+
+# --- Dataset (written by make_math_smoke.py into the mounted overlay) ---
+dataset:
+  - /overlay/data/math_smoke/train.jsonl
+max_prompt_length: null
+
+# --- GRPO objective ---
+num_generations: 4
+use_chunked_grpo_logprobs: true    # Gemma 4's 262k vocabulary
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+
+# --- Training: 1 GPU x 8 episodes (2 prompts x 4) per step ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+max_steps: 3
+learning_rate: 1.0e-05
+lr_scheduler_type: constant
+warmup_steps: 0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: /outputs/env-grpo-smoke-e2b
+save_strategy: "no"
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+log_completions: true
+num_completions_to_print: 2
+report_to: none
