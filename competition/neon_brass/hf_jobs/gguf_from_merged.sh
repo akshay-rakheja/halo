@@ -20,6 +20,8 @@ hf jobs run "$mode" --name "nb-gguf-$NAME" --flavor cpu-upgrade --timeout 90m --
         cd /llama
         pip install -q --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/requirements-convert_hf_to_gguf.txt \
             "huggingface_hub>=0.30" cmake
+        pip install -q -U transformers   # the pinned one predates Gemma 4 (its tokenizer config lists extra special tokens)
+        python3 -c "import transformers, gguf; print(\"transformers\", transformers.__version__)"
         (cmake -B build -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF >/dev/null \
             && cmake --build build --target llama-quantize -j "$(nproc)" >/dev/null && echo "built quantize") &
         build=$!

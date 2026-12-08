@@ -6,10 +6,26 @@ native <|tool_call> blocks can be parsed.
 """
 from __future__ import annotations
 
+import sys
+
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 import gemma4_calls
+
+
+def load_model(model: str):
+    """SDPA where the architecture allows it. Some transformers versions refuse SDPA for Gemma 4's audio tower, which
+    a text-only eval never runs: then SDPA for the text model only, else eager everywhere."""
+    last = None
+    for attn in ("sdpa", {"text_config": "sdpa", "vision_config": "eager", "audio_config": "eager"}, "eager"):
+        try:
+            m = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16, attn_implementation=attn)
+            print(f"[backend_hf] attn_implementation={attn}", file=sys.stderr, flush=True)
+            return m
+        except (ValueError, TypeError, KeyError) as e:
+            last = e
+    raise last
 
 
 class Backend:
@@ -17,7 +33,7 @@ class Backend:
         self.tok = AutoTokenizer.from_pretrained(model)
         self.tok.padding_side = "left"
         device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16, attn_implementation="sdpa")
+        self.model = load_model(model)
         self.model.to(device).eval()
         self.temperature, self.max_new_tokens, self.batch_size = temperature, max_new_tokens, batch_size
 
