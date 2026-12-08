@@ -2,23 +2,30 @@
 
 One episode is one decision of a Neon Brass match: the model reads the game's system prompt and the turn's
 observation, writes a PLAN line and its commands as native tool calls, and the episode ends. Each executed call gets
-one tool message (validated against the decision's state), and the reply is graded by a reward client that replays
-the match from the decision with the reply's commands (the game repo's harness/grpo_env/branch_client.py, driving a
-headless Godot branch server).
+one tool message (validated against the decision's state), and the reply is graded by the branch service
+(../grpo_env/branch_service.py): headless Godot restores the match at the decision, applies the reply through the
+game's own LLM path, plays on, and the reward is
+
+    w_format * format_valid + w_agreement * agreement + w_game * sigmoid((D_reply - D_teacher) / sigma)
+
+(defaults 0.2 / 0.5 / 0.3, sigma 150, horizon 600, takeover 100; set in ``reward_client_kwargs``). One service per
+node owns the Godot processes, so the G replies to one state, spread over actors by the rollout manager's
+round-robin, share one restore.
 
 Dataset rows (make_grpo_rows.py writes them from eval-style items):
 
     {"prompt": [{"role": "user", "content": <observation>}],
-     "nb_system": <the game's system prompt>, "nb_item": <the item as a JSON string>}
+     "nb_system": <the game's system prompt>, "nb_item": <the pool item as a JSON string, its source match inline>}
 
 The trainer hands an environment only a list prompt's last user turn (halo/environments/episodes/messages.py
 task_prompt), so the system prompt travels as a context field, and the training config names both:
 ``context_fields: [nb_system, nb_item]``.
 
-The reward client is a module exposing ``score(item, reply_text, latency_ticks) -> dict`` and
-``reward(scored) -> float``. ``reward_client`` names it by import path; ``reward_client_path`` is put on
-``sys.path`` first (the game repo's harness/grpo_env in a job). The fake client next to this file scores with the
-offline decision scorer, so the environment runs without Godot.
+The reward client is a module named by import path in ``reward_client`` (``reward_client_path`` goes on
+``sys.path`` first; default: ../grpo_env). It exposes ``make_client(**reward_client_kwargs)`` returning an object with
+``score(item, reply, latency_ticks) -> dict`` and ``reward(scored) -> float``, or those two functions itself; ``reply``
+is the assistant message ``{"content", "tool_calls"}``. The fake client next to this file scores with the offline
+decision scorer, so the environment runs without Godot.
 """
 
 from __future__ import annotations
@@ -56,6 +63,7 @@ ITEM_FIELD = "nb_item"
 _SCORED_KEY = "nb_scored"
 _REWARD_KEY = "nb_reward"
 _DEFAULT_TOOLS = _HALO_TASK / "tools.json"
+_GRPO_ENV = Path(__file__).resolve().parent.parent / "grpo_env"
 
 
 def reply_text(content: str, tool_calls: list[dict[str, Any]] | None) -> str:
@@ -85,18 +93,21 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
 
     def __init__(
         self,
-        reward_client: str = "competition.neon_brass.grpo.fake_branch_client",
-        reward_client_path: str | None = None,
+        reward_client: str = "branch_service",
+        reward_client_path: str | None = str(_GRPO_ENV),
+        reward_client_kwargs: dict[str, Any] | None = None,
         reward_range: list[float] | None = None,
         tools_path: str | None = None,
         max_tool_calls_per_turn: int = 12,
         ms_per_token: float = 0.0,
         ms_per_tick: float = 50.0,
         invalid_call_penalty: float = 0.0,
-        max_concurrent_scores: int = 4,
+        max_concurrent_scores: int = 8,
         **kwargs,
     ):
-        """``reward_range`` [lo, hi] maps the client's reward onto the objective's [0, 1] (clipped). ``ms_per_token``
+        """``reward_client_kwargs`` go to the client's ``make_client`` (for the branch service: port, procs, work_dir,
+        horizon, takeover_ticks, sigma, k, w_format, w_agreement, w_game, score_timeout_s).
+        ``reward_range`` [lo, hi] maps the client's reward onto the objective's [0, 1] (clipped). ``ms_per_token``
         prices a reply's sampled tokens as game latency (``latency_ticks = ceil(tokens * ms_per_token / ms_per_tick)``,
         the game's own cost_ticks rule); 0 replays at zero latency. ``invalid_call_penalty`` is charged per call the
         state refuses, under ``reward/invalid_calls``."""
@@ -113,6 +124,7 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
         self.max_tool_calls_per_turn = max_tool_calls_per_turn
         self.reward_client = reward_client
         self.reward_client_path = reward_client_path
+        self.reward_client_kwargs = dict(reward_client_kwargs or {})
         self.reward_range = (float(lo), float(hi))
         self.ms_per_token = ms_per_token
         self.ms_per_tick = ms_per_tick
@@ -188,15 +200,15 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
             trajectory.add_message(Message.tool("ok" if ok else f"error: {why}", call.get("id") or "", name))
         trajectory.info.update({"nb_invalid_calls": invalid, "step_tool_calls": len(calls)})
         tokens = len(ctx.get("token_ids") or [])
-        return item, reply_text(action, calls), math.ceil(tokens * self.ms_per_token / self.ms_per_tick)
+        return item, {"content": action, "tool_calls": calls}, math.ceil(tokens * self.ms_per_token / self.ms_per_tick)
 
     def _score_reply(
-        self, item: dict[str, Any], text: str, latency_ticks: int
+        self, item: dict[str, Any], reply: dict[str, Any], latency_ticks: int
     ) -> tuple[dict, float | None, str | None]:
         """``(scored, reward, error)``; a client failure is returned, not raised, so the episode is marked invalid."""
         try:
             client = self._reward_client()
-            scored = client.score(item, text, latency_ticks)
+            scored = client.score(item, reply, latency_ticks)
             reward = float(client.reward(scored))
             if not math.isfinite(reward):
                 raise ValueError(f"reward() returned {reward}")
@@ -205,7 +217,7 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
             return {}, None, f"reward client: {type(exc).__name__}: {exc}"[:500]
 
     def _close_turn(self, trajectory: Trajectory, turn: tuple, result: tuple) -> StepOutcome:
-        _item, text, latency_ticks = turn
+        _item, reply, latency_ticks = turn
         scored, reward, error = result
         if error is not None:  # a grader outage leaves the episode out of the group baseline
             trajectory.info[EPISODE_INVALID_KEY] = True
@@ -216,7 +228,7 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
                 _SCORED_KEY: scored,
                 _REWARD_KEY: reward,
                 "nb_latency_ticks": latency_ticks,
-                "final_response": text,
+                "final_response": reply_text(reply["content"], reply["tool_calls"]),
             }
         )
         calls = trajectory.info.pop("step_tool_calls", 0)
@@ -242,6 +254,8 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
         for key, value in scored.items():
             if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
                 metrics[f"outcome/{key}"] = float(value)
+        if "restore" in scored:  # a group's first reply restores (advance / replay), the other G-1 should hit the cache
+            metrics["outcome/restore_cache_hit"] = float(scored["restore"] == "cache_hit")
         if trajectory.info.get(COMPLETED_KEY):
             metrics["outcome/invalid_calls"] = float(trajectory.info.get("nb_invalid_calls", 0))
             metrics["outcome/latency_ticks"] = float(trajectory.info.get("nb_latency_ticks", 0))
@@ -255,12 +269,17 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
         return json.loads(raw) if isinstance(raw, str) else dict(raw or {})
 
     def _reward_client(self):
-        """Imported once per actor: the branch client owns a Godot subprocess, which must not cross a pickle."""
+        """Built once per actor (it holds a connection to the node's branch service, started on first use), never
+        pickled."""
         with self._client_lock:
             if self._client is None:
                 if self.reward_client_path and self.reward_client_path not in sys.path:
                     sys.path.insert(0, self.reward_client_path)
                 client = importlib.import_module(self.reward_client)
+                if callable(getattr(client, "make_client", None)):
+                    client = client.make_client(**self.reward_client_kwargs)
+                elif self.reward_client_kwargs:
+                    raise TypeError(f"reward client {self.reward_client!r} takes no reward_client_kwargs")
                 for name in ("score", "reward"):
                     if not callable(getattr(client, name, None)):
                         raise TypeError(f"reward client {self.reward_client!r} has no callable {name}()")

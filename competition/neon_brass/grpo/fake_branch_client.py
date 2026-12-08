@@ -1,6 +1,6 @@
-"""A stand-in for the game repo's harness/grpo_env/branch_client.py, with its contract and no Godot.
+"""A stand-in for the branch service (../grpo_env/branch_service.py), with its contract and no Godot.
 
-score(item, reply_text, latency_ticks) -> dict scores the reply with the offline decision scorer
+score(item, reply, latency_ticks) -> dict scores the reply with the offline decision scorer
 (halo_task/score.py: intent agreement with the reference decision, invalid calls removed first);
 reward(scored) -> float turns that into one number in [0, 1]. The real client replays the match from the decision
 with the reply's commands and scores the outcome; this one lets nb_env run end to end without the game.
@@ -24,8 +24,10 @@ _TOOLS = nb_score.tools_by_name(json.loads((_HALO_TASK / "tools.json").read_text
 LATENCY_PRICE_PER_TICK = 0.005
 
 
-def score(item: dict, reply_text: str, latency_ticks: int) -> dict:
-    scored = nb_score.score_item(item, {"content": reply_text, "tool_calls": None}, _TOOLS)
+def score(item: dict, reply, latency_ticks: int) -> dict:
+    """``reply`` is the assistant message {"content", "tool_calls"} (or its text)."""
+    message = reply if isinstance(reply, dict) else {"content": reply, "tool_calls": None}
+    scored = nb_score.score_item(item, message, _TOOLS)
     return {**scored, "latency_ticks": latency_ticks}
 
 

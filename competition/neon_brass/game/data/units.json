@@ -1,0 +1,18 @@
+{
+ "_doc": "Unit stats per faction. Units: hp/dmg integers; speed in milli-tiles per tick (20 ticks/s); range/vision/radius/splash in milli-tiles; *_ticks in sim ticks; pct values are percent. armor is flat damage reduction (min 1 damage). Ids and roles are fixed by docs/spec.md section 3; display names are ours.",
+ "worker": {
+  "role": "gather, build",
+  "hackers": {"name": "Tinker", "hp": 40, "armor": 0, "speed": 135, "vision": 6000, "radius": 300, "pop": 1, "cost": 45, "train_ticks": 220, "carry": 8, "gather_ticks": 120, "dmg": 0, "range": 0, "cooldown": 0},
+  "suits": {"name": "Clerk-Unit", "hp": 50, "armor": 0, "speed": 120, "vision": 6000, "radius": 300, "pop": 1, "cost": 55, "train_ticks": 260, "carry": 10, "gather_ticks": 120, "dmg": 0, "range": 0, "cooldown": 0}
+ },
+ "infantry": {
+  "role": "cheap ranged",
+  "hackers": {"name": "Cutout", "hp": 50, "armor": 0, "speed": 150, "vision": 7500, "radius": 320, "pop": 1, "cost": 44, "train_ticks": 180, "dmg": 6, "range": 5000, "cooldown": 15, "projectile_ticks": 0, "ability": "hijack", "ability_range": 5000, "ability_cooldown": 1200, "ability_player_cooldown": 900},
+  "suits": {"name": "Enforcer", "hp": 105, "armor": 1, "speed": 115, "vision": 7500, "radius": 340, "pop": 2, "cost": 85, "train_ticks": 330, "dmg": 11, "range": 5000, "cooldown": 18, "projectile_ticks": 0}
+ },
+ "tank": {
+  "role": "heavy, splash",
+  "hackers": {"name": "Rattletrap", "hp": 220, "armor": 1, "speed": 130, "vision": 8000, "radius": 500, "pop": 3, "cost": 145, "train_ticks": 400, "dmg": 22, "range": 5000, "cooldown": 40, "projectile_ticks": 5, "splash": 800, "splash_pct": 30, "building_pct": 150, "slow_pct": 40, "slow_ticks": 40},
+  "suits": {"name": "Brassback", "hp": 420, "armor": 1, "speed": 85, "vision": 8000, "radius": 550, "pop": 3, "cost": 210, "train_ticks": 650, "dmg": 30, "range": 5500, "cooldown": 50, "projectile_ticks": 6, "splash": 900, "splash_pct": 30, "building_pct": 150}
+ }
+}

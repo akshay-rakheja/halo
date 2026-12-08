@@ -1,15 +1,14 @@
-# DRAFT, not yet run. Environmental GRPO of the SFT'd Gemma 4 E2B on Neon Brass decisions.
-# One episode = one decision: a PLAN line and up to 12 native tool calls, one tool message per call, done; graded by the
-# game repo's branch client (headless Godot replays the match from the decision with the reply's commands).
+# Environmental GRPO of the SFT'd Gemma 4 E2B on Neon Brass decisions, 50 steps.
+# One episode = one decision: a PLAN line and up to 12 native tool calls, one tool message per call, done; graded by
+# the branch service (competition/neon_brass/grpo_env): headless Godot restores the match at the decision, applies the
+# reply through the game's own LLM path, plays 600 ticks on, and the reward is
+#   0.2 * format_valid + 0.5 * agreement + 0.3 * sigmoid((D_reply - D_teacher) / 150)
+# The service starts on the trainer node at launch (verify_backend), downloads Godot 4.7.2 Linux and imports the game.
 #
-# HF Jobs: one vLLM server job (rtx-pro-6000, --gpu-memory-utilization 0.7, flags as in
-# competition/neon_brass/hf_jobs/env-grpo-smoke-e2b.yaml) and one trainer job (rtx-pro-6000) in a network group. The
-# trainer job also carries the game: a git archive of the game repo's game/ and harness/ mounted as one tarball, and
-# Godot 4.7.2 Linux headless downloaded in the job command (see competition/neon_brass/grpo/README.md).
-#   torchrun --nproc_per_node=1 competition/neon_brass/grpo/train_nb_env.py competition/neon_brass/grpo/env-grpo-nb-e2b.yaml \
-#       --rollout_server_url="http://${HF_NETWORK_GROUP_PREFIX}vllm:8000"
+# HF Jobs: a vLLM server job and a trainer job (both rtx-pro-6000) in a network group:
+#   MODEL=akshayrakheja/neon-brass-gemma4-e2b-sft-v1-merged bash competition/neon_brass/hf_jobs/launch_env_grpo_nb.sh
 
-# --- Model: the SFT v1 checkpoint, merged (a LoRA adapter cannot be served for the sync) ---
+# --- Model: the SFT v1 checkpoint, merged (merge_sft_adapter.sh; a LoRA adapter cannot be served for the sync) ---
 model_name_or_path: akshayrakheja/neon-brass-gemma4-e2b-sft-v1-merged
 attn_implementation: sdpa
 rollout_thinking: false            # E2B's stock template reads enable_thinking; no chat_template pin (see the smoke)
@@ -27,22 +26,31 @@ rewards:
   - source: environment
 environment_kwargs:
   max_tool_calls_per_turn: 12
-  reward_client: branch_client
-  reward_client_path: /tmp/game/harness/grpo_env
-  reward_range: [0.0, 1.0]         # set to the branch client's reward range once it is fixed
-  ms_per_token: 0.0                # 0 replays at zero latency; the game's fast mode charges ceil(ms / 50) ticks
-  invalid_call_penalty: 0.05
-  max_concurrent_scores: 1         # one Godot replay per actor at a time; rollout_actor_budget bounds the total
+  reward_client_kwargs:            # the branch service (grpo_env/branch_service.py ServiceConfig)
+    procs: 10                      # Godot processes; a group's 8 replies + baseline go to one (one restore per group)
+    work_dir: /tmp/nb_branch       # Godot binary, import copy, sources, logs (service_8765.log, logs/godot_*.log)
+    horizon: 600
+    takeover_ticks: 100
+    sigma: 150.0
+    k: 1
+    w_format: 0.2                  # parsed_ok * accepted_frac (the sim's accept/reject)
+    w_agreement: 0.5               # intent F1 vs the teacher (halo_task/score.py, the eval metric)
+    w_game: 0.3                    # sigmoid((D_reply - D_teacher) / sigma)
+    score_timeout_s: 600
+  reward_range: [0.0, 1.0]         # the weights sum to 1, so the reward is already in [0, 1]
+  ms_per_token: 0.0                # 0 replays at zero latency (the teacher baseline uses the same latency)
+  invalid_call_penalty: 0.0        # format_valid already prices refused calls
+  max_concurrent_scores: 8         # per actor; the service queues per Godot process
 context_fields: [nb_system, nb_item]
 
-# --- Ray workers: the rtx-pro-6000 flavor has 23 vCPUs (nproc reports the host's 192) ---
+# --- Ray workers: the rtx-pro-6000 flavor has 23 vCPUs (nproc reports the host's 192); 10 go to Godot ---
 rollout_actor_budget: 16
 
 # --- vLLM server ---
 rollout_server_url: "http://localhost:8000"
 rollout_connection_timeout: 1200.0
 request_timeout: 120.0
-episode_timeout: 600
+episode_timeout: 900               # generation + a score queued behind other groups on its Godot process
 
 # --- Rollout generation ---
 rollout_temperature: 1.0
@@ -77,8 +85,8 @@ num_generations_eval: 1
 per_device_train_batch_size: 8
 per_device_eval_batch_size: 8
 gradient_accumulation_steps: 16    # 8 x 16 = 128 episodes per step, divisible by G
-max_steps: 150
-learning_rate: 2.0e-06
+max_steps: 50
+learning_rate: 5.0e-06             # Halo's LoRA GRPO examples run 3e-6 over 300 steps; 50 steps get a little more
 lr_scheduler_type: cosine
 warmup_steps: 5
 gradient_checkpointing_kwargs:

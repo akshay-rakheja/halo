@@ -1,0 +1,283 @@
+{
+ "tick": 4000,
+ "clock": "03:20",
+ "you": 0,
+ "faction": "hackers",
+ "map": {
+  "name": "district_one",
+  "w": 64,
+  "h": 64
+ },
+ "resources": {
+  "brass": 420,
+  "pop": 16,
+  "pop_cap": 40
+ },
+ "last_decision": {
+  "cost_ticks": 14,
+  "cost_ms": 690,
+  "thinking_tokens": 120
+ },
+ "own": {
+  "hq": {
+   "id": 3,
+   "x": 8,
+   "y": 8,
+   "hp": 1500,
+   "max_hp": 1500,
+   "queue": [
+    "worker"
+   ]
+  },
+  "buildings": [
+   {
+    "id": 9,
+    "type": "barracks",
+    "x": 13,
+    "y": 11,
+    "hp": 400,
+    "max_hp": 400,
+    "done": true,
+    "queue": [],
+    "rally": {
+     "x": 14,
+     "y": 13
+    }
+   }
+  ],
+  "units": [
+   {
+    "id": 10,
+    "type": "worker",
+    "x": 11,
+    "y": 6,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "target": 55,
+    "carrying": 5,
+    "orders": "gather"
+   },
+   {
+    "id": 11,
+    "type": "worker",
+    "x": 11.5,
+    "y": 6.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "target": 55,
+    "carrying": 5,
+    "orders": "gather"
+   },
+   {
+    "id": 12,
+    "type": "worker",
+    "x": 6,
+    "y": 12,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "target": 56,
+    "carrying": 5,
+    "orders": "gather"
+   },
+   {
+    "id": 13,
+    "type": "worker",
+    "x": 6.5,
+    "y": 12.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "target": 56,
+    "carrying": 5,
+    "orders": "gather"
+   },
+   {
+    "id": 20,
+    "type": "worker",
+    "x": 12,
+    "y": 13,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "target": 57,
+    "carrying": 5,
+    "orders": "gather"
+   },
+   {
+    "id": 21,
+    "type": "worker",
+    "x": 10,
+    "y": 8,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "target": 55,
+    "carrying": 8,
+    "orders": "gather"
+   },
+   {
+    "id": 22,
+    "type": "worker",
+    "x": 9,
+    "y": 9,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   },
+   {
+    "id": 23,
+    "type": "worker",
+    "x": 8,
+    "y": 11,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "target": 56,
+    "carrying": 5,
+    "orders": "gather"
+   },
+   {
+    "id": 30,
+    "type": "infantry",
+    "x": 13.0,
+    "y": 10.0,
+    "hp": 45,
+    "max_hp": 45,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   },
+   {
+    "id": 31,
+    "type": "infantry",
+    "x": 13.5,
+    "y": 10.0,
+    "hp": 45,
+    "max_hp": 45,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   },
+   {
+    "id": 32,
+    "type": "infantry",
+    "x": 14.0,
+    "y": 10.0,
+    "hp": 45,
+    "max_hp": 45,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   },
+   {
+    "id": 33,
+    "type": "infantry",
+    "x": 14.5,
+    "y": 10.0,
+    "hp": 45,
+    "max_hp": 45,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   }
+  ]
+ },
+ "visible_enemies": [
+  {
+   "id": 90,
+   "type": "infantry",
+   "x": 12.0,
+   "y": 12.0,
+   "hp": 45,
+   "max_hp": 45,
+   "owner": 1
+  },
+  {
+   "id": 91,
+   "type": "worker",
+   "x": 14.0,
+   "y": 11.0,
+   "hp": 40,
+   "max_hp": 40,
+   "owner": 1
+  },
+  {
+   "id": 92,
+   "type": "tank",
+   "x": 13.0,
+   "y": 13.0,
+   "hp": 200,
+   "max_hp": 200,
+   "owner": 1
+  }
+ ],
+ "visible_resources": [
+  {
+   "id": 55,
+   "type": "brass_node",
+   "x": 12,
+   "y": 5,
+   "amount": 3000
+  },
+  {
+   "id": 56,
+   "type": "brass_node",
+   "x": 5,
+   "y": 13,
+   "amount": 3000
+  },
+  {
+   "id": 57,
+   "type": "brass_node",
+   "x": 14,
+   "y": 14,
+   "amount": 3000
+  }
+ ],
+ "known_enemy_buildings": [
+  {
+   "id": 70,
+   "type": "hq",
+   "x": 55,
+   "y": 55,
+   "last_seen_tick": 900
+  }
+ ],
+ "summary": {
+  "own_army_supply": 8,
+  "idle_workers": [
+   22
+  ],
+  "idle_buildings": [
+   9
+  ],
+  "threats_near_hq": 3
+ },
+ "available": {
+  "train": {
+   "3": [
+    "worker"
+   ],
+   "9": [
+    "infantry"
+   ]
+  },
+  "build": [
+   "barracks",
+   "factory"
+  ]
+ },
+ "events": [
+  "barracks 9 finished"
+ ]
+}

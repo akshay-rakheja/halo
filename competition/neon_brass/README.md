@@ -10,6 +10,7 @@ Code that turns Neon Brass game traces into Halo training rows, and the offline 
 | `template_parity.py` | Diffs the HF chat template render against llama-server's render of the GGUF the game plays. |
 | `halo_task/items.py` | Builds eval items from held-out games (`build`) and draws fresh items from the held-out pool (`generate`). |
 | `halo_task/score.py` | Parses a reply in the formats the game accepts, validates each call against the schema and the state, and scores intent agreement with the reference decision. |
+| `grpo/`, `grpo_env/`, `game/` | Environmental GRPO: the decision environment and its config (`grpo/README.md`), the branch reward service, and the headless game it runs (the five folders of the game the branch server needs). |
 | `halo_task/eval.py` | The eval command. `--backend hf` uses transformers bf16; `--backend openai` uses any OpenAI-compatible server. |
 
 ```bash

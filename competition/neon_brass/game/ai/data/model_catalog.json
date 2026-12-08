@@ -1,0 +1,432 @@
+{
+ "version": 1,
+ "verified": "2026-12-06: Ollama tags checked against registry.ollama.ai manifests; HF files/sizes checked via the Hub API.",
+ "default": "qwen3-1.7b",
+ "models": [
+  {
+   "id": "qwen2.5-7b-instruct",
+   "display_name": "Qwen2.5 7B Instruct (Q4_K_M)",
+   "family": "qwen2.5",
+   "params": "7.6B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 4.68,
+   "ram_gb": 9,
+   "native_tools_ollama": true,
+   "thinking": false,
+   "license": "Apache-2.0",
+   "ollama": "qwen2.5:7b-instruct",
+   "hf": {
+    "repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+    "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "files": [
+     "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+     "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf"
+    ],
+    "size_bytes": 4683073632
+   },
+   "notes": "Strong tool caller but slow locally (3.5-4.4 s per lite decision on an M-series Mac); 2 wins in 4 vs scripted:easy. Split GGUF: llama-server loads part 1 and finds part 2."
+  },
+  {
+   "id": "qwen2.5-3b-instruct",
+   "display_name": "Qwen2.5 3B Instruct (Q4_K_M)",
+   "family": "qwen2.5",
+   "params": "3.1B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 2.1,
+   "ram_gb": 5,
+   "native_tools_ollama": true,
+   "thinking": false,
+   "license": "Qwen Research License",
+   "ollama": "qwen2.5:3b-instruct",
+   "hf": {
+    "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+    "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+    "files": [
+     "qwen2.5-3b-instruct-q4_k_m.gguf"
+    ],
+    "size_bytes": 2104932768
+   },
+   "notes": "Fast; decent tool calls."
+  },
+  {
+   "id": "qwen3-1.7b",
+   "display_name": "Qwen3 1.7B (default)",
+   "family": "qwen3",
+   "params": "1.7B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 1.83,
+   "ram_gb": 5,
+   "native_tools_ollama": true,
+   "thinking": true,
+   "license": "Apache-2.0",
+   "ollama": "qwen3:1.7b",
+   "hf": {
+    "repo": "Qwen/Qwen3-1.7B-GGUF",
+    "file": "Qwen3-1.7B-Q8_0.gguf",
+    "files": [
+     "Qwen3-1.7B-Q8_0.gguf"
+    ],
+    "size_bytes": 1834426016
+   },
+   "notes": "DEFAULT. Fastest model that wins: about 1.1 s per lite decision with thinking off, and it won 5 of 6 benchmark games against scripted:easy (see docs/ai.md).",
+   "recommended": true
+  },
+  {
+   "id": "qwen3-4b",
+   "display_name": "Qwen3 4B (Q4_K_M, thinking)",
+   "family": "qwen3",
+   "params": "4B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 2.5,
+   "ram_gb": 5,
+   "native_tools_ollama": true,
+   "thinking": true,
+   "license": "Apache-2.0",
+   "ollama": "qwen3:4b",
+   "hf": {
+    "repo": "Qwen/Qwen3-4B-GGUF",
+    "file": "Qwen3-4B-Q4_K_M.gguf",
+    "files": [
+     "Qwen3-4B-Q4_K_M.gguf"
+    ],
+    "size_bytes": 2497280256
+   },
+   "notes": "The Ollama qwen3:4b tag is the Qwen3 *Thinking* build: it ignores think=false, reasons in the content and hits the 384-token lite cap (16-18 s, no commands). Use qwen3-4b-instruct-2507 or qwen3-1.7b instead."
+  },
+  {
+   "id": "qwen3-4b-instruct-2507",
+   "display_name": "Qwen3 4B Instruct 2507 (Q4_K_M)",
+   "family": "qwen3",
+   "params": "4B",
+   "backends": [
+    "llama_server"
+   ],
+   "size_gb": 2.5,
+   "ram_gb": 5,
+   "native_tools_ollama": true,
+   "thinking": false,
+   "license": "Apache-2.0",
+   "hf": {
+    "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "files": [
+     "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+    ],
+    "size_bytes": 2497281120
+   },
+   "notes": "Non-thinking variant (llama-server/MLX)."
+  },
+  {
+   "id": "qwen3.5-0.8b",
+   "display_name": "Qwen3.5 0.8B (Q4_K_M)",
+   "family": "qwen3.5",
+   "params": "0.8B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 0.53,
+   "ram_gb": 4,
+   "native_tools_ollama": null,
+   "thinking": true,
+   "license": "Apache-2.0",
+   "ollama": "qwen3.5:0.8b",
+   "hf": {
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "files": [
+     "Qwen3.5-0.8B-Q4_K_M.gguf"
+    ],
+    "size_bytes": 532517120
+   },
+   "notes": "Smallest; for high-throughput data collection. Tool/thinking support is probed at runtime (/api/show)."
+  },
+  {
+   "id": "qwen3.5-2b",
+   "display_name": "Qwen3.5 2B (Q4_K_M)",
+   "family": "qwen3.5",
+   "params": "2B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 1.28,
+   "ram_gb": 4,
+   "native_tools_ollama": null,
+   "thinking": true,
+   "license": "Apache-2.0",
+   "ollama": "qwen3.5:2b",
+   "hf": {
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "file": "Qwen3.5-2B-Q4_K_M.gguf",
+    "files": [
+     "Qwen3.5-2B-Q4_K_M.gguf"
+    ],
+    "size_bytes": 1280835840
+   },
+   "notes": "Tool/thinking support is probed at runtime (/api/show)."
+  },
+  {
+   "id": "qwen3.5-4b",
+   "display_name": "Qwen3.5 4B (Q4_K_M)",
+   "family": "qwen3.5",
+   "params": "4B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 2.74,
+   "ram_gb": 6,
+   "native_tools_ollama": null,
+   "thinking": true,
+   "license": "Apache-2.0",
+   "ollama": "qwen3.5:4b",
+   "hf": {
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "file": "Qwen3.5-4B-Q4_K_M.gguf",
+    "files": [
+     "Qwen3.5-4B-Q4_K_M.gguf"
+    ],
+    "size_bytes": 2740937888
+   },
+   "notes": "Tool/thinking support is probed at runtime (/api/show)."
+  },
+  {
+   "id": "qwen3.5-9b",
+   "display_name": "Qwen3.5 9B (Q4_K_M)",
+   "family": "qwen3.5",
+   "params": "9B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 5.68,
+   "ram_gb": 10,
+   "native_tools_ollama": null,
+   "thinking": true,
+   "license": "Apache-2.0",
+   "ollama": "qwen3.5:9b",
+   "hf": {
+    "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "file": "Qwen3.5-9B-Q4_K_M.gguf",
+    "files": [
+     "Qwen3.5-9B-Q4_K_M.gguf"
+    ],
+    "size_bytes": 5680522464
+   },
+   "notes": "Strongest local option that fits 16 GB. Tool/thinking support is probed at runtime (/api/show)."
+  },
+  {
+   "id": "gemma3-1b",
+   "display_name": "Gemma 3 1B IT (Q4_K_M)",
+   "family": "gemma3",
+   "params": "1B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 0.81,
+   "ram_gb": 4,
+   "native_tools_ollama": false,
+   "thinking": false,
+   "license": "Gemma Terms of Use",
+   "ollama": "gemma3:1b",
+   "hf": {
+    "repo": "ggml-org/gemma-3-1b-it-GGUF",
+    "file": "gemma-3-1b-it-Q4_K_M.gguf",
+    "files": [
+     "gemma-3-1b-it-Q4_K_M.gguf"
+    ],
+    "size_bytes": 806058240
+   },
+   "notes": "No native tools in Ollama: uses the <tool_call> text protocol. Very fast (0.5 s) but too passive: lost to scripted:easy."
+  },
+  {
+   "id": "gemma3-4b",
+   "display_name": "Gemma 3 4B IT (Q4_K_M)",
+   "family": "gemma3",
+   "params": "4B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 2.49,
+   "ram_gb": 5,
+   "native_tools_ollama": false,
+   "thinking": false,
+   "license": "Gemma Terms of Use",
+   "ollama": "gemma3:4b",
+   "hf": {
+    "repo": "ggml-org/gemma-3-4b-it-GGUF",
+    "file": "gemma-3-4b-it-Q4_K_M.gguf",
+    "files": [
+     "gemma-3-4b-it-Q4_K_M.gguf"
+    ],
+    "size_bytes": 2489757856
+   },
+   "notes": "No native tools in Ollama: uses the <tool_call> text protocol. Won its lite benchmark game vs scripted:easy at about 4.4 s per decision."
+  },
+  {
+   "id": "gemma4-e2b",
+   "display_name": "Gemma 4 E2B IT (Q4_K_M)",
+   "family": "gemma4",
+   "params": "E2B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 3.11,
+   "ram_gb": 6,
+   "native_tools_ollama": null,
+   "thinking": true,
+   "license": "Gemma Terms of Use",
+   "ollama": "gemma4:e2b",
+   "hf": {
+    "repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "file": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "files": [
+     "gemma-4-E2B-it-Q4_K_M.gguf"
+    ],
+    "size_bytes": 3106738272
+   },
+   "notes": "Tool/thinking support is probed at runtime (/api/show)."
+  },
+  {
+   "id": "gemma4-e4b",
+   "display_name": "Gemma 4 E4B IT (Q4_K_M)",
+   "family": "gemma4",
+   "params": "E4B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 4.98,
+   "ram_gb": 9,
+   "native_tools_ollama": null,
+   "thinking": true,
+   "license": "Gemma Terms of Use",
+   "ollama": "gemma4:e4b",
+   "hf": {
+    "repo": "unsloth/gemma-4-E4B-it-GGUF",
+    "file": "gemma-4-E4B-it-Q4_K_M.gguf",
+    "files": [
+     "gemma-4-E4B-it-Q4_K_M.gguf"
+    ],
+    "size_bytes": 4977171584
+   },
+   "notes": "Tool/thinking support is probed at runtime (/api/show)."
+  },
+  {
+   "id": "llama3.2-1b",
+   "display_name": "Llama 3.2 1B Instruct (Q4_K_M)",
+   "family": "llama3.2",
+   "params": "1.2B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 0.81,
+   "ram_gb": 4,
+   "native_tools_ollama": true,
+   "thinking": false,
+   "license": "Llama 3.2 Community License",
+   "ollama": "llama3.2:1b",
+   "hf": {
+    "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+    "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+    "files": [
+     "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+    ],
+    "size_bytes": 807694464
+   }
+  },
+  {
+   "id": "llama3.2-3b",
+   "display_name": "Llama 3.2 3B Instruct (Q4_K_M)",
+   "family": "llama3.2",
+   "params": "3.2B",
+   "backends": [
+    "ollama",
+    "llama_server"
+   ],
+   "size_gb": 2.02,
+   "ram_gb": 5,
+   "native_tools_ollama": true,
+   "thinking": false,
+   "license": "Llama 3.2 Community License",
+   "ollama": "llama3.2:3b",
+   "hf": {
+    "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+    "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "files": [
+     "Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+    ],
+    "size_bytes": 2019377696
+   }
+  },
+  {
+   "id": "neon-brass-gemma4-e2b-ft",
+   "display_name": "Neon Brass Commander E2B (Gemma 4 fine-tune) [TODO]",
+   "family": "gemma4",
+   "params": "E2B",
+   "backends": [
+    "llama_server"
+   ],
+   "size_gb": 3.35,
+   "ram_gb": 6,
+   "native_tools_ollama": null,
+   "thinking": false,
+   "license": "Gemma Terms of Use",
+   "hf": {
+    "repo": "TODO-neon-brass/neon-brass-gemma4-e2b-ft-GGUF",
+    "file": "neon-brass-gemma4-e2b-ft-Q4_0.gguf",
+    "files": [
+     "neon-brass-gemma4-e2b-ft-Q4_0.gguf"
+    ],
+    "size_bytes": 3349516256
+   },
+   "notes": "TODO: not published yet. A derivative of google/gemma-4-E2B-it under the Gemma Terms of Use, post-trained with Halo (https://github.com/whitecircle/halo) on Neon Brass traces for the White Circle Halo competition. Plays as a q4_0 GGUF; the judged model is the bf16 HF checkpoint.",
+   "fine_tuned": true,
+   "placeholder": true,
+   "base_model": "gemma4-e2b"
+  },
+  {
+   "id": "neon-brass-qwen3-1.7b-ft",
+   "display_name": "Neon Brass Commander 1.7B (Qwen3 fine-tune) [TODO]",
+   "family": "qwen3",
+   "params": "1.7B",
+   "backends": [
+    "llama_server"
+   ],
+   "size_gb": 1.83,
+   "ram_gb": 5,
+   "native_tools_ollama": true,
+   "thinking": true,
+   "license": "TBD (derivative of Qwen3, Apache-2.0)",
+   "hf": {
+    "repo": "TODO-neon-brass/neon-brass-qwen3-1.7b-GGUF",
+    "file": "neon-brass-qwen3-1.7b-Q8_0.gguf",
+    "files": [
+     "neon-brass-qwen3-1.7b-Q8_0.gguf"
+    ],
+    "size_bytes": 1834426016
+   },
+   "notes": "TODO: not published yet. Will be trained from HALO traces.",
+   "fine_tuned": true,
+   "placeholder": true,
+   "base_model": "qwen3-1.7b"
+  }
+ ]
+}
