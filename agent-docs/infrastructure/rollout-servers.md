@@ -580,11 +580,12 @@ model load and the server preflights:
     layout the EP layer's gather emits, and the engine's loader drops the stock tree's fused tensors under module names
     with no error; `use_grouped_gemm: true` (the torchrun default) installs the EP layers.
   - A dense checkpoint under a spelling a MoE family claims: `lfm2_vl` over `lfm2`, `mistral3` over `mistral` for
-    Mistral Small 3.x, `gemma4` with `enable_moe_block: false`. `reject_unsyncable_config` refuses it off the config,
-    before the load, as no weight sync into its composite class has been validated and no `use_grouped_gemm` remedy
-    applies, so train it offline. `mistral3` over `ministral3` is the exception: a full-weight sync takes it
-    (`synced_dense_towers` on the family spec) and `rollout_adapter_sync` refuses it
-    ([Dense mistral3 towers](#dense-mistral3-towers)).
+    Mistral Small 3.x, a bare dense `gemma4_text`. `reject_unsyncable_config` refuses it off the config,
+    before the load, as no weight sync into its class has been validated and no `use_grouped_gemm` remedy
+    applies, so train it offline. `mistral3` over `ministral3` and `gemma4` over a dense `gemma4_text` (E2B, E4B) are
+    the exceptions: a full-weight sync takes them (`synced_dense_towers` on the family spec) and
+    `rollout_adapter_sync` refuses them ([Dense mistral3 towers](#dense-mistral3-towers),
+    [Dense Gemma 4](#dense-gemma-4)).
   - Any MoE with no family spec, read off the config's routed-expert count. SGLang's loaders drop its fused experts
     with a `200`, vLLM's take them only where the checkpoint spells `gate_proj`/`up_proj` and drop `w1`/`w3` names, and
     no sync into one has run. Train it offline, or [add the family](../models/adding-a-model.md).
@@ -700,7 +701,7 @@ family spec ([construction gates](#construction-gates)); Inkling 2 runs on vLLM 
 alone. A MoE with no family spec is refused on both. These sync on both, expert distribution included:
 
 - dense families, but no dense checkpoint under a MoE family's spelling other than
-  [Ministral 3](#dense-mistral3-towers)
+  [Ministral 3](#dense-mistral3-towers) and [Gemma 4 E2B and E4B](#dense-gemma-4) (vLLM run, SGLang not)
 - GptOss, Qwen3 MoE, Qwen3.5/3.6 MoE, GLM-4 MoE Lite, Gemma 4, Ling 2.0 and LFM-2 MoE
 - GLM-5 Next ([RL weight sync](../models/glm5-next.md#rl-weight-sync))
 - Qwen3.8-Flash-Next ([RL weight sync](../models/qwen4_exp.md#rl-weight-sync)), on SGLang only through an image
@@ -745,6 +746,16 @@ Five SGLang 0.5.22 loader facts shape its image and client:
   `/flush_cache` clear the processor's preprocess cache after the weights land, raise `AttributeError` and answer
   `500`. The image makes the wrapper return the processor it selects (a port of sgl-project/sglang#45868) and reports
   `llava_selected_processor`, which `REQUIRED_PATCHES` names for `mistral3`.
+
+#### Dense Gemma 4
+
+Gemma 4 E2B and E4B (`gemma4` over a dense `gemma4_text` tower, `enable_moe_block: false`) take the full-weight sync.
+`tests/gpu/trainers/grpo/test_weight_push_exact.py --family gemma4` with and without `--reach` passed on vLLM 0.32.0
+(E2B, one RTX PRO 6000 server, two RTX PRO 6000 trainer ranks): every forwarded name group reached the served model,
+the per-layer embedding and projections included, and after a real step the server's mean gap to the trainer fell
+from 2.66 nats stale to 0.024. No SGLang row has run. Serve with room for the push's staging copy of the largest
+tensor: the per-layer embedding is 4.4 GiB, which a server at vLLM's default `--gpu-memory-utilization 0.9` on a
+96 GB card could not allocate.
 
 #### Dense mistral3 towers
 
