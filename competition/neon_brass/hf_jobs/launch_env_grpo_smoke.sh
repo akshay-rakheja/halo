@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Env-GRPO smoke of Gemma 4 E2B on HF Jobs: a vLLM server job and a trainer job in one network group.
-#   HF_TOKEN must be exported (never echoed). Optional: VLLM_FLAVOR, TRAIN_FLAVOR, GROUP, BUCKET, DRY_RUN=1.
+#   HF_TOKEN must be exported (never echoed). Optional: VLLM_FLAVOR, TRAIN_FLAVOR, GROUP, BUCKET, DRY_RUN=1,
+#   SKIP_VLLM=1 (with GROUP set to a group whose server is up: relaunch the trainer alone).
 #   bash competition/neon_brass/hf_jobs/launch_env_grpo_smoke.sh
 set -euo pipefail
 : "${HF_TOKEN:?export HF_TOKEN first}"
@@ -19,7 +20,7 @@ mode=--detach
 overlay="${OVERLAY:-$(mktemp -d)/overlay}"
 bash "$(dirname "$0")/stage_overlay.sh" "$overlay"
 
-hf jobs run "$mode" \
+[ "${SKIP_VLLM:-0}" = 1 ] || hf jobs run "$mode" \
     --name "$GROUP-vllm" --flavor "$VLLM_FLAVOR" --timeout 75m \
     --network-group "$GROUP" --network-alias vllm \
     -e VLLM_SERVER_DEV_MODE=1 -e VLLM_ENFORCE_STRICT_TOOL_CALLING=0 \
@@ -40,7 +41,7 @@ hf jobs run "$mode" \
     -v "$overlay:/overlay:ro" \
     -v "hf://buckets/$BUCKET:/outputs" \
     "$TRAIN_IMAGE" -- \
-    bash -lc 'bash /overlay/src/competition/neon_brass/hf_jobs/job_entry.sh \
+    bash -lc 'bash /overlay/job_entry.sh \
         torchrun --nproc_per_node=1 scripts/training/grpo/environmental.py \
         competition/neon_brass/hf_jobs/env-grpo-smoke-e2b.yaml \
         --rollout_server_url="http://${HF_NETWORK_GROUP_PREFIX}vllm:8000"'
