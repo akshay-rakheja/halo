@@ -2,6 +2,7 @@
 # Env-GRPO of Gemma 4 E2B on Neon Brass decisions on HF Jobs: a vLLM server job and a trainer job in one network group.
 # The trainer job runs the Neon Brass env CPU tests, then train_nb_env.py; at launch the env starts the branch service
 # on the trainer node (Godot 4.7.2 Linux is downloaded into /tmp/nb_branch, the game imported, 10 Godot processes).
+# When the trainer exits it copies the service logs next to the checkpoints and cancels the vLLM job.
 #   HF_TOKEN must be exported (never echoed). MODEL: the merged SFT checkpoint (full weights, private repo is fine).
 #   Optional: CONFIG, MAX_STEPS, TIMEOUT, GROUP, BUCKET, DRY_RUN=1, SKIP_VLLM=1 (with GROUP of a live server).
 #   MODEL=akshayrakheja/neon-brass-gemma4-e2b-sft-v1-merged MAX_STEPS=50 bash competition/neon_brass/hf_jobs/launch_env_grpo_nb.sh
@@ -46,4 +47,5 @@ hf jobs run "$mode" \
         torchrun --nproc_per_node=1 competition/neon_brass/grpo/train_nb_env.py $CONFIG \
             --model_name_or_path=$MODEL --max_steps=$MAX_STEPS --output_dir=$OUTPUT_DIR \
             --rollout_server_url=http://\${HF_NETWORK_GROUP_PREFIX}vllm:8000;
-        rc=\$?; cp -r /tmp/nb_branch/service_8765.log /tmp/nb_branch/logs $OUTPUT_DIR/ 2>/dev/null; exit \$rc'"
+        rc=\$?; cp -r /tmp/nb_branch/service_8765.log /tmp/nb_branch/logs $OUTPUT_DIR/ 2>/dev/null;
+        python competition/neon_brass/hf_jobs/cancel_job.py $GROUP-vllm; exit \$rc'"
