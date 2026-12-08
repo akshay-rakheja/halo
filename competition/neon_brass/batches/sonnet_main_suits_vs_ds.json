@@ -1,0 +1,56 @@
+{
+ "batch_id": "sonnet_main_suits_vs_ds",
+ "_doc": "PAID (~$5 + ~$1 Nebius): main run, 10 matches, Sonnet 5.5 via OpenRouter as Suits vs DeepSeek V4 Pro on Nebius (thinking off), seeds 2200-2209.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 2200,
+  "count": 10
+ },
+ "factions": [
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "sonnet_suits_vs_dsv4pro",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "anthropic/claude-sonnet-5.5",
+    "max_tokens": 16000,
+    "max_think_ms": 30000,
+    "advisor_pick": false,
+    "plan": true
+   },
+   "p1": {
+    "type": "remote_api",
+    "provider": "openai",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "api_key_env": "NEBIUS_API_KEY",
+    "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "max_think_ms": 30000,
+    "max_tokens": 768,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12,
+    "chat_template_kwargs": {
+     "thinking": false,
+     "enable_thinking": false
+    }
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "https://openrouter.ai/api/v1": 4,
+  "https://api.tokenfactory.nebius.com/v1": 3
+ },
+ "timeout_s": 5400
+}

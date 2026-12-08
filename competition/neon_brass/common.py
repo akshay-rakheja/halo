@@ -10,6 +10,8 @@ from typing import Iterable, Iterator
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GAME_DIR = REPO_ROOT / "game"
+if not GAME_DIR.is_dir() and (Path(__file__).resolve().parent / "game").is_dir():
+    GAME_DIR = Path(__file__).resolve().parent / "game"  # halo-private layout: competition/neon_brass/{common.py,game/}
 TRACES_DIR = REPO_ROOT / "traces"
 TICK_MS = 50
 CLI_SCRIPT = "res://runner/cli_main.gd"

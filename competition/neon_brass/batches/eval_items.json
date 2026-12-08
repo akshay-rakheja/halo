@@ -1,0 +1,53 @@
+{
+ "batch_id": "eval_items",
+ "_doc": "Pool of held-out decision states for the offline eval (#42): scripted hard players record the student's prompt (record_prompt) on reserved eval seeds. Build items: python3 harness/halo_task/build_items.py traces/eval_items --out <dir>. Never exported for training (halo_export.py drops reserved seeds).",
+ "purpose": "eval",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 900100,
+  "count": 25
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "hard_vs_normal",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "record_prompt": true
+   }
+  },
+  {
+   "name": "hard_vs_hard",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  }
+ ],
+ "timeout_s": 3600
+}

@@ -1,0 +1,54 @@
+{
+ "batch_id": "sonnet_main_mirror",
+ "_doc": "PAID (~$25): main run, 26 matches, Sonnet 5.5 vs Sonnet 5.5 via OpenRouter, seeds 2100-2112, both faction orders. Both seats are strong; gives harder, longer games and Sonnet's Suits play.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 2100,
+  "count": 13
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "sonnet_vs_sonnet",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "anthropic/claude-sonnet-5.5",
+    "max_tokens": 16000,
+    "max_think_ms": 30000,
+    "advisor_pick": false,
+    "plan": true
+   },
+   "p1": {
+    "type": "remote_api",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "anthropic/claude-sonnet-5.5",
+    "max_tokens": 16000,
+    "max_think_ms": 30000,
+    "advisor_pick": false,
+    "plan": true
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "https://openrouter.ai/api/v1": 4
+ },
+ "timeout_s": 5400
+}

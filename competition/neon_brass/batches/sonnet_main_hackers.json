@@ -1,0 +1,44 @@
+{
+ "batch_id": "sonnet_main_hackers",
+ "_doc": "PAID (~$19): main run, 40 matches, Sonnet 5.5 via OpenRouter as Hackers vs scripted hard, seeds 2000-2039. Winning games become SFT rows.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 2000,
+  "count": 40
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "sonnet_hackers_vs_hard",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "anthropic/claude-sonnet-5.5",
+    "max_tokens": 16000,
+    "max_think_ms": 30000,
+    "advisor_pick": false,
+    "plan": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "https://openrouter.ai/api/v1": 4
+ },
+ "timeout_s": 5400
+}
