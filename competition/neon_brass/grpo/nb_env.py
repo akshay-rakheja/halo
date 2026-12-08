@@ -24,6 +24,7 @@ offline decision scorer, so the environment runs without Godot.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import importlib
 import json
 import math
@@ -65,10 +66,8 @@ def reply_text(content: str, tool_calls: list[dict[str, Any]] | None) -> str:
         fn = call.get("function", call)
         args = fn.get("arguments", {})
         if isinstance(args, str):
-            try:
+            with contextlib.suppress(json.JSONDecodeError):
                 args = json.loads(args) if args.strip() else {}
-            except json.JSONDecodeError:
-                pass
         blocks.append("<tool_call>" + json.dumps({"name": fn.get("name"), "arguments": args}) + "</tool_call>")
     return "\n".join([content.strip(), *blocks]).strip()
 
@@ -108,7 +107,9 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
         if not hi > lo:
             raise ValueError(f"reward_range must be [lo, hi] with hi > lo, got {reward_range}")
         if min(ms_per_token, invalid_call_penalty) < 0 or ms_per_tick <= 0 or max_concurrent_scores < 1:
-            raise ValueError("ms_per_token and invalid_call_penalty are >= 0, ms_per_tick > 0, max_concurrent_scores >= 1")
+            raise ValueError(
+                "ms_per_token and invalid_call_penalty are >= 0, ms_per_tick > 0, max_concurrent_scores >= 1"
+            )
         self.max_tool_calls_per_turn = max_tool_calls_per_turn
         self.reward_client = reward_client
         self.reward_client_path = reward_client_path
@@ -165,7 +166,9 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
         ``(item, reply_text, latency_ticks)``, with one tool message per executed call appended."""
         ctx = context or {}
         if ctx.get("finish_reason") in ENGINE_CUT_FINISH_REASONS:
-            return self._recover_length_cutoff(trajectory, in_tool_call=bool(ctx.get(CUT_TOOL_CALLS_KEY)), last_turn=True)
+            return self._recover_length_cutoff(
+                trajectory, in_tool_call=bool(ctx.get(CUT_TOOL_CALLS_KEY)), last_turn=True
+            )
         calls = (ctx.get("tool_calls") or [])[: self.max_tool_calls_per_turn]
         if not action.strip() and not calls:
             return self._recover_empty_turn(trajectory, last_turn=True)
@@ -175,8 +178,10 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
         invalid = 0
         for call in calls:
             parsed = nb_score.parse_reply("", [call])["calls"]
-            ok, why = (False, "arguments are not a JSON object") if not parsed else (
-                nb_score.validate(parsed[0], state, self._tools_by_name)[:2]
+            ok, why = (
+                (False, "arguments are not a JSON object")
+                if not parsed
+                else (nb_score.validate(parsed[0], state, self._tools_by_name)[:2])
             )
             invalid += not ok
             name = call.get("function", {}).get("name") or ""
@@ -185,7 +190,9 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
         tokens = len(ctx.get("token_ids") or [])
         return item, reply_text(action, calls), math.ceil(tokens * self.ms_per_token / self.ms_per_tick)
 
-    def _score_reply(self, item: dict[str, Any], text: str, latency_ticks: int) -> tuple[dict, float | None, str | None]:
+    def _score_reply(
+        self, item: dict[str, Any], text: str, latency_ticks: int
+    ) -> tuple[dict, float | None, str | None]:
         """``(scored, reward, error)``; a client failure is returned, not raised, so the episode is marked invalid."""
         try:
             client = self._reward_client()
@@ -204,11 +211,18 @@ class NeonBrassDecisionEnvironment(AsyncEnvironmentBase):
             trajectory.info[EPISODE_INVALID_KEY] = True
             trajectory.info[EPISODE_INVALID_REASON_KEY] = error
         trajectory.info.update(
-            {COMPLETED_KEY: True, _SCORED_KEY: scored, _REWARD_KEY: reward, "nb_latency_ticks": latency_ticks,
-             "final_response": text}
+            {
+                COMPLETED_KEY: True,
+                _SCORED_KEY: scored,
+                _REWARD_KEY: reward,
+                "nb_latency_ticks": latency_ticks,
+                "final_response": text,
+            }
         )
         calls = trajectory.info.pop("step_tool_calls", 0)
-        return StepOutcome(trajectory=trajectory, reward=0.0, done=True, truncated=False, info={"step_tool_calls": calls})
+        return StepOutcome(
+            trajectory=trajectory, reward=0.0, done=True, truncated=False, info={"step_tool_calls": calls}
+        )
 
     def _grade_episode(self, trajectory: Trajectory, context: dict[str, Any] | None = None) -> EpisodeGrade:
         reward = trajectory.info.get(_REWARD_KEY)

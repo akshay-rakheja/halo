@@ -33,6 +33,7 @@ from tests.common.harness import Ctx
 from tests.common.models import (
     BAILING_MOE_LING_MINI,
     GEMMA4_26B_A4B,
+    GEMMA4_E2B,
     GLM4_FLASH,
     GLM5_3_FLASH,
     GPT_OSS_20B,
@@ -81,10 +82,11 @@ _GATHERED_TINY_CHECKPOINTS = {
     )
 }
 # Every serving family plus Qwen3.6, a second release of Qwen3.5's block, the dense towers a MoE family's composite
-# spelling wraps that a sync is validated for (Ministral 3 under ``mistral3``), and Muse Glimmer's release, whose layer
+# spelling wraps that a sync is validated for (Ministral 3 under ``mistral3``, Gemma 4 E2B under ``gemma4``), and Muse Glimmer's release, whose layer
 # layout the engines derive by a stride rule no hub tiny checkpoint meets.
 CHECKPOINTS: dict[str, str | None] = {
     "bailing_moe": BAILING_MOE_LING_MINI,
+    "gemma4": GEMMA4_E2B,
     "gemma4_text": GEMMA4_26B_A4B,
     "glm4_moe_lite": GLM4_FLASH,
     "gpt_oss": GPT_OSS_20B,

@@ -14,10 +14,19 @@ from halo.configs.grpo_environmental import EnvironmentConfig
 from halo.environments.registry import build_environment, register_environment
 
 STATE = {
-    "map": [64, 64], "own_start": [8, 8], "enemy_start": [56, 56], "brass": 200,
-    "units": {"7": "worker", "9": "infantry"}, "idle_workers": [7],
-    "buildings": {"1": {"type": "hq", "done": True}}, "trainable": {"1": ["worker"]},
-    "build_types": ["barracks"], "build_spots": [[10, 10]], "enemies": [], "enemy_buildings": [], "nodes": [3],
+    "map": [64, 64],
+    "own_start": [8, 8],
+    "enemy_start": [56, 56],
+    "brass": 200,
+    "units": {"7": "worker", "9": "infantry"},
+    "idle_workers": [7],
+    "buildings": {"1": {"type": "hq", "done": True}},
+    "trainable": {"1": ["worker"]},
+    "build_types": ["barracks"],
+    "build_spots": [[10, 10]],
+    "enemies": [],
+    "enemy_buildings": [],
+    "nodes": [3],
     "threats_near_hq": 0,
 }
 ITEM = {"id": "m:p0:t100", "state": STATE, "reference_intent": ["train:worker"]}
@@ -51,7 +60,10 @@ def test_a_reply_matching_the_reference_scores_full_and_gets_one_tool_message_pe
 
 def test_an_invalid_call_is_answered_with_its_error_and_lowers_the_reward():
     env = NeonBrassDecisionEnvironment(invalid_call_penalty=0.1)
-    calls = [call("train", {"building": 1, "unit": "worker", "count": 1}), call("move", {"units": [99], "x": 5, "y": 5}, 1)]
+    calls = [
+        call("train", {"building": 1, "unit": "worker", "count": 1}),
+        call("move", {"units": [99], "x": 5, "y": 5}, 1),
+    ]
     step = run(env, "PLAN: workers.", {"tool_calls": calls, "finish_reason": "stop"})
     assert step.trajectory.messages[-1].content == "error: unknown_unit"
     assert step.trajectory.total_reward == pytest.approx(0.7 + 0.2 * 0.5 + 0.1 - 0.1)

@@ -1,0 +1,100 @@
+# DRAFT, not yet run. Environmental GRPO of the SFT'd Gemma 4 E2B on Neon Brass decisions.
+# One episode = one decision: a PLAN line and up to 12 native tool calls, one tool message per call, done; graded by the
+# game repo's branch client (headless Godot replays the match from the decision with the reply's commands).
+#
+# HF Jobs: one vLLM server job (rtx-pro-6000, --gpu-memory-utilization 0.7, flags as in
+# competition/neon_brass/hf_jobs/env-grpo-smoke-e2b.yaml) and one trainer job (rtx-pro-6000) in a network group. The
+# trainer job also carries the game: a git archive of the game repo's game/ and harness/ mounted as one tarball, and
+# Godot 4.7.2 Linux headless downloaded in the job command (see competition/neon_brass/grpo/README.md).
+#   torchrun --nproc_per_node=1 competition/neon_brass/grpo/train_nb_env.py competition/neon_brass/grpo/env-grpo-nb-e2b.yaml \
+#       --rollout_server_url="http://${HF_NETWORK_GROUP_PREFIX}vllm:8000"
+
+# --- Model: the SFT v1 checkpoint, merged (a LoRA adapter cannot be served for the sync) ---
+model_name_or_path: akshayrakheja/neon-brass-gemma4-e2b-sft-v1-merged
+attn_implementation: sdpa
+rollout_thinking: false            # E2B's stock template reads enable_thinking; no chat_template pin (see the smoke)
+
+# --- LoRA on the language model; the full-weight sync pushes the merged weights each step ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Environment ---
+environment_type: neon_brass
+max_turns: 1
+rewards:
+  - source: environment
+environment_kwargs:
+  max_tool_calls_per_turn: 12
+  reward_client: branch_client
+  reward_client_path: /tmp/game/harness/grpo_env
+  reward_range: [0.0, 1.0]         # set to the branch client's reward range once it is fixed
+  ms_per_token: 0.0                # 0 replays at zero latency; the game's fast mode charges ceil(ms / 50) ticks
+  invalid_call_penalty: 0.05
+  max_concurrent_scores: 1         # one Godot replay per actor at a time; rollout_actor_budget bounds the total
+context_fields: [nb_system, nb_item]
+
+# --- Ray workers: the rtx-pro-6000 flavor has 23 vCPUs (nproc reports the host's 192) ---
+rollout_actor_budget: 16
+
+# --- vLLM server ---
+rollout_server_url: "http://localhost:8000"
+rollout_connection_timeout: 1200.0
+request_timeout: 120.0
+episode_timeout: 600
+
+# --- Rollout generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 512            # a PLAN line and 12 calls run ~300 tokens
+
+# --- Dataset: make_grpo_rows.py output (prompt + nb_system + nb_item), disjoint from the eval seeds ---
+dataset:
+  - akshayrakheja/neon-brass-grpo-v1
+test_size: 0.02
+max_prompt_length: null
+
+# --- GRPO objective: 16 prompts x G=8 = 128 episodes per step ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+scale_rewards: batch
+scale_rewards_std_floor: 0.1
+drop_degenerate_groups: true
+top_entropy_quantile: 1.0
+num_generations_eval: 1
+
+# --- Training: one trainer GPU ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 16    # 8 x 16 = 128 episodes per step, divisible by G
+max_steps: 150
+learning_rate: 2.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: /outputs/env-grpo-nb-e2b
+save_strategy: steps
+save_steps: 25
+save_only_model: true
+save_total_limit: 4
+eval_strategy: steps
+eval_steps: 25
+eval_rollout_batch_size: 64
+logging_steps: 1
+logging_first_step: true
+log_completions: true
+num_completions_to_print: 2
+report_to: none
