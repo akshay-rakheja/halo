@@ -1,5 +1,5 @@
-# PREPARED, NOT LAUNCHED. LoRA SFT v1 of Gemma 4 E2B on neon-brass-sft-v1/v1 (scripted + Sonnet rows).
-# Launch: SPLIT=v1 TRAIN_ROWS=0 VAL_ROWS=0 CONFIG=competition/neon_brass/hf_jobs/sft-v1-e2b.yaml TIMEOUT=10h \
+# LoRA SFT v1 of Gemma 4 E2B on neon-brass-sft-v1/v1: 40,002 rows (30k scripted teacher + 5k Sonnet winner rows x2), 1 epoch.
+# Launch: SPLIT=v1 TRAIN_ROWS=0 VAL_ROWS=0 CONFIG=competition/neon_brass/hf_jobs/sft-v1-e2b.yaml TIMEOUT=7h \
 #   bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh
 # The smoke (24 steps, same model and data shape, one RTX PRO 6000) ran ~7.4 s per 16-row step with gradient
 # checkpointing: ~2.2 rows/s. At that rate one epoch of 30k rows is ~3.8 h ($10.5 at $2.75/h); 2 epochs ~7.6 h ($21).
@@ -27,11 +27,11 @@ lora_alpha: 64
 lora_dropout: 0.0
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 
-# --- Training: 4 x 8 = 32 rows per step, 2 epochs ---
+# --- Training: 4 x 8 = 32 rows per step, 1 epoch (~1,250 steps, ~5 h); a 2nd epoch only if eval still improves ---
 per_device_train_batch_size: 4
 per_device_eval_batch_size: 4
 gradient_accumulation_steps: 8
-num_train_epochs: 2.0
+num_train_epochs: 1.0
 learning_rate: 5.0e-05
 lr_scheduler_type: cosine
 warmup_ratio: 0.03
