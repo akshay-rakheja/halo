@@ -34,7 +34,7 @@ gradient_accumulation_steps: 8
 num_train_epochs: 1.0
 learning_rate: 5.0e-05
 lr_scheduler_type: cosine
-warmup_ratio: 0.03
+warmup_steps: 38                      # ~3% of ~1,250 steps (Halo takes warmup_steps, not warmup_ratio)
 weight_decay: 0.0
 gradient_checkpointing_kwargs:
   use_reentrant: false
