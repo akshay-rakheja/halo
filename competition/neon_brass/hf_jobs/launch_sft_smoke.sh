@@ -32,4 +32,5 @@ hf jobs run "$mode" \
     "$IMAGE" -- \
     bash -lc "mkdir -p /tmp/nb && $(take "$TRAIN_ROWS") /data/$SPLIT/train.jsonl > /tmp/nb/train.jsonl \
         && $(take "$VAL_ROWS") /data/$SPLIT/val.jsonl > /tmp/nb/val.jsonl && wc -l /tmp/nb/*.jsonl \
+        && python3 -c \"import datasets; datasets.load_dataset('json', data_files={'train': '/tmp/nb/train.jsonl', 'test': '/tmp/nb/val.jsonl'}).save_to_disk('/tmp/nb/ds')\" \
         && bash /overlay/job_entry.sh halo launch sft $CONFIG -n 1"

@@ -1,5 +1,6 @@
 # LoRA SFT smoke of Gemma 4 E2B on Neon Brass decisions: 24 steps on a 4,000-row slice of neon-brass-sft-v1/smoke.
 # Launch: bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh (the job slices the mounted dataset into /tmp/nb).
+# Halo takes no separate eval file: a held-out set is the dataset's own test split.
 
 # --- Model ---
 model_name_or_path: google/gemma-4-E2B-it
@@ -10,8 +11,7 @@ pad_token: <pad>
 
 # --- Data (halo_export.py --format sft --plan-placement split --thinking-style none) ---
 dataset:
-  - /tmp/nb/train.jsonl
-eval_dataset: /tmp/nb/val.jsonl
+  - /tmp/nb/ds                        # save_to_disk of train.jsonl + val.jsonl as its train and test splits (the job writes it)
 conversation_field: prompt
 tools_field: tools
 train_on_completions_only: true
