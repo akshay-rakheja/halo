@@ -1,0 +1,4 @@
+{
+ "_doc": "Seeds reserved for evaluation (offline eval items and in-game eval matches). run_batch.py skips them in any batch without \"purpose\": \"eval\", and halo_export.py drops their decisions, so no training row comes from an eval game. Hold-out is by seed (whole games), never by row.",
+ "eval_seeds": {"start": 900000, "end": 909999}
+}
