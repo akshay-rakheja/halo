@@ -1,0 +1,55 @@
+# LoRA SFT smoke of Gemma 4 E2B on Neon Brass decisions: 24 steps on a 4,000-row slice of neon-brass-sft-v1/smoke.
+# Launch: bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh (the job slices the mounted dataset into /tmp/nb).
+
+# --- Model ---
+model_name_or_path: google/gemma-4-E2B-it
+attn_implementation: sdpa          # global layers run head_dim 512; Halo forces mem-efficient SDPA there
+# No chat_template pin: E2B's stock template writes no thought channel, so its training render already starts
+# where its generation prompt ends (agent-docs/models/gemma4.md#training-chat-template).
+pad_token: <pad>
+
+# --- Data (halo_export.py --format sft --plan-placement split --thinking-style none) ---
+dataset:
+  - /tmp/nb/train.jsonl
+eval_dataset: /tmp/nb/val.jsonl
+conversation_field: prompt
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false   # split placement: the PLAN line and the calls are two assistant messages
+assistant_message_template: "<|turn>model\n"
+max_length: 4096                      # rows run 2.7k tokens (p95 2.9k, max 3.0k with the 13 tool declarations)
+packing: false                        # Gemma 4 has no varlen kernel; a packed batch pays a dense mask
+
+# --- LoRA on the language model (the towers' Gemma4ClippableLinear are excluded by PEFT) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Training: 4 x 4 = 16 rows per step ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+max_steps: 24
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Eval / save / push ---
+eval_strategy: steps
+eval_steps: 12
+eval_on_start: true
+save_strategy: steps
+save_steps: 24
+save_only_model: true
+push_to_hub: true
+hub_model_id: akshayrakheja/neon-brass-gemma4-e2b-sft-smoke   # created private before the run
+output_dir: /outputs/sft-smoke-e2b
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
