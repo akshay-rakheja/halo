@@ -31,6 +31,20 @@ Cross-platform check (`python3 competition/neon_brass/grpo_env/branch_service.py
 states with teacher / wait / blunder replies): on a Linux x86_64 job the selftest passes 25/25 and every D equals
 the M4's (60 of 60).
 
+## Smoke (2 steps, Dec 8)
+
+`akshayrakheja/neon-brass-gemma4-e2b-sft-smoke` merged (`merge_sft_adapter.sh`, 93 s on `cpu-upgrade`), then
+`launch_env_grpo_nb.sh` with `MAX_STEPS=2` (jobs `6b183c2f6c8590431151d799` vLLM, `6b183c316c8590431151d7ac` trainer):
+the env tests pass in the image (10/10), the service starts, both steps train and save, the vLLM job is cancelled.
+
+| step | reward (std) | format_valid | agreement | game | restore cache hits | invalid / degenerate | step time |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.444 (0.229) | 0.768 | 0.268 | 0.519 | 0.875 | 0 / 0 | 84 s |
+| 2 | 0.473 (0.258) | 0.827 | 0.336 | 0.465 | 0.875 | 0 / 0.0625 | 88 s |
+
+A cache-hit rate of 0.875 is 7 of 8: each group restored its state once. At ~86 s a step, 50 steps take about 75
+minutes plus startup and the two evals.
+
 ## Launch
 
 ```bash
