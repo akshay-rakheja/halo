@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # LoRA SFT of Gemma 4 E2B on HF Jobs, one GPU. HF_TOKEN must be exported (never echoed).
-#   CONFIG (default sft-smoke-e2b.yaml), TRAIN_ROWS / VAL_ROWS (0 = all), FLAVOR, TIMEOUT, SPLIT (smoke | v1), DRY_RUN=1
+#   CONFIG (default sft-smoke-e2b.yaml), TRAIN_ROWS / VAL_ROWS (0 = all), FLAVOR, TIMEOUT, SPLIT (smoke | v1 | v2), DRY_RUN=1
 #   bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh
 set -euo pipefail
 : "${HF_TOKEN:?export HF_TOKEN first}"

@@ -151,6 +151,7 @@ def main(argv=None) -> int:
             m = r.get("metadata") or {}
             done.add(f"{m.get('match_id')}:p{m.get('player')}:t{m.get('tick')}")
     todo = [p for p in pos if p["id"] not in done]
+    random.Random(a.seed).shuffle(todo)   # a budget stop then leaves a sample of every game, not the first games whole
     if a.limit:
         todo = todo[: a.limit]
     print(json.dumps({"positions": len(pos), "already_done": len(done), "todo": len(todo),

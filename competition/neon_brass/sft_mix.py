@@ -7,6 +7,8 @@
 Each --source is NAME=PATH:CAP:REPEAT. CAP = max rows kept from that source after filtering
 (0 = all), REPEAT = how many times each kept row appears (upweights a strong teacher).
 Wait-only rows (every call is wait) are capped at --wait-share of each source's kept rows.
+Rows with no tool call at all (a PLAN line alone, e.g. a teacher whose calls were all rejected) are
+dropped: in the game a PLAN with no calls is a skipped turn, and SFT v1 learned to do exactly that.
 Validation rows are whole matches (no match is in both splits). --system-from NAME gives every
 row the system prompt that source's rows carry for the same faction (a remote teacher sees the
 text-protocol prompt; the student plays with native tools). Writes train.jsonl, val.jsonl,
@@ -74,6 +76,8 @@ def main(argv=None) -> int:
         rows = [json.loads(x) for x in open(path) if x.strip()]
         by_match = defaultdict(list)
         n_sys = 0
+        n_nocall = sum(1 for r in rows if not calls(r))
+        rows = [r for r in rows if calls(r)]
         for r in rows:
             r.setdefault("metadata", {})["source"] = name
             new_sys = sys_by_faction.get(r["metadata"].get("faction", ""))
@@ -91,7 +95,7 @@ def main(argv=None) -> int:
         kept_val = select(va_rows, max(1, int(cap * a.val_frac)) if cap else 0, a.wait_share, rng)
         train += kept * rep
         val += kept_val
-        stats[name] = {"path": str(path), "rows_in": len(rows), "matches": len(matches), "val_matches": len(val_m),
+        stats[name] = {"path": str(path), "rows_in": len(rows) + n_nocall, "no_call_dropped": n_nocall, "matches": len(matches), "val_matches": len(val_m),
                        "train_rows": len(kept), "repeat": rep, "train_rows_weighted": len(kept) * rep,
                        "val_rows": len(kept_val), "system_replaced": n_sys, "wait_only_train": sum(wait_only(r) for r in kept),
                        "factions": dict(Counter(r["metadata"].get("faction") for r in kept))}
