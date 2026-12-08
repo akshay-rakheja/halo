@@ -14,7 +14,7 @@ def main(out_dir: str) -> None:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     with (out / "train.jsonl").open("w") as f:
-        for _ in range(64):
+        for _ in range(256):
             a, b, c = rng.randint(12, 99), rng.randint(12, 99), rng.randint(2, 9)
             prompt = (
                 f"A crate holds {a} bolts per row and {b} rows. {c} crates are shipped. "

@@ -27,7 +27,7 @@ bash "$(dirname "$0")/stage_overlay.sh" "$overlay"
     --secrets HF_TOKEN \
     public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 -- \
     vllm serve "$MODEL" \
-        --port 8000 --dtype auto --max-model-len 8192 \
+        --port 8000 --dtype auto --max-model-len 8192 --gpu-memory-utilization 0.7 \
         --weight-transfer-config '{"backend":"nccl"}' \
         --return-tokens-as-token-ids --logprobs-mode processed_logprobs --enable-prefix-caching \
         --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4

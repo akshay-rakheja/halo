@@ -1,8 +1,9 @@
 # Environmental GRPO smoke: Gemma 4 E2B on native_math, 3 steps, one trainer GPU and one vLLM server job.
 # Proves, for E2B: the gemma4 tool-call parser, the stock template under rollout_thinking: false, and the
-# full-weight sync into vLLM (needs the GEMMA4 spec's synced_dense_towers on the work branch, overlaid in the job).
+# full-weight sync into vLLM. The server must leave room for the push's staging copy of the largest tensor: E2B's
+# per-layer embedding is 4.4 GiB, which OOMed a server at the default 0.9 utilization (needs the GEMMA4 spec's synced_dense_towers on the work branch, overlaid in the job).
 # Launch: bash competition/neon_brass/hf_jobs/launch_env_grpo_smoke.sh
-# Serve with: vllm serve google/gemma-4-E2B-it --weight-transfer-config '{"backend":"nccl"}' --return-tokens-as-token-ids
+# Serve with: vllm serve google/gemma-4-E2B-it --gpu-memory-utilization 0.7 --weight-transfer-config '{"backend":"nccl"}' --return-tokens-as-token-ids
 #   --logprobs-mode processed_logprobs --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4
 
 # --- Model ---
@@ -44,6 +45,7 @@ rollout_max_tokens: 1024
 # --- Dataset (written by make_math_smoke.py into the mounted overlay) ---
 dataset:
   - /overlay/data/math_smoke/train.jsonl
+test_size: 0.05
 max_prompt_length: null
 
 # --- GRPO objective ---
