@@ -263,7 +263,7 @@ func _decide(a: Dictionary, t: int) -> void:
 	var ctx := {
 		"tick": t, "last_cost": a["last_cost"].duplicate(), "time_mode": time_mode, "player": p,
 		"notes": a["notes"].duplicate(), "max_think_ms": a["max_think_ms"], "match_id": match_id,
-		"last_results": _last_results(a),
+		"last_results": _last_results(a), "max_ticks": max_ticks,
 	}
 	var snap := _snapshot(p)
 	decision_started.emit(p, t)

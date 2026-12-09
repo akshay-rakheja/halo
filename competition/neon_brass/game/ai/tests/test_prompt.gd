@@ -12,6 +12,30 @@ func run(t) -> bool:
 	var sys2 := Prompt.system_prompt("hackers", false)
 	t.check(sys2.contains("<tool_call>") and sys2.contains("attack_move("), "text protocol + tool list for non-native models")
 
+	# Rules-only prompt: identical for every model and faction, rules and stats from game/data, no strategy.
+	var rs := Prompt.system_prompt_rules(true, false, 12, true)
+	t.eq(rs, Prompt.system_prompt_rules(true, false, 12, true), "rules prompt is deterministic")
+	for bad in ["ADVISOR", "CHEAT SHEET", "Aim for", "nonstop", "8 or more", "Win with", "beats about"]:
+		t.check(not rs.contains(bad), "rules prompt has no strategy text (%s)" % bad)
+	for want in ["Cutout", "Enforcer", "Rattletrap", "Brassback", "Signal Den", "Corporate Tower", "hijack", "armour", "tick limit", "attack_move"]:
+		t.check(rs.contains(want), "rules prompt states %s" % want)
+	t.check(rs.contains("hp 50, armour 0, damage 6 every 0.8 s, range 5"), "Cutout stats come from units.json")
+	var ro: Dictionary = Fixtures.load_fixture("mid_game")
+	var ru := Prompt.user_message_rules(ro, {"tick": 3000, "max_ticks": 36000}, [], "suits", true)
+	t.check(ru.begins_with("You play the CORPORATE SUITS. Tick limit 36000."), "rules user message names the side and limit")
+	t.check(not ru.contains("ADVISOR"), "rules user message has no advisor block")
+	t.check(ru.contains("Your workers: ") and ru.contains("[ids "), "rules state lists every worker id")
+	var wl := ""
+	for ln in Prompt.state_text(ro).split("\n"):
+		if ln.begins_with("Your workers"):
+			wl = ln
+	t.check(wl != "" and not wl.contains("[ids"), "lite state lists only idle worker ids (unchanged): %s" % wl)
+	var Ctl = load("res://ai/llm_controller.gd")
+	var lm: Dictionary = Ctl.lite_messages(ro, {"tick": 3000}, "hackers", [], {"rules": true, "max_commands": 12})
+	t.check(lm.system == Prompt.system_prompt_rules(true, false, 12, true) and lm.advice.is_empty(), "lite_messages rules opt")
+	var lm2: Dictionary = Ctl.lite_messages(ro, {"tick": 3000}, "suits", [], {"rules": true, "max_commands": 12})
+	t.eq(lm.system, lm2.system, "same rules system prompt for both factions")
+
 	var obs: Dictionary = Fixtures.load_fixture("mid_game")
 	var notes := Prompt.Notes.new()
 	for i in 5:

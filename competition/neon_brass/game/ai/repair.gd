@@ -56,7 +56,12 @@ static func repair(call: Variant, obs: Dictionary) -> Dictionary:
 		for k in ["tool_call", "function", "action", "command", "tool_name"]:
 			if name == "" and typeof(f.get(k)) == TYPE_STRING:
 				name = String(f[k])
-		var a: Variant = f.get("arguments", f.get("parameters", {}))
+		var a: Variant = f.get("arguments", f.get("parameters", null))
+		if a == null:
+			a = {}   # flat form: the arguments sit beside the name
+			for k in f:
+				if not (k in ["name", "tool_call", "function", "action", "command", "tool_name"]):
+					a[k] = f[k]
 		if typeof(a) == TYPE_STRING:
 			var j := JSON.new()
 			a = j.data if j.parse(a) == OK else {}

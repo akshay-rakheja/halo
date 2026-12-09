@@ -24,6 +24,9 @@ func _fix(name: String, args: Dictionary) -> Dictionary:
 
 
 func run(t) -> bool:
+	# Flat call (no arguments wrapper): repair keeps the arguments that sit beside the name.
+	var fl := Repair.repair({"name": "train", "building": 26, "unit": "worker"}, OBS)
+	t.eq(fl.call.arguments.building, 1, "flat call: worker at a barracks -> hq")
 	var r := _fix("train", {"building": 26, "unit": "worker"})
 	t.eq(r.call.arguments.building, 1, "worker at a barracks -> hq")
 	t.eq(r.repairs, ["train.building 26 cannot train worker -> 1"], "train redirect logged")

@@ -11,6 +11,8 @@ extends "res://ai/controller.gd"
 ##   temperature, max_tokens, num_ctx (ollama), think (ollama: true/false/"low"...),
 ##   native_tools (force true/false), default_wait_ticks (appended when model sends no wait)
 ##   prompt: "lite" (default: short system prompt + text state + advisor) | "full" (JSON observation)
+##     | "rules" (rules only: the same system prompt for every model and faction, the game's rules and
+##     stats from game/data, the lite text state, no strategy and no advisor)
 ##   advisor (lite only, default true), advisor_pick (default true: the model may answer
 ##   "USE 1,3" to issue numbered advisor suggestions), max_commands (lite default 6, full 12)
 ##   In lite mode thinking defaults off (config think overrides) and max_tokens defaults to 384.
@@ -32,6 +34,7 @@ var _system_hash: String = ""
 var busy: bool = false
 var _abort_requested := false
 var lite := true
+var rules_only := false
 var use_advisor := true
 var advisor_pick := true
 var max_commands := 6
@@ -44,7 +47,8 @@ func _init(p_player: int = 0, p_config: Dictionary = {}, p_faction: String = "",
 	client = p_client
 	max_think_ms = int(p_config.get("max_think_ms", 20000))
 	lite = String(p_config.get("prompt", "lite")) != "full"
-	use_advisor = lite and bool(p_config.get("advisor", true))
+	rules_only = String(p_config.get("prompt", "lite")) == "rules"
+	use_advisor = lite and not rules_only and bool(p_config.get("advisor", true))
 	advisor_pick = use_advisor and bool(p_config.get("advisor_pick", true))
 	plan = lite and bool(p_config.get("plan", true))
 	max_commands = clampi(int(p_config.get("max_commands", 6 if lite else _Tools.MAX_COMMANDS)), 1, _Tools.MAX_COMMANDS)
@@ -63,7 +67,7 @@ func describe() -> String:
 func prompt_meta() -> Dictionary:
 	return {"backend": client.backend if client else "", "model": client.model if client else "",
 		"system_hash": _system_hash, "native_tools": client.native_tools if client else false,
-		"prompt_style": "lite" if lite else "full", "advisor": use_advisor, "plan": plan}
+		"prompt_style": "rules" if rules_only else ("lite" if lite else "full"), "advisor": use_advisor, "plan": plan}
 
 
 func prepare() -> Dictionary:
@@ -87,7 +91,7 @@ func build_messages(obs: Dictionary, ctx: Dictionary) -> Array:
 	if lite:
 		var lm := lite_messages(obs, ctx, f, notes.get_all(), {"native_tools": client.native_tools,
 			"hybrid_prompt": client.hybrid_prompt, "max_commands": max_commands, "advisor": use_advisor,
-			"advisor_pick": advisor_pick, "plan": plan})
+			"advisor_pick": advisor_pick, "plan": plan, "rules": rules_only})
 		_advice = lm.advice
 		sys = lm.system
 		user = lm.user
@@ -101,7 +105,7 @@ func build_messages(obs: Dictionary, ctx: Dictionary) -> Array:
 ## The lite prompt an LLM in this seat gets: {system, user, advice}. Shared with ScriptedBot's
 ## record_prompt mode, so a scripted teacher's trace rows carry exactly the student's input.
 ## opts: native_tools (true), hybrid_prompt (false), max_commands (6), advisor (true),
-## advisor_pick (true), plan (true).
+## advisor_pick (true), plan (true), rules (false: the rules-only prompt, no advisor).
 static func lite_messages(obs: Dictionary, ctx: Dictionary, f: String, note_list: Array, opts: Dictionary) -> Dictionary:
 	var native: bool = bool(opts.get("native_tools", true))
 	var hybrid: bool = bool(opts.get("hybrid_prompt", false))
@@ -109,6 +113,9 @@ static func lite_messages(obs: Dictionary, ctx: Dictionary, f: String, note_list
 	var pick: bool = adv_on and bool(opts.get("advisor_pick", true))
 	var pl: bool = bool(opts.get("plan", true))
 	var mc: int = clampi(int(opts.get("max_commands", 6)), 1, _Tools.MAX_COMMANDS)
+	if bool(opts.get("rules", false)):
+		return {"system": _Prompt.system_prompt_rules(native, hybrid, mc, pl),
+			"user": _Prompt.user_message_rules(obs, ctx, note_list, f, pl), "advice": {}}
 	var advice: Dictionary = _Advisor.advise(obs) if adv_on else {}
 	if pick and not advice.is_empty():
 		advice["pick"] = true

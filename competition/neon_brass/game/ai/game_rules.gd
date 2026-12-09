@@ -148,3 +148,76 @@ static func rules_text(faction: String) -> String:
 		+ "Population: worker %d, infantry %d, tank %d.") % [
 		cost("worker", f), cost("infantry", f), cost("tank", f), cost("barracks", f), cost("factory", f),
 		pop("worker", f), pop("infantry", f), pop("tank", f)]
+
+
+static func _tiles(milli: float) -> String:
+	var t := milli / 1000.0
+	return ("%d" % int(t)) if is_equal_approx(t, roundf(t)) else ("%.1f" % t)
+
+
+static func _secs(ticks: float) -> String:
+	var s := ticks / 20.0
+	return ("%d" % int(s)) if is_equal_approx(s, roundf(s)) else ("%.1f" % s)
+
+
+## Full rules reference for the rules-only prompt: every unit and building of both factions, from
+## units.json / buildings.json / rules.json. Facts only (what things cost and do), no advice.
+static func rules_reference() -> PackedStringArray:
+	var L := PackedStringArray()
+	var rules: Variant = _load_json("res://data/rules.json")
+	var rd: Dictionary = rules if typeof(rules) == TYPE_DICTIONARY else {}
+	L.append("ECONOMY")
+	L.append("- One resource: brass. Each side starts with %d brass, %d workers and an hq. Population cap %d." % [
+		int(rd.get("start_brass", 500)), int(rd.get("start_workers", 4)), int(rd.get("pop_cap", 40))])
+	L.append("- Workers gather from brass nodes (each holds a finite amount; the state shows what is left) and carry each load back to the hq automatically.")
+	L.append("- Brass is paid when a unit is queued or a building is placed; cancel refunds a queued unit.")
+	L.append("- The hq trains workers, a barracks trains infantry, a factory trains tanks. A factory can only be placed once you have a finished barracks. Each building queues up to %d units." % int(rd.get("max_queue", 5)))
+	L.append("- A worker builds a barracks or factory with its top-left corner on a listed valid spot; construction only progresses while a worker is next to it building.")
+	L.append("")
+	L.append("UNITS (hp, armour, damage per hit, seconds between hits, range in tiles, speed in tiles/s, vision in tiles, population, cost, train time in s)")
+	for f in ["hackers", "suits"]:
+		L.append("%s:" % f.capitalize())
+		for id in ["worker", "infantry", "tank"]:
+			var e := _entry(id, f)
+			var s := "- %s (%s): hp %d, armour %d" % [id, String(e.get("name", id)), int(e.get("hp", 0)), int(e.get("armor", 0))]
+			if float(e.get("dmg", 0)) > 0:
+				s += ", damage %d every %s s, range %s" % [int(e.dmg), _secs(float(e.get("cooldown", 20))), _tiles(float(e.get("range", 0)))]
+			else:
+				s += ", cannot attack"
+			s += ", speed %s, vision %s, pop %d, cost %d, train %s s" % [
+				_tiles(float(e.get("speed", 0)) * 20.0), _tiles(float(e.get("vision", 0))), int(e.get("pop", 1)),
+				int(e.get("cost", 0)), _secs(float(e.get("train_ticks", 0)))]
+			if e.has("carry"):
+				s += "; carries %d brass per trip, %s s to fill at a node" % [int(e.carry), _secs(float(e.get("gather_ticks", 120)))]
+			if float(e.get("splash", 0)) > 0:
+				s += "; each hit also deals %d%% damage to others within %s tiles; %d%% damage against buildings" % [
+					int(e.get("splash_pct", 0)), _tiles(float(e.splash)), int(e.get("building_pct", 100))]
+			if float(e.get("slow_pct", 0)) > 0:
+				s += "; hits slow the target by %d%% for %s s" % [int(e.slow_pct), _secs(float(e.get("slow_ticks", 0)))]
+			if String(e.get("ability", "")) == "hijack":
+				s += "; ability hijack (use_ability): turns one visible enemy worker within %s tiles into your worker. Each Cutout can hijack once per %s s, and after any hijack none of your Cutouts can hijack for %s s" % [
+					_tiles(float(e.get("ability_range", 5000))), _secs(float(e.get("ability_cooldown", 1200))), _secs(float(e.get("ability_player_cooldown", 900)))]
+			L.append(s + ".")
+	L.append("")
+	L.append("BUILDINGS (hp, armour, cost, build time in s, footprint)")
+	for f in ["hackers", "suits"]:
+		var parts := PackedStringArray()
+		for id in ["hq", "barracks", "factory"]:
+			var e := _entry(id, f)
+			var fp := footprint(id, f)
+			var s := "%s (%s): hp %d, armour %d" % [id, String(e.get("name", id)), int(e.get("hp", 0)), int(e.get("armor", 0))]
+			if id != "hq":
+				s += ", cost %d, build %s s" % [int(e.get("cost", 0)), _secs(float(e.get("build_ticks", 0)))]
+			s += ", %dx%d" % [fp.x, fp.y]
+			if float(e.get("dmg", 0)) > 0:
+				s += ", shoots enemy units within %s tiles of its centre for %d damage every %s s" % [
+					_tiles(float(e.get("range", 0))), int(e.dmg), _secs(float(e.get("cooldown", 20)))]
+			parts.append(s)
+		L.append("%s: %s." % [f.capitalize(), "; ".join(parts)])
+	L.append("")
+	L.append("COMBAT")
+	L.append("- Damage per hit = damage minus the target's armour (at least 1), varied randomly by up to %d%%." % int(rd.get("damage_jitter_pct", 25)))
+	L.append("- move: go to a point and ignore enemies on the way (units on a move order do not shoot).")
+	L.append("- attack_move: go to a point and fight any enemy seen on the way. attack: chase and fight one enemy.")
+	L.append("- Armed units with no order shoot enemies that come within their range plus 1.5 tiles.")
+	return L

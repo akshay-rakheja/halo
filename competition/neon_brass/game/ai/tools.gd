@@ -313,6 +313,7 @@ static func _canon_tool(name: Variant) -> String:
 ##   {"tool": "move", "units": [1], "x": 3, "y": 4}
 ##   {"name": "move", "arguments": {...}}            (OpenAI / Ollama style)
 ##   {"function": {"name": ..., "arguments": "json"}} (raw OpenAI tool_call)
+##   {"name": "move", "units": [1], "x": 3, "y": 4}  (flat: no arguments wrapper)
 ## Returns {"ok": true, "cmd": {normalised}} or {"ok": false, "error": code, "detail": String}.
 static func validate(raw: Variant, map_w: int = 64, map_h: int = 64) -> Dictionary:
 	if typeof(raw) != TYPE_DICTIONARY:
@@ -337,7 +338,13 @@ static func validate(raw: Variant, map_w: int = 64, map_h: int = 64) -> Dictiona
 				args[k] = d[k]
 	elif d.has("name"):
 		tool_name = _canon_tool(d.name)
-		var a: Variant = d.get("arguments", d.get("args", d.get("parameters", d.get("input", {}))))
+		var a: Variant = d.get("arguments", d.get("args", d.get("parameters", d.get("input", null))))
+		if a == null:
+			# Flat form {"name": "train", "building": 1, ...} (models sometimes drop the wrapper).
+			a = {}
+			for k in d:
+				if k != "name":
+					a[k] = d[k]
 		if typeof(a) == TYPE_STRING:
 			a = _parse_json(a) if a.strip_edges() != "" else {}
 		if typeof(a) != TYPE_DICTIONARY:
