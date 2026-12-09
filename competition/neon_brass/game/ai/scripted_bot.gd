@@ -584,7 +584,8 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 	if not _teacher.is_empty():
 		# What an LLM in this seat would have been shown for this exact observation.
 		var lm := _LlmPrompt.lite_messages(obs, ctx, faction, _teacher_notes.get_all(), _teacher)
-		d.prompt_meta.merge({"teacher": true, "prompt_style": "lite", "system_prompt": lm.system,
+		d.prompt_meta.merge({"teacher": true, "prompt_style": "rules" if bool(_teacher.get("rules", false)) else "lite",
+			"system_prompt": lm.system,
 			"user_prompt": lm.user, "system_hash": str(String(lm.system).hash()), "prompt_opts": _teacher.duplicate()}, true)
 		if bool(_teacher.get("plan", true)):
 			d.raw["plan"] = plan_text(why, out)

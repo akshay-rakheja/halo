@@ -96,6 +96,7 @@ func setup(cfg: Dictionary) -> String:
 		meta["impl"] = made["impl"]
 		ctl_meta.append(meta)
 	trace = TraceWriterScript.new()
+	trace.lean = bool(config.get("trace_lean", false))
 	if not trace.open(trace_path, match_id):
 		return "cannot open trace %s" % trace_path
 	trace.write_start(config, ctl_meta, U.git_sha())

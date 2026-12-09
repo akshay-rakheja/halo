@@ -183,7 +183,11 @@ def expand_jobs(batch: dict, out_dir: Path) -> list[dict]:
     jobs = []
     for pi, pairing in enumerate(pairings):
         pname = pairing.get("name") or f"pairing{pi}"
-        for (f0, f1), seed, rep in itertools.product(factions, seeds, range(repeats)):
+        # A pairing may carry its own seeds and faction orders (a league draws one seed and one side per game);
+        # --hours rounds shift only the batch-level seeds.
+        p_seeds = split_seeds(batch, expand_seeds(pairing["seeds"])) if "seeds" in pairing else seeds
+        p_factions = pairing.get("factions") or factions
+        for (f0, f1), seed, rep in itertools.product(p_factions, p_seeds, range(repeats)):
             mid = f"{pname}__{f0[0]}{f1[0]}__s{seed}" + (f"_r{rep}" if repeats > 1 else "")
             cfg = json.loads(json.dumps(base))
             cfg.update({

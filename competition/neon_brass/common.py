@@ -101,7 +101,7 @@ def controller_label(c: dict) -> str:
     """Stable human-readable label for a controller config, e.g. 'scripted:normal', 'llm:ollama:gemma3:4b'."""
     t = str(c.get("type", "?"))
     if t == "scripted":
-        return f"scripted:{c.get('level', 'normal')}"
+        return f"scripted:{c.get('variant') or c.get('level', 'normal')}"   # league variants carry their own name
     if t in LLM_TYPES:
         parts = [t]
         if c.get("backend"):

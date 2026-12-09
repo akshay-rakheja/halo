@@ -23,6 +23,9 @@ var _f: FileAccess
 var _open: Array = [null, null]          # per player: {"rec": Dictionary, "snap": Dictionary}
 var returns: Array = [0.0, 0.0]
 var lines_written: int = 0
+## Match config "trace_lean": decisions that recorded no prompt are written without their observation
+## (the scripted opponents of a data league); results, rewards and recorded seats stay whole.
+var lean: bool = false
 
 
 func open(p: String, mid: String) -> bool:
@@ -45,6 +48,10 @@ func _write(obj: Dictionary) -> void:
 		return
 	var line := {"v": V, "match_id": match_id}
 	line.merge(obj)
+	if lean and line.get("type") == "decision":
+		var pm: Variant = line.get("prompt_meta")
+		if not (pm is Dictionary and pm.has("system_prompt")):
+			line.erase("obs")
 	_f.store_line(JSON.stringify(line, "", false))
 	lines_written += 1
 
