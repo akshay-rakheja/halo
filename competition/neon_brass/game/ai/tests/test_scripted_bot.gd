@@ -141,6 +141,20 @@ func run(t) -> bool:
 	t.check(String(td.prompt_meta.get("system_prompt", "")).contains("PLAN"), "teacher: prompt asks for a PLAN line")
 	var tplan := String(td.raw.get("plan", ""))
 	t.check(tplan.length() > 10 and not tplan.contains("->"), "teacher: plan is prose: " + tplan)
+	# Rules recordings: the next prompt's notes carry the PLAN line and the tools called, without wait().
+	var rb = Bot.new(0, {"type": "scripted", "level": "hard", "record_prompt": {"rules": true, "advisor": false}}, "hackers")
+	var rd: Dictionary = await rb.decide(Fixtures.load_fixture("mid_game"), CTX)
+	t.eq(String(rd.prompt_meta.get("prompt_style", "")), "rules", "teacher rules: prompt_style")
+	var obs2: Dictionary = Fixtures.load_fixture("mid_game")
+	obs2.tick = int(obs2.get("tick", 0)) + 40
+	var rd2: Dictionary = await rb.decide(obs2, CTX)
+	var u2 := String(rd2.prompt_meta.get("user_prompt", ""))
+	var p1 := String(rd.raw.get("plan", ""))
+	# summarize() keeps the last 140 characters of the PLAN line, for LLM seats and recordings alike.
+	t.check(u2.contains("Your recent notes: t") and p1.length() > 20 and u2.contains(p1.substr(p1.length() - 40, 30)),
+		"teacher rules: notes carry the PLAN line")
+	var note_line := u2.substr(u2.find("Your recent notes"), u2.find("STATE") - u2.find("Your recent notes"))
+	t.check(not note_line.contains("wait"), "teacher rules: notes leave wait() out: " + note_line)
 	var plain: Dictionary = await Bot.new(0, {"level": "hard"}, "hackers").decide(Fixtures.load_fixture("mid_game"), CTX)
 	t.check(not plain.raw.has("plan"), "no plan without record_prompt")
 	t.eq(Bot.plan_text(["defend: 4 enemies near base -> army to (10,12)", "eco: 3 idle workers -> gather"], []),

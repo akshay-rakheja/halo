@@ -248,7 +248,9 @@ static func user_message_rules(obs: Dictionary, ctx: Dictionary, notes: Array, f
 	var mt: int = int(ctx.get("max_ticks", 0))
 	if mt > 0:
 		head += " Tick limit %d." % mt
-	return head + "\n" + user_message_lite(obs, ctx, notes, {}, false, plan, true)
+	# No per-turn cost line: scripted recordings take 0 ms, so training prompts could never show it (the system
+	# prompt states that thinking time is game time).
+	return head + "\n" + user_message_lite(obs, ctx, notes, {}, false, plan, true, false)
 
 
 static func _call_text(c: Dictionary, text_protocol: bool) -> String:
@@ -382,7 +384,7 @@ static func state_text(obs: Dictionary, all_worker_ids: bool = false) -> String:
 	return "\n".join(L)
 
 
-static func user_message_lite(obs: Dictionary, ctx: Dictionary, notes: Array, advice: Dictionary, text_protocol: bool, plan: bool = false, all_worker_ids: bool = false) -> String:
+static func user_message_lite(obs: Dictionary, ctx: Dictionary, notes: Array, advice: Dictionary, text_protocol: bool, plan: bool = false, all_worker_ids: bool = false, show_cost: bool = true) -> String:
 	var lines := PackedStringArray()
 	var tick: int = int(obs.get("tick", ctx.get("tick", 0)))
 	lines.append("Tick %d (%s)." % [tick, String(obs.get("clock", _clock(tick)))])
@@ -390,7 +392,7 @@ static func user_message_lite(obs: Dictionary, ctx: Dictionary, notes: Array, ad
 	var lc: Dictionary = ctx.get("last_cost", {})
 	var c_ms: int = int(ld.get("cost_ms", lc.get("ms", 0)))
 	var c_ticks: int = int(ld.get("cost_ticks", lc.get("ticks", 0)))
-	if c_ms > 0 or c_ticks > 0:
+	if show_cost and (c_ms > 0 or c_ticks > 0):
 		lines.append("Your last decision took %d ms = %d ticks of game time." % [c_ms, c_ticks])
 	var lr := results_text(ctx.get("last_results", []))
 	if lr != "":

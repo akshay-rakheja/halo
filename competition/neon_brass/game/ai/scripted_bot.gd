@@ -73,6 +73,19 @@ var _cost_floor: Dictionary = {}      # learned minimum costs (orders that silen
 var _train_probe: Dictionary = {}     # building id -> {"unit", "brass"} for trains issued into an empty queue
 var _last_errors: Dictionary = {}     # error code -> count, from ctx.last_results
 var _enemy_start := Vector2(-1, -1)   # from obs.map.enemy_start (public map info) if present
+# Strategy knobs beyond the levels (all off by default, so easy/normal/hard are unchanged; league variants set them):
+#   target "hq"|"economy"|"army": what an attack wave goes for first (economy = the enemy mining area, mirrored
+#     from our own; army = the nearest visible enemy army away from our base), the hq after that
+#   harass N (+ harass_at): a raiding squad of N units kept apart from the main army, sent at the enemy workers
+#   tank_ratio r: barracks hold off on infantry while tanks are under r of the army and brass is short; extra
+#     factories need no second barracks when r >= 0.5
+#   stage_fwd d: tiles from the hq to the staging point (7 by default; the regroup point is d + 7)
+#   all_in: no more workers once the first wave has gone out
+var _harass_ids: Array = []
+var _harass_refill := 0
+var _last_harass_order := -100000
+var _eco_done := false
+var _target_kind := "hq"
 
 
 func _init(p_player: int = 0, p_config: Dictionary = {}, p_faction: String = "") -> void:
@@ -288,12 +301,17 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 		_learn_costs(buildings, tick)
 	var workers: Array = units.filter(func(u): return u.type == "worker")
 	var army: Array = units.filter(func(u): return ARMY_TYPES.has(u.type))
+	var all_army: Array = army   # army minus the harass squad below; abilities use every unit
+	if int(P.get("harass", 0)) > 0:
+		_harass_ids = _harass_ids.filter(func(id): return all_army.any(func(u): return int(u.id) == int(id)))
+		army = army.filter(func(u): return not _harass_ids.has(int(u.id)))
 	var enemies: Array = obs.get("visible_enemies", [])
 	var nodes: Array = obs.get("visible_resources", []).filter(func(r): return int(r.get("amount", 1)) > 0)
 	var home: Vector2 = _v(hq) if not hq.is_empty() else (_v(buildings[0]) if not buildings.is_empty() else Vector2(mw / 2.0, mh / 2.0))
 	var center := Vector2(mw / 2.0, mh / 2.0)
 	var fwd := (center - home).normalized() if center.distance_to(home) > 0.5 else Vector2(1, 1).normalized()
-	var staging := home + fwd * 7.0
+	var stage_d := float(P.get("stage_fwd", 7.0))
+	var staging := home + fwd * stage_d
 	staging = Vector2(clampf(staging.x, 1, mw - 2), clampf(staging.y, 1, mh - 2))
 	for kb in obs.get("known_enemy_buildings", []):
 		if String(kb.get("type", "")) == "hq":
@@ -397,7 +415,7 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 	var surplus: bool = brass >= _cost("barracks") + _cost("tank") and all_busy and done.barracks >= 1 \
 			and workers.size() >= want_workers - 2
 	if surplus:
-		if count.factory >= 1 and count.factory < int(P.max_factory) and count.barracks >= 2:
+		if count.factory >= 1 and count.factory < int(P.max_factory) and (count.barracks >= 2 or float(P.get("tank_ratio", -1.0)) >= 0.5):
 			want_factory = count.factory + 1
 		elif count.barracks < int(P.max_barracks):
 			want_barracks = count.barracks + 1
@@ -423,7 +441,8 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 			why.append("saving for %s (%d/%d)" % [build_next, brass, c])
 
 	# Workers (after deciding about the build so we can save).
-	if not hq.is_empty() and workers.size() + queued_workers < want_workers and _queue_len(hq) < int(P.queue_depth) \
+	var all_in_now: bool = P.get("all_in", false) and _waves_sent >= 1
+	if not hq.is_empty() and not all_in_now and workers.size() + queued_workers < want_workers and _queue_len(hq) < int(P.queue_depth) \
 			and pop < pop_cap and brass - reserved_brass >= _cost("worker"):
 		_train(cmds, hq, "worker", brass, tick)
 		brass -= _cost("worker")
@@ -449,6 +468,11 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 		if unit_t == "infantry" and P.get("tank_pref", false) and done.factory >= 1 \
 				and brass >= _cost("tank") + _cost("infantry") and pop_cap - pop <= _Rules.pop("tank", faction) + _Rules.pop("infantry", faction):
 			continue
+		var tr := float(P.get("tank_ratio", -1.0))
+		if unit_t == "infantry" and tr >= 0.0 and done.factory >= 1 and brass - reserved_brass < _cost("tank") + _cost("infantry"):
+			var n_tanks := all_army.filter(func(u): return String(u.type) == "tank").size()
+			if float(n_tanks) < tr * float(maxi(1, all_army.size())):
+				continue
 		if _queue_len(b) < depth and pop + _Rules.pop(unit_t, faction) <= pop_cap \
 				and brass - reserved_brass >= _cost(unit_t):
 			_train(cmds, b, unit_t, brass, tick)
@@ -485,11 +509,12 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 			strong_enough = my_val >= _enemy_value_est * float(P.advantage)
 		if not _attack_active and (army.size() >= _wave_size and strong_enough or maxed) and tick >= int(P.attack_after):
 			_attack_active = true
+			_eco_done = false
 			_waves_sent += 1
 			_last_attack_order = -100000
 			_regroup_until = tick + 400 if P.regroup else -1
 			why.append("wave %d: attacking with %d units (enemy est %.0f)" % [_waves_sent, army.size(), _enemy_army_est])
-		var fwd_rally := home + fwd * 14.0
+		var fwd_rally := home + fwd * (stage_d + 7.0)
 		if _attack_active and tick < _regroup_until:
 			var near_rally := army.filter(func(u): return _v(u).distance_to(fwd_rally) < 5.0).size()
 			if near_rally >= int(ceil(army.size() * 0.8)):
@@ -516,7 +541,8 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 				_attack_active = false
 				_wave_size += int(P.wave_growth)
 			else:
-				var target := _enemy_target(home, mw, mh)
+				var target := _wave_target(home, nodes, enemies, army_c, mw, mh)
+				var tmode := String(P.get("target", "hq"))
 				var ehq_visible: Dictionary = {}
 				for e in enemies:
 					if String(e.get("type", "")) == "hq":
@@ -529,11 +555,20 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 						why.append("focus enemy HQ %d" % int(ehq_visible.id))
 				elif tick - _last_attack_order >= int(P.reissue):
 					# Target found empty? Move on to the next guess.
-					if army_c.distance_to(target) < 5.0 and near_enemies.is_empty() and ehq_visible.is_empty():
+					if army_c.distance_to(target) < 5.0 and near_enemies.is_empty() and ehq_visible.is_empty() \
+							and tmode == "economy" and not _eco_done:
+						_eco_done = true   # the mining area is clear: on to the hq
+						target = _enemy_target(home, mw, mh)
+						_target_kind = "hq"
+					elif army_c.distance_to(target) < 5.0 and near_enemies.is_empty() and ehq_visible.is_empty():
 						_targets_cleared.append(target)
 						if _known_enemy_hq.is_empty() == false and _v(_known_enemy_hq).distance_to(target) < 6.0:
 							_known_enemy_hq = {}
 						target = _enemy_target(home, mw, mh)
+					if _target_kind == "economy":
+						why.append("raid economy at (%d,%d)" % [target.x, target.y])
+					elif _target_kind == "army":
+						why.append("hunt army at (%d,%d)" % [target.x, target.y])
 					if P.regroup and army_c.distance_to(target) > 12.0:
 						# Advance as a blob: step 8 tiles from the centroid; stragglers converge.
 						var step_p: Vector2 = army_c + (Vector2(target) - army_c).normalized() * 8.0
@@ -555,13 +590,38 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 		else:
 			why.append("army %d/%d gathering at staging" % [army.size(), _wave_size])
 
+	# --- 5b. Harass squad: N units kept apart, raiding the enemy mining area ----------
+	var hz := int(P.get("harass", 0))
+	if hz > 0 and tick >= int(P.get("harass_at", 2400)):
+		if _harass_ids.size() < maxi(1, hz / 2) and army.size() >= hz + 2 and tick >= _harass_refill and not defending:
+			var pool: Array = army.filter(func(u): return String(u.type) == "infantry")
+			if pool.size() < hz:
+				pool = army
+			for u in pool.slice(0, hz):
+				if not _harass_ids.has(int(u.id)):
+					_harass_ids.append(int(u.id))
+			army = army.filter(func(u): return not _harass_ids.has(int(u.id)))
+			_harass_refill = tick + 1200
+		if not _harass_ids.is_empty() and tick - _last_harass_order >= int(P.reissue):
+			var squad: Array = all_army.filter(func(u): return _harass_ids.has(int(u.id)))
+			var sc := _centroid(squad)
+			var foes: Array = enemies.filter(func(e): return ARMY_TYPES.has(String(e.get("type", ""))) and _v(e).distance_to(sc) < 8.0)
+			if foes.size() > squad.size():
+				cmds.append({"tool": "move", "units": _ids(squad), "x": _snap(staging.x, mw), "y": _snap(staging.y, mh)})
+				why.append("harass squad falls back from %d enemies" % foes.size())
+			else:
+				var eco := _eco_target(home, nodes, mw, mh)
+				cmds.append({"tool": "attack_move", "units": _ids(squad), "x": eco.x, "y": eco.y})
+				why.append("harass: %d units -> (%d,%d)" % [squad.size(), eco.x, eco.y])
+			_last_harass_order = tick
+
 	# Hackers: hijack enemy workers in range. Give up if it never works (sim without abilities).
 	for id in _hijack_targets:
 		if units.any(func(u): return int(u.id) == int(id)):
 			_hijack_wins += 1
 	_hijack_targets.clear()
 	if P.hijack and faction == "hackers" and (_hijack_tries < 4 or _hijack_wins > 0):
-		for u in army:
+		for u in all_army:
 			if u.type != "infantry" or tick < int(_hijack_ready.get(int(u.id), 0)):
 				continue
 			for e in enemies:
@@ -587,9 +647,16 @@ func decide(obs: Dictionary, ctx: Dictionary) -> Dictionary:
 		d.prompt_meta.merge({"teacher": true, "prompt_style": "rules" if bool(_teacher.get("rules", false)) else "lite",
 			"system_prompt": lm.system,
 			"user_prompt": lm.user, "system_hash": str(String(lm.system).hash()), "prompt_opts": _teacher.duplicate()}, true)
+		var plan := ""
 		if bool(_teacher.get("plan", true)):
-			d.raw["plan"] = plan_text(why, out)
-		_teacher_notes.push(tick, _PromptLib.summarize("", out))
+			plan = plan_text(why, out)
+			d.raw["plan"] = plan
+		# Notes as an LLM seat writes them (its PLAN line and the tools it called), so the recorded prompts match
+		# what the student sees in its own games. Rules recordings leave wait() out: their SFT rows strip it.
+		var noted: Array = out
+		if bool(_teacher.get("rules", false)):
+			noted = out.filter(func(c): return String(c.get("tool", "")) != "wait")
+		_teacher_notes.push(tick, _PromptLib.summarize(("PLAN: " + plan) if plan != "" else "", noted))
 	decision_made.emit(player, d)
 	return d
 
@@ -607,6 +674,10 @@ const _PLAN_RULES := [
 	["^attack-move (\\d+) units -> \\((\\d+),(\\d+)\\)", "m", "attack-move $1 units to ($2,$3)"],
 	["^army (\\d+)/(\\d+) gathering", "m", "build the army up to $2 units at the staging point ($1 so far)"],
 	["^hijack worker (\\d+)", "m", "hijack enemy worker $1"],
+	["^raid economy at \\((\\d+),(\\d+)\\)", "m", "hit the enemy mining area at ($1,$2)"],
+	["^hunt army at \\((\\d+),(\\d+)\\)", "m", "go after the enemy army at ($1,$2)"],
+	["^harass: (\\d+) units -> \\((\\d+),(\\d+)\\)", "m", "send $1 units to raid the enemy workers at ($2,$3)"],
+	["^harass squad falls back", "m", "pull the raiding squad back to the staging point"],
 	["^scout (\\d+) -> \\((\\d+),(\\d+)\\)", "m", "scout toward ($2,$3) to find the enemy"],
 	["^eco: (\\d+) idle workers", "e", "send $1 idle workers to brass"],
 	["^build (\\w+) at \\((\\d+),(\\d+)\\)", "e", "build a $1 at ($2,$3)"],
@@ -711,6 +782,45 @@ static func _pick_builder(workers: Array, home: Vector2, exclude: Array) -> int:
 
 ## Where to send the army: last-known enemy HQ, else other known enemy building,
 ## else the mirrored start (maps have symmetric starts), else other corners.
+## Where a wave goes first (P.target): the enemy mining area, the nearest visible enemy army away from our
+## base, or (default, and after the mining area is cleared) the enemy hq. Sets _target_kind for the PLAN line.
+func _wave_target(home: Vector2, nodes: Array, enemies: Array, army_c: Vector2, mw: int, mh: int) -> Vector2i:
+	var mode := String(P.get("target", "hq"))
+	if mode == "army":
+		var foes: Array = enemies.filter(func(e): return ARMY_TYPES.has(String(e.get("type", ""))) \
+				and _v(e).distance_to(home) > float(P.defend_radius))
+		if not foes.is_empty():
+			foes.sort_custom(func(a, b): return _v(a).distance_to(army_c) < _v(b).distance_to(army_c))
+			_target_kind = "army"
+			var fp := _v(foes[0])
+			return Vector2i(clampi(int(fp.x), 0, mw - 1), clampi(int(fp.y), 0, mh - 1))
+	elif mode == "economy" and not _eco_done:
+		_target_kind = "economy"
+		return _eco_target(home, nodes, mw, mh)
+	_target_kind = "hq"
+	return _enemy_target(home, mw, mh)
+
+
+## The enemy mining area: their base (known hq, public start, or the mirror of ours) offset the way our nearest
+## brass node sits from our hq, mirrored (start layouts are symmetric).
+func _eco_target(home: Vector2, nodes: Array, mw: int, mh: int) -> Vector2i:
+	var base := Vector2(mw - home.x, mh - home.y)
+	if not _known_enemy_hq.is_empty():
+		base = _v(_known_enemy_hq)
+	elif _enemy_start.x >= 0.0:
+		base = _enemy_start
+	var off := Vector2(3, 3) * (fwd_sign(home, mw, mh))
+	if not nodes.is_empty():
+		var n0 := _pick_node(nodes, home, {})
+		off = _v(_find(nodes, n0)) - home
+	var p := base - off
+	return Vector2i(clampi(int(p.x), 1, mw - 2), clampi(int(p.y), 1, mh - 2))
+
+
+static func fwd_sign(home: Vector2, mw: int, mh: int) -> Vector2:
+	return Vector2(-1.0 if home.x < mw / 2.0 else 1.0, -1.0 if home.y < mh / 2.0 else 1.0)
+
+
 func _enemy_target(home: Vector2, mw: int, mh: int) -> Vector2i:
 	if not _known_enemy_hq.is_empty():
 		var p := _v(_known_enemy_hq)

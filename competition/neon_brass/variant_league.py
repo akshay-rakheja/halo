@@ -27,6 +27,7 @@ the student's pace comes from its own latency, not from waits copied from a bot.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import random
@@ -36,7 +37,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import is_eval_seed, read_jsonl  # noqa: E402
+from common import is_eval_seed, iter_trace_files, read_jsonl  # noqa: E402
 
 ANCHORS = ("easy", "normal", "hard")
 ORDERS = (["hackers", "suits"], ["suits", "hackers"])
@@ -44,31 +45,104 @@ RULES_PROMPT = {"rules": True, "native_tools": True, "plan": True, "max_commands
 PACED_EVERY = (60, 80, 100, 100, 120, 150)   # ticks between decisions, weighted toward Gemma's local ~100
 FAST_EVERY = (10, 20, 40)
 
-# Knob ranges per archetype: (lo, hi) ints/floats are uniform, tuples of choices pick one, a bare value is fixed.
+# Knob ranges per archetype: (lo, hi) ints/floats are uniform, lists pick one, a bare value is fixed. The last five
+# knobs (target, harass, tank_ratio, stage_fwd, all_in) are the scripted bot's strategy options beyond its levels.
 _COMMON = {"reissue": (40, 300), "queue_depth": (1, 3), "defend_radius": (8.0, 20.0), "retreat_frac": (0.0, 0.45),
            "regroup": [True, False], "value_compare": [True, False], "carry_scaled_workers": [True, False],
            "hijack": [True, False], "pull_workers": [False, False, True], "focus_hq": [True, True, False],
-           "tank_pref": [False, False, True], "scout_at": [-1, 900, 1500, 2400, 4000]}
+           "tank_pref": [False, False, True], "scout_at": [-1, 900, 1500, 2400, 4000],
+           "target": ["hq", "hq", "economy", "army"], "harass": [0, 0, 0, 2, 3], "harass_at": (1200, 4800),
+           "tank_ratio": [-1.0, -1.0, 0.2, 0.4], "stage_fwd": (5.0, 12.0), "all_in": [False, False, False, True]}
 ARCHETYPES = {
     "rush": {"workers": (6, 9), "barracks_at": (4, 6), "max_barracks": (2, 3), "max_factory": 1,
              "factory_at": [9000, 99999], "first_wave": (4, 7), "wave_growth": (0, 2), "attack_after": (1200, 2400),
-             "advantage": (0.0, 0.6), "retreat_frac": (0.0, 0.2), "focus_hq": True},
+             "advantage": (0.0, 0.6), "retreat_frac": (0.0, 0.2), "focus_hq": True, "tank_ratio": -1.0},
     "boom": {"workers": (14, 20), "barracks_at": (7, 10), "max_barracks": (2, 4), "max_factory": (1, 2),
              "factory_at": (2400, 4800), "first_wave": (12, 20), "wave_growth": (3, 6), "attack_after": (4800, 8400),
-             "advantage": (0.8, 1.5), "retreat_frac": (0.2, 0.4), "regroup": True},
-    "tank": {"workers": (10, 16), "barracks_at": (5, 7), "max_barracks": (1, 2), "max_factory": (2, 3),
-             "factory_at": (1500, 3000), "tank_pref": True, "first_wave": (6, 12), "wave_growth": (2, 4),
-             "attack_after": (3000, 6000), "advantage": (0.5, 1.3)},
+             "advantage": (0.8, 1.5), "retreat_frac": (0.2, 0.4), "regroup": True, "all_in": False},
+    "tank": {"workers": (10, 16), "barracks_at": (5, 7), "max_barracks": 1, "max_factory": (2, 4),
+             "factory_at": (1200, 2400), "tank_pref": True, "tank_ratio": (0.6, 1.0), "first_wave": (5, 10),
+             "wave_growth": (1, 3), "attack_after": (3000, 6000), "advantage": (0.5, 1.3)},
     "turtle": {"workers": (12, 18), "barracks_at": (6, 8), "max_barracks": (2, 3), "max_factory": (1, 2),
-               "factory_at": (2400, 6000), "defend_radius": (18.0, 24.0), "first_wave": (14, 22),
+               "factory_at": (2400, 6000), "defend_radius": (18.0, 24.0), "first_wave": (14, 22), "stage_fwd": (3.0, 6.0),
                "wave_growth": (2, 5), "attack_after": (7200, 12000), "advantage": (1.2, 2.0), "pull_workers": True},
     "raider": {"workers": (10, 14), "barracks_at": (5, 7), "max_barracks": (1, 3), "max_factory": 1,
                "factory_at": (3000, 7200), "hijack": True, "scout_at": [600, 900, 1500], "first_wave": (6, 10),
-               "wave_growth": (1, 3), "attack_after": (2400, 4800), "advantage": (0.3, 1.0)},
-    "wild": {"workers": (6, 20), "barracks_at": (4, 10), "max_barracks": (1, 4), "max_factory": (1, 3),
+               "wave_growth": (1, 3), "attack_after": (2400, 4800), "advantage": (0.3, 1.0), "target": "economy"},
+    "harasser": {"workers": (10, 16), "barracks_at": (4, 7), "max_barracks": (2, 3), "max_factory": (1, 2),
+                 "factory_at": (2400, 9000), "harass": (2, 6), "harass_at": (900, 3000), "hijack": True,
+                 "first_wave": (8, 16), "wave_growth": (2, 4), "attack_after": (4200, 9000), "advantage": (0.6, 1.5)},
+    "hunter": {"workers": (10, 16), "barracks_at": (5, 8), "max_barracks": (2, 3), "max_factory": (1, 2),
+               "factory_at": (1800, 5000), "target": "army", "first_wave": (8, 14), "wave_growth": (1, 4),
+               "attack_after": (2400, 6000), "advantage": (0.8, 1.6), "regroup": True, "retreat_frac": (0.2, 0.45)},
+    "allin": {"workers": (5, 9), "barracks_at": (3, 6), "max_barracks": (2, 4), "max_factory": [1, 1, 2],
+              "factory_at": [3600, 99999], "all_in": True, "first_wave": (6, 14), "wave_growth": (0, 2),
+              "attack_after": (1500, 3600), "advantage": (0.0, 0.8), "retreat_frac": 0.0, "stage_fwd": (10.0, 18.0)},
+    "forward": {"workers": (10, 16), "barracks_at": (5, 8), "max_barracks": (2, 3), "max_factory": (1, 2),
+                "factory_at": (2400, 6000), "stage_fwd": (14.0, 22.0), "first_wave": (6, 12), "wave_growth": (1, 3),
+                "attack_after": (2400, 5400), "advantage": (0.4, 1.2), "defend_radius": (8.0, 12.0)},
+    "wild": {"workers": (5, 20), "barracks_at": (3, 10), "max_barracks": (1, 4), "max_factory": (1, 4),
              "factory_at": (1200, 99999), "first_wave": (4, 22), "wave_growth": (0, 6), "attack_after": (1200, 12000),
-             "advantage": (0.0, 2.0)},
+             "advantage": (0.0, 2.0), "harass": (0, 6), "tank_ratio": [-1.0, 0.0, 0.3, 0.6, 0.9],
+             "stage_fwd": (3.0, 22.0), "target": ["hq", "economy", "army"]},
 }
+# Encoding for the diversity pick: numeric knobs scaled to [0,1] over these spans, booleans 0/1, target one-hot.
+_SPAN = {"reissue": (40, 300), "queue_depth": (1, 3), "defend_radius": (8, 24), "retreat_frac": (0, 0.45),
+         "workers": (5, 20), "barracks_at": (3, 10), "max_barracks": (1, 4), "max_factory": (1, 4),
+         "first_wave": (4, 22), "wave_growth": (0, 6), "attack_after": (1200, 12000), "advantage": (0, 2),
+         "harass": (0, 6), "harass_at": (900, 4800), "stage_fwd": (3, 22)}
+
+
+def encode(tune: dict) -> list[float]:
+    v = []
+    for k, (lo, hi) in _SPAN.items():
+        v.append((min(hi, max(lo, float(tune.get(k, lo)))) - lo) / (hi - lo))
+    fa = float(tune.get("factory_at", 99999))
+    v += [0.0 if fa >= 9000 else 1.0, min(1.0, fa / 9000.0)]                 # whether / when a factory comes
+    sa = float(tune.get("scout_at", -1))
+    v += [0.0 if sa < 0 else 1.0, 0.0 if sa < 0 else min(1.0, sa / 4000.0)]
+    tr = float(tune.get("tank_ratio", -1.0))
+    v += [0.0 if tr < 0 else 1.0, max(0.0, tr)]
+    for b in ("regroup", "value_compare", "carry_scaled_workers", "hijack", "pull_workers", "focus_hq", "tank_pref", "all_in"):
+        v.append(1.0 if tune.get(b) else 0.0)
+    v += [1.0 if tune.get("target", "hq") == t else 0.0 for t in ("hq", "economy", "army")]
+    return v
+
+
+def diverse_pick(rng: random.Random, n: int, candidates_per: int, paced_every: tuple, prefix: str) -> list[dict]:
+    """n variants spread over the strategy space: candidates_per random draws per archetype, then farthest-point
+    selection (each pick maximises its distance to every earlier pick) with an equal quota per archetype. Paces are
+    dealt round-robin inside each archetype, so every style plays at every pace."""
+    archs = sorted(ARCHETYPES)
+    quota = {a: n // len(archs) + (1 if i < n % len(archs) else 0) for i, a in enumerate(archs)}
+    cands = [(a, {k: _draw(rng, v) for k, v in sorted({**_COMMON, **ARCHETYPES[a]}.items())})
+             for a in archs for _ in range(candidates_per)]
+    vecs = [encode(t) for _, t in cands]
+    mind = [float("inf")] * len(cands)
+    taken = {a: 0 for a in archs}
+    chosen = []
+    first = rng.randrange(len(cands))
+    while len(chosen) < n:
+        if not chosen:
+            i = first
+        else:
+            i = max((j for j in range(len(cands)) if taken[cands[j][0]] < quota[cands[j][0]] and mind[j] > 0),
+                    key=lambda j: mind[j])
+        a, tune = cands[i]
+        taken[a] += 1
+        chosen.append(i)
+        vi = vecs[i]
+        for j, vj in enumerate(vecs):
+            d = sum((x - y) ** 2 for x, y in zip(vi, vj))
+            if d < mind[j]:
+                mind[j] = d
+    out = []
+    for k, i in enumerate(chosen):
+        a, tune = cands[i]
+        t = dict(tune)
+        t["every"] = paced_every[sum(1 for c in chosen[:k] if cands[c][0] == a) % len(paced_every)]
+        out.append({"name": f"{prefix}{k:03d}-{a}-p", "archetype": a, "paced": True, "tune": t})
+    return out
 
 
 def _draw(rng: random.Random, spec):
@@ -156,7 +230,16 @@ def paced_every(a) -> tuple:
 
 def gen(a) -> dict:
     rng = random.Random(a.seed)
-    if a.parent_batch:
+    if a.rematch:
+        return rematch(a, rng)
+    if a.diverse:
+        paced = diverse_pick(rng, a.variants, a.candidates, paced_every(a), a.prefix)
+        opponents = [{"name": lv, "archetype": "anchor", "paced": False, "tune": {}} for lv in ANCHORS]
+        variants = paced + opponents
+        how = (f"{len(paced)} variants picked for spread over the strategy space ({len(ARCHETYPES)} archetypes x "
+               f"{a.candidates} candidates, farthest-point), every one recording, plus easy/normal/hard")
+        opponents = variants
+    elif a.parent_batch:
         paced, opponents = evolve_pool(a, rng)
         variants = paced + opponents
         how = (f"evolved from {a.parent_batch}: top {a.keep} paced variants + mutants + {a.fresh} fresh; "
@@ -166,8 +249,8 @@ def gen(a) -> dict:
         variants = [sample_variant(rng, i, i < n_paced, paced_every=paced_every(a)) for i in range(a.variants)]
         variants += [{"name": lv, "archetype": "anchor", "paced": False, "tune": {}} for lv in ANCHORS]
         paced = [v for v in variants if v["paced"]]
-        opponents = variants
         how = f"{a.variants} sampled variants ({n_paced} paced) plus easy/normal/hard anchors"
+        opponents = variants
     if not paced:
         raise SystemExit("no paced variants: nothing would record a prompt")
     strong_anchors = [v for v in variants if v["archetype"] == "anchor" and v["name"] in ("normal", "hard")]
@@ -188,6 +271,35 @@ def gen(a) -> dict:
             "base_config": {"map": "res://data/maps/district_one.json", "max_ticks": a.max_ticks, "time_mode": "fast",
                             "trace_lean": True},
             "factions": [list(o) for o in ORDERS], "timeout_s": 900,
+            "variants": variants, "pairings": pairings}
+
+
+def rematch(a, rng: random.Random) -> dict:
+    """Another round between the same variants (no mutation), opponents drawn near or a bit above each recording
+    variant's rating so more games are between strong players; --anchor-frac of games against normal/hard."""
+    parent = json.loads(Path(a.parent_batch).read_text())
+    variants = parent["variants"]
+    elo = {r["variant"]: r["elo"] for r in json.loads(Path(a.parent_ratings).read_text())["ratings"]}
+    paced = [v for v in variants if v["paced"]]
+    strong = [v for v in variants if v["name"] in ("normal", "hard")]
+    pairings = []
+    for k, s in enumerate(_training_seeds(a.seed_start, a.games)):
+        x = rng.choice(paced)
+        if strong and rng.random() < a.anchor_frac:
+            y = rng.choice(strong)
+        else:
+            ex = elo.get(x["name"], 1000.0) + a.rematch_up
+            others = [v for v in variants if v is not x]
+            w = [math.exp(-((elo.get(v["name"], 1000.0) - ex) / a.rematch_width) ** 2) + 1e-6 for v in others]
+            y = rng.choices(others, weights=w)[0]
+        p0, p1 = (x, y) if rng.random() < 0.5 else (y, x)
+        pairings.append({"name": f"g{k:05d}", "v": [p0["name"], p1["name"]], "p0": seat(p0), "p1": seat(p1),
+                         "seeds": [s], "factions": [list(rng.choice(ORDERS))]})
+    return {"batch_id": a.batch_id or Path(a.out).stem,
+            "_doc": f"Scripted-variant league rematch (free, local): the variants of {Path(a.parent_batch).stem} again, "
+                    f"opponents drawn by rating (centre +{a.rematch_up}, width {a.rematch_width}), {a.anchor_frac:.0%} vs "
+                    f"normal/hard; {len(pairings)} games. harass/target/tank_ratio/stage_fwd/all_in are bot knobs.",
+            "base_config": dict(parent["base_config"]), "factions": [list(o) for o in ORDERS], "timeout_s": 900,
             "variants": variants, "pairings": pairings}
 
 
@@ -263,6 +375,94 @@ def rate(a) -> dict:
     return {"games": len(games), "ratings": table}
 
 
+# ----------------------------------------------------------------------------- behaviour diversity
+FP_KEYS = ("first_barracks", "first_factory", "prod_buildings", "workers_by_3min", "first_attack", "first_wave",
+           "tank_share", "hijacks", "retreats", "waves", "harass_orders", "eco_raids", "army_hunts", "workers_total")
+
+
+def fingerprint(decisions: list[dict], horizon: int = 36000) -> dict:
+    """What one seat did in one game, from its accepted commands and the bot's reasons (trace 'thinking')."""
+    fp = {"first_barracks": horizon, "first_factory": horizon, "prod_buildings": 0, "workers_by_3min": 0,
+          "first_attack": horizon, "first_wave": 0, "hijacks": 0, "retreats": 0, "waves": 0,
+          "harass_orders": 0, "eco_raids": 0, "army_hunts": 0, "workers_total": 0}
+    inf = tanks = 0
+    for d in decisions:
+        t = int(d.get("tick", 0))
+        res = d.get("results") or []
+        th = str(d.get("thinking", ""))
+        fp["retreats"] += th.count("retreat:")
+        fp["waves"] += th.count("wave ")
+        fp["harass_orders"] += th.count("harass:")
+        fp["eco_raids"] += th.count("raid economy")
+        fp["army_hunts"] += th.count("hunt army")
+        for i, c in enumerate(d.get("commands") or []):
+            if i < len(res) and isinstance(res[i], dict) and not res[i].get("ok", True):
+                continue
+            tool = c.get("tool")
+            if tool == "build":
+                fp["prod_buildings"] += 1
+                b = c.get("building") or c.get("type")
+                if b == "barracks":
+                    fp["first_barracks"] = min(fp["first_barracks"], t)
+                elif b == "factory":
+                    fp["first_factory"] = min(fp["first_factory"], t)
+            elif tool == "train":
+                n = int(c.get("count", 1))
+                if c.get("unit") == "worker":
+                    fp["workers_total"] += n
+                    if t < 3600:
+                        fp["workers_by_3min"] += n
+                elif c.get("unit") == "infantry":
+                    inf += n
+                elif c.get("unit") == "tank":
+                    tanks += n
+            elif tool in ("attack_move", "attack") and len(c.get("units") or []) >= 3 and fp["first_attack"] == horizon:
+                fp["first_attack"], fp["first_wave"] = t, len(c["units"])
+            elif tool == "use_ability":
+                fp["hijacks"] += 1
+    fp["tank_share"] = round(tanks / (inf + tanks), 3) if inf + tanks else 0.0
+    return fp
+
+
+def diversity(a) -> dict:
+    """Median fingerprint per variant, z-scored; nearest-neighbour distances and a greedy count of distinct styles."""
+    per = defaultdict(list)
+    for bp, td in zip(a.pairs[::2], a.pairs[1::2]):
+        batch = json.loads(Path(bp).read_text())
+        by_pairing = {p["name"]: p.get("v") for p in batch["pairings"]}
+        for f in iter_trace_files([td]):
+            seats = defaultdict(list)
+            v = None
+            for d in read_jsonl(f):
+                if d.get("type") == "match_start":
+                    v = by_pairing.get(str(d.get("match_id", "")).split("__")[0])
+                elif d.get("type") == "decision":
+                    seats[int(d.get("player", 0))].append(d)
+            if not v:
+                continue
+            for p, ds in seats.items():
+                if v[p] not in ANCHORS:
+                    per[v[p]].append(fingerprint(ds))
+    names = sorted(n for n, fps in per.items() if len(fps) >= a.min_games)
+    med = {n: [sorted(fp[k] for fp in per[n])[len(per[n]) // 2] for k in FP_KEYS] for n in names}
+    cols = list(zip(*med.values()))
+    mu = [sum(c) / len(c) for c in cols]
+    sd = [max(1e-9, (sum((x - m) ** 2 for x in c) / len(c)) ** 0.5) for c, m in zip(cols, mu)]
+    z = {n: [(x - m) / s for x, m, s in zip(med[n], mu, sd)] for n in names}
+
+    def dist(p, q):
+        return sum((x - y) ** 2 for x, y in zip(z[p], z[q])) ** 0.5
+    nn = {n: min((dist(n, m), m) for m in names if m != n) for n in names}
+    styles = []                       # greedy: a variant starts a new style unless it is within radius of one
+    for n in names:
+        if not any(dist(n, c) < a.radius for c in styles):
+            styles.append(n)
+    close = sorted((round(d, 2), n, m) for n, (d, m) in nn.items() if d < a.radius)
+    return {"variants": len(names), "distinct_styles": len(styles), "radius": a.radius,
+            "nn_distance_median": round(sorted(d for d, _ in nn.values())[len(nn) // 2], 2),
+            "near_duplicates": close[:40], "fingerprints": {n: dict(zip(FP_KEYS, med[n])) for n in names}}
+
+
 # ----------------------------------------------------------------------------- SFT selection
 def _strip_wait(row: dict) -> dict | None:
     """Drop wait() calls from the assistant turn (the student's pace is its own latency); None if nothing is left."""
@@ -280,42 +480,122 @@ def _strip_wait(row: dict) -> dict | None:
 
 
 def select(a) -> dict:
-    batch = json.loads(Path(a.batch).read_text())
+    """Winning turns of recording seats against opponents rated >= --min-opp-elo, wait() stripped. Then, so no
+    style or side dominates: at most --cap-per-variant rows per variant and, with --balance-factions, as many
+    Hackers rows as Suits rows (random, seeded). Two passes over the export; rows are never all held in memory."""
     elo = {r["variant"]: r["elo"] for r in json.loads(Path(a.ratings).read_text())["ratings"]}
-    paced = {v["name"] for v in batch.get("variants", []) if v.get("paced")}
-    every = {v["name"]: v.get("tune", {}).get("every") for v in batch.get("variants", [])}
-    by_pairing = {p["name"]: p["v"] for p in batch["pairings"]}
+    paced, every, by_pairing = set(), {}, {}
+    for bp in a.batch.split(","):
+        batch = json.loads(Path(bp).read_text())
+        paced |= {v["name"] for v in batch.get("variants", []) if v.get("paced")}
+        every.update({v["name"]: v.get("tune", {}).get("every") for v in batch.get("variants", [])})
+        tag = batch.get("batch_id", "")
+        by_pairing.update({(tag, p["name"]): p["v"] for p in batch["pairings"]})
     stats = defaultdict(int)
-    kept_games = set()
+
+    def league_seat(md):
+        if md.get("variant") and md.get("opponent"):   # a row select() already kept: it names both seats
+            p = int(md.get("player", 0))
+            return [md["variant"], md["opponent"]] if p == 0 else [md["opponent"], md["variant"]]
+        mid = str(md.get("match_id", ""))
+        tag = str(md.get("batch_id", "")) or a.batch_tag
+        v = by_pairing.get((tag, mid.split("__")[0]))
+        if v is None and len({t for t, _ in by_pairing}) == 1:   # one league: match ids alone are unique
+            v = by_pairing.get((next(iter(by_pairing))[0], mid.split("__")[0]))
+        return v
+
+    eligible = []                       # (row index, variant, faction)
+    seen_rows: set[str] = set()
+    for i, row in enumerate(read_jsonl(Path(a.inp))):
+        md = row.get("metadata") or {}
+        v = league_seat(md)
+        p = int(md.get("player", -1))
+        if v is None or p not in (0, 1):
+            stats["not_league"] += 1
+        elif v[p] not in paced:
+            stats["not_recorded_seat"] += 1
+        elif not md.get("won", False):
+            stats["not_won"] += 1
+        elif elo.get(v[1 - p], 0.0) < a.min_opp_elo:
+            stats["weak_opponent"] += 1
+        elif (sr := _strip_wait(row)) is None:
+            stats["wait_only"] += 1
+        else:
+            key = hashlib.sha1(json.dumps(sr["prompt"][1:], sort_keys=True).encode()).hexdigest()
+            if key in seen_rows:            # same state text and same answer (e.g. an opening two games share)
+                stats["duplicate"] += 1
+                continue
+            seen_rows.add(key)
+            eligible.append((i, v[p], str(md.get("faction", "?"))))
+    rng = random.Random(a.seed)
+    rng.shuffle(eligible)
+    if a.cap_per_variant:
+        seen = defaultdict(int)
+        capped = []
+        for e in eligible:
+            seen[e[1]] += 1
+            if seen[e[1]] <= a.cap_per_variant:
+                capped.append(e)
+        stats["over_variant_cap"] = len(eligible) - len(capped)
+        eligible = capped
+    if a.balance_factions:
+        by_f = defaultdict(list)
+        for e in eligible:
+            by_f[e[2]].append(e)
+        n = min(len(by_f.get("hackers", [])), len(by_f.get("suits", [])))
+        eligible = by_f.get("hackers", [])[:n] + by_f.get("suits", [])[:n]
+        stats["faction_balance_dropped"] = sum(len(x) for x in by_f.values()) - len(eligible)
+    keep = {e[0] for e in eligible}
+    kept_games, kept_variants = set(), set()
     with open(a.out, "w") as fo:
-        for row in read_jsonl(Path(a.inp)):
+        for i, row in enumerate(read_jsonl(Path(a.inp))):
+            if i not in keep:
+                continue
             md = row.get("metadata") or {}
-            v = by_pairing.get(str(md.get("match_id", "")).split("__")[0])
-            p = int(md.get("player", -1))
-            if v is None or p not in (0, 1):
-                stats["not_league"] += 1
-                continue
-            if v[p] not in paced:
-                stats["not_recorded_seat"] += 1
-                continue
-            if not md.get("won", False):
-                stats["not_won"] += 1
-                continue
-            opp = elo.get(v[1 - p], 0.0)
-            if opp < a.min_opp_elo:
-                stats["weak_opponent"] += 1
-                continue
+            v = league_seat(md)
+            p = int(md["player"])
             r = _strip_wait(row)
-            if r is None:
-                stats["wait_only"] += 1
-                continue
-            r["metadata"] = dict(md, source="league", variant=v[p], opponent=v[1 - p], opponent_elo=opp,
-                                 every=every.get(v[p]))
+            r["metadata"] = dict(md, source="league", variant=v[p], opponent=v[1 - p],
+                                 opponent_elo=elo.get(v[1 - p], 0.0), every=every.get(v[p]))
             fo.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
             stats["kept"] += 1
             kept_games.add(md.get("match_id"))
+            kept_variants.add(v[p])
     stats["games"] = len(kept_games)
+    stats["variants"] = len(kept_variants)
     return dict(stats)
+
+
+def harvest(a) -> dict:
+    """Export a league's winning turns in chunks of trace files (the exporter holds a whole export in memory) and
+    keep only the rows select() would take before its caps: recorded seat, won, opponent >= --min-opp-elo, more
+    than a wait. Run select (with --cap-per-variant / --balance-factions) on the result."""
+    import contextlib
+    import io
+    import halo_export
+    files = [str(f) for f in iter_trace_files([a.trace_dir])]
+    out = Path(a.out)
+    tmp = out.with_name(out.stem + ".chunk.jsonl")
+    sel = out.with_name(out.stem + ".chunk.sel.jsonl")
+    total = defaultdict(int)
+    with open(out, "w") as fo:
+        for i in range(0, len(files), a.chunk):
+            with contextlib.redirect_stdout(io.StringIO()):
+                halo_export.main([*files[i:i + a.chunk], "--winner-only", "--controller-type", "scripted",
+                                  "--plan-placement", "split", "--thinking-style", "none", "--out", str(tmp)])
+            st = select(argparse.Namespace(batch=a.batch, ratings=a.ratings, inp=str(tmp), min_opp_elo=a.min_opp_elo,
+                                           out=str(sel), cap_per_variant=0, balance_factions=False, batch_tag="", seed=0))
+            for k, v in st.items():
+                if k not in ("games", "variants"):
+                    total[k] += v
+            total["games"] += st.get("games", 0)
+            with open(sel) as fs:
+                for line in fs:
+                    fo.write(line)
+            for f in (tmp, sel, Path(str(tmp) + ".halo.yaml")):
+                f.unlink(missing_ok=True)
+            print(json.dumps({"files": min(i + a.chunk, len(files)), "of": len(files), "kept": total["kept"]}), flush=True)
+    return dict(total)
 
 
 def main(argv=None) -> int:
@@ -337,15 +617,36 @@ def main(argv=None) -> int:
     g.add_argument("--prefix", default="w", help="evolve: name prefix of the mutants (unique per generation)")
     g.add_argument("--fresh", type=int, default=0, help="evolve: new random paced variants added for diversity")
     g.add_argument("--paced-every", default="", help="comma list of decision intervals (ticks) for paced variants")
+    g.add_argument("--diverse", action="store_true", help="pick --variants recording variants by farthest-point spread")
+    g.add_argument("--candidates", type=int, default=800, help="diverse: random candidates per archetype")
+    g.add_argument("--rematch", action="store_true", help="replay --parent-batch's variants, opponents by rating")
+    g.add_argument("--rematch-up", type=float, default=50.0, help="rematch: opponents centred this far above")
+    g.add_argument("--rematch-width", type=float, default=200.0)
     g.add_argument("--out", required=True)
     r = sub.add_parser("rate", help="ratings over one or more leagues: batch trace_dir [batch trace_dir ...]")
     r.add_argument("pairs", nargs="+")
     r.add_argument("--out", required=True)
+    dv = sub.add_parser("diversity", help="behaviour fingerprints: batch trace_dir [batch trace_dir ...]")
+    dv.add_argument("pairs", nargs="+")
+    dv.add_argument("--radius", type=float, default=1.0, help="z-space distance under which two variants count as one style")
+    dv.add_argument("--min-games", type=int, default=3)
+    dv.add_argument("--out", required=True)
+    hv = sub.add_parser("harvest", help="chunked export + select filters: batch ratings trace_dir --out")
+    hv.add_argument("batch")
+    hv.add_argument("ratings")
+    hv.add_argument("trace_dir")
+    hv.add_argument("--min-opp-elo", type=float, default=0.0)
+    hv.add_argument("--chunk", type=int, default=200, help="trace files per export chunk")
+    hv.add_argument("--out", required=True)
     s = sub.add_parser("select")
     s.add_argument("batch")
     s.add_argument("ratings")
     s.add_argument("inp")
     s.add_argument("--min-opp-elo", type=float, default=0.0)
+    s.add_argument("--cap-per-variant", type=int, default=0, help="max rows per variant (0 = no cap)")
+    s.add_argument("--balance-factions", action="store_true", help="as many Hackers rows as Suits rows")
+    s.add_argument("--batch-tag", default="", help="batch_id of the export when several batches are passed")
+    s.add_argument("--seed", type=int, default=0)
     s.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "gen":
@@ -358,6 +659,12 @@ def main(argv=None) -> int:
         Path(a.out).write_text(json.dumps(res, indent=1))
         print(json.dumps({"games": res["games"], "top": res["ratings"][:5],
                           "anchors": [x for x in res["ratings"] if x["archetype"] == "anchor"]}, indent=1))
+    elif a.cmd == "harvest":
+        print(json.dumps(harvest(a)))
+    elif a.cmd == "diversity":
+        res = diversity(a)
+        Path(a.out).write_text(json.dumps(res, indent=1))
+        print(json.dumps({k: v for k, v in res.items() if k != "fingerprints"}, indent=1))
     else:
         print(json.dumps(select(a)))
     return 0

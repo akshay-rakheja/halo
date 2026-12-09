@@ -25,6 +25,11 @@ func run(t) -> bool:
 	t.check(ru.begins_with("You play the CORPORATE SUITS. Tick limit 36000."), "rules user message names the side and limit")
 	t.check(not ru.contains("ADVISOR"), "rules user message has no advisor block")
 	t.check(ru.contains("Your workers: ") and ru.contains("[ids "), "rules state lists every worker id")
+	var costed := {"tick": 3000, "max_ticks": 36000, "last_cost": {"ms": 3700, "ticks": 74}}
+	t.check(not Prompt.user_message_rules(ro, costed, [], "suits", true).contains("Your last decision took"),
+		"rules user message has no per-turn cost line (scripted recordings cannot show one)")
+	t.check(Prompt.user_message_lite(ro, costed, [], {}, false).contains("Your last decision took "),
+		"lite user message keeps the cost line")
 	var wl := ""
 	for ln in Prompt.state_text(ro).split("\n"):
 		if ln.begins_with("Your workers"):

@@ -1,0 +1,62 @@
+# LoRA SFT v3 of Gemma 4 E2B from the base, rules-only: the system prompt is the game's rules and unit stats (no
+# advisor, no cheat sheet), rows are winning turns of scripted league variants (300 variants in 10 styles, picked
+# for spread; 6,000 games over two rounds) against opponents rated >= 1000 (normal = 1000, hard = 1299), at most
+# 1,000 rows per variant, Hackers/Suits balanced, duplicates dropped: 44,011 train rows from 176 variants and 630
+# games, 1,089 val rows from 12 other games. Split v3 of neon-brass-sft-v1.
+# Launch: SPLIT=v3 TRAIN_ROWS=0 VAL_ROWS=0 CONFIG=competition/neon_brass/hf_jobs/sft-v3-e2b.yaml TIMEOUT=7h \
+#   bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh
+
+# --- Model ---
+model_name_or_path: google/gemma-4-E2B-it
+attn_implementation: sdpa
+pad_token: <pad>
+
+# --- Data ---
+dataset:
+  - /tmp/nb/ds                        # train.jsonl + val.jsonl as train and test splits (the launcher writes it)
+conversation_field: prompt
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false   # split placement: PLAN and calls are two assistant messages
+assistant_message_template: "<|turn>model\n"
+max_length: 6144                      # v3 rows: median 3,435 tokens, longest 3,909; a cut row would lose its completion
+packing: false
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Training: 4 x 8 = 32 rows per step, 1 epoch (1,376 steps, ~4 h); a 2nd epoch only if eval still improves ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 41                      # ~3% of 1,376 steps (Halo takes warmup_steps, not warmup_ratio)
+weight_decay: 0.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Eval / save (val.jsonl: games disjoint from train) ---
+eval_strategy: steps
+eval_steps: 200
+eval_on_start: true
+save_strategy: steps
+save_steps: 400
+save_total_limit: 3
+save_only_model: true
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false
+push_to_hub: true
+hub_model_id: akshayrakheja/neon-brass-gemma4-e2b-sft-v3   # created private before the run
+output_dir: /outputs/sft-v3-e2b
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
