@@ -80,13 +80,14 @@ def _draw(rng: random.Random, spec):
     return spec
 
 
-def sample_variant(rng: random.Random, idx: int, paced: bool, archetype: str | None = None) -> dict:
+def sample_variant(rng: random.Random, idx: int, paced: bool, archetype: str | None = None,
+                   paced_every: tuple = PACED_EVERY, prefix: str = "v") -> dict:
     arch = archetype or rng.choice(sorted(ARCHETYPES))
     knobs = dict(_COMMON)
     knobs.update(ARCHETYPES[arch])
     tune = {k: _draw(rng, v) for k, v in sorted(knobs.items())}
-    tune["every"] = rng.choice(PACED_EVERY if paced else FAST_EVERY)
-    return {"name": f"v{idx:03d}-{arch}{'-p' if paced else ''}", "archetype": arch, "paced": paced, "tune": tune}
+    tune["every"] = rng.choice(paced_every if paced else FAST_EVERY)
+    return {"name": f"{prefix}{idx:03d}-{arch}{'-p' if paced else ''}", "archetype": arch, "paced": paced, "tune": tune}
 
 
 def seat(v: dict) -> dict:
@@ -99,12 +100,12 @@ def seat(v: dict) -> dict:
     return c
 
 
-def mutate(rng: random.Random, v: dict, name: str) -> dict:
+def mutate(rng: random.Random, v: dict, name: str, paced_every: tuple = PACED_EVERY) -> dict:
     """A child of a variant: numeric knobs scaled by 0.8-1.25, booleans flipped with p 0.15, pace kept mostly."""
     tune = {}
     for k, x in v["tune"].items():
         if k == "every":
-            tune[k] = x if rng.random() < 0.7 else rng.choice(PACED_EVERY if v["paced"] else FAST_EVERY)
+            tune[k] = x if rng.random() < 0.7 else rng.choice(paced_every if v["paced"] else FAST_EVERY)
         elif isinstance(x, bool):
             tune[k] = (not x) if rng.random() < 0.15 else x
         elif k == "scout_at" and x < 0:
@@ -131,17 +132,26 @@ def _training_seeds(start: int, n: int) -> list[int]:
 def evolve_pool(a, rng: random.Random) -> tuple[list[dict], list[dict]]:
     """(recording pool, opponent pool) from a rated parent league: the top --keep paced variants survive, mutants of
     them fill the paced slots, and the top --opp-top fast variants plus the anchors are the opponents."""
-    parents = {v["name"]: v for v in json.loads(Path(a.parent_batch).read_text())["variants"]}
+    parents = {}
+    for bp in a.parent_batch.split(","):
+        parents.update({v["name"]: v for v in json.loads(Path(bp).read_text())["variants"]})
     rated = json.loads(Path(a.parent_ratings).read_text())["ratings"]
     min_games = 3
     top_paced = [parents[r["variant"]] for r in rated
                  if r["paced"] and r["wins"] + r["losses"] + r["draws"] >= min_games][: a.keep]
     top_fast = [parents[r["variant"]] for r in rated if not r["paced"] and r["archetype"] != "anchor"][: a.opp_top]
     n_paced = round(a.variants * a.paced_frac)
-    children = [mutate(rng, top_paced[i % len(top_paced)], f"{a.prefix}{i:03d}-{top_paced[i % len(top_paced)]['archetype']}-p")
-                for i in range(max(0, n_paced - len(top_paced)))]
+    pe = paced_every(a)
+    n_kids = max(0, n_paced - len(top_paced) - a.fresh)
+    children = [mutate(rng, top_paced[i % len(top_paced)], f"{a.prefix}{i:03d}-{top_paced[i % len(top_paced)]['archetype']}-p", pe)
+                for i in range(n_kids)]
+    fresh = [sample_variant(rng, n_kids + i, True, paced_every=pe, prefix=a.prefix) for i in range(a.fresh)]
     anchors = [{"name": lv, "archetype": "anchor", "paced": False, "tune": {}} for lv in ANCHORS]
-    return top_paced + children, top_fast + anchors
+    return top_paced + children + fresh, top_fast + anchors
+
+
+def paced_every(a) -> tuple:
+    return tuple(int(x) for x in a.paced_every.split(",")) if getattr(a, "paced_every", "") else PACED_EVERY
 
 
 def gen(a) -> dict:
@@ -149,11 +159,11 @@ def gen(a) -> dict:
     if a.parent_batch:
         paced, opponents = evolve_pool(a, rng)
         variants = paced + opponents
-        how = (f"evolved from {Path(a.parent_batch).stem}: top {a.keep} paced variants + {len(paced) - a.keep} mutants; "
+        how = (f"evolved from {a.parent_batch}: top {a.keep} paced variants + mutants + {a.fresh} fresh; "
                f"opponents the top {a.opp_top} fast variants and easy/normal/hard ({a.anchor_frac:.0%} of games vs normal/hard)")
     else:
         n_paced = round(a.variants * a.paced_frac)
-        variants = [sample_variant(rng, i, i < n_paced) for i in range(a.variants)]
+        variants = [sample_variant(rng, i, i < n_paced, paced_every=paced_every(a)) for i in range(a.variants)]
         variants += [{"name": lv, "archetype": "anchor", "paced": False, "tune": {}} for lv in ANCHORS]
         paced = [v for v in variants if v["paced"]]
         opponents = variants
@@ -182,13 +192,23 @@ def gen(a) -> dict:
 
 
 # ----------------------------------------------------------------------------- ratings
+def seat_names(m: dict) -> list[str] | None:
+    """Leaderboard names for a non-league game (a probe batch): scripted levels by level, an LLM seat by its pairing's
+    name before "_vs_" (e.g. pairing sonnet_rules_vs_hard -> "sonnet_rules"), since two local GGUFs share one label."""
+    labels = m.get("labels") or []
+    if len(labels) != 2:
+        return None
+    me = str(m.get("pairing", "")).split("_vs_")[0]
+    return [lab.split(":", 1)[1] if lab.startswith("scripted:") else me for lab in labels]
+
+
 def results(batch: dict, trace_dir: Path) -> list[tuple[str, str, float]]:
     """(variant at p0, variant at p1, p0's score: 1 win / 0.5 draw / 0 loss) per finished game."""
-    by_pairing = {p["name"]: p["v"] for p in batch["pairings"]}
+    by_pairing = {p["name"]: p.get("v") for p in batch["pairings"]}
     man = json.loads((trace_dir / "manifest.json").read_text())
     out = []
     for m in man.get("matches", []):
-        v = by_pairing.get(m.get("pairing"))
+        v = by_pairing.get(m.get("pairing")) or seat_names(m)
         w = (m.get("summary") or {}).get("winner")
         if m.get("status") != "ok" or v is None or w is None:
             continue
@@ -263,6 +283,7 @@ def select(a) -> dict:
     batch = json.loads(Path(a.batch).read_text())
     elo = {r["variant"]: r["elo"] for r in json.loads(Path(a.ratings).read_text())["ratings"]}
     paced = {v["name"] for v in batch.get("variants", []) if v.get("paced")}
+    every = {v["name"]: v.get("tune", {}).get("every") for v in batch.get("variants", [])}
     by_pairing = {p["name"]: p["v"] for p in batch["pairings"]}
     stats = defaultdict(int)
     kept_games = set()
@@ -288,7 +309,8 @@ def select(a) -> dict:
             if r is None:
                 stats["wait_only"] += 1
                 continue
-            r["metadata"] = dict(md, source="league", variant=v[p], opponent=v[1 - p], opponent_elo=opp)
+            r["metadata"] = dict(md, source="league", variant=v[p], opponent=v[1 - p], opponent_elo=opp,
+                                 every=every.get(v[p]))
             fo.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
             stats["kept"] += 1
             kept_games.add(md.get("match_id"))
@@ -313,6 +335,8 @@ def main(argv=None) -> int:
     g.add_argument("--keep", type=int, default=15, help="evolve: paced variants that survive")
     g.add_argument("--opp-top", type=int, default=15, help="evolve: top fast variants kept as opponents")
     g.add_argument("--prefix", default="w", help="evolve: name prefix of the mutants (unique per generation)")
+    g.add_argument("--fresh", type=int, default=0, help="evolve: new random paced variants added for diversity")
+    g.add_argument("--paced-every", default="", help="comma list of decision intervals (ticks) for paced variants")
     g.add_argument("--out", required=True)
     r = sub.add_parser("rate", help="ratings over one or more leagues: batch trace_dir [batch trace_dir ...]")
     r.add_argument("pairs", nargs="+")
