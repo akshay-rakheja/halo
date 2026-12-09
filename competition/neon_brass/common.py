@@ -1,6 +1,7 @@
 """Shared helpers for the Neon Brass harness (stdlib only)."""
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import shutil
@@ -64,7 +65,9 @@ def git_sha() -> str:
 
 
 def read_jsonl(path: str | Path) -> Iterator[dict]:
-    with open(path, "r", encoding="utf-8") as f:
+    """JSON lines from a .jsonl file, or a gzipped .jsonl.gz (finished league traces are kept compressed)."""
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as f:
         for n, line in enumerate(f, 1):
             line = line.strip()
             if not line:
@@ -90,8 +93,8 @@ def iter_trace_files(paths: Iterable[str | Path]) -> Iterator[Path]:
     for p in paths:
         p = Path(p)
         if p.is_dir():
-            for f in sorted(p.rglob("*.jsonl")):
-                if not f.name.endswith(".thinking.jsonl"):
+            for f in sorted([*p.rglob("*.jsonl"), *p.rglob("*.jsonl.gz")]):
+                if not f.name.endswith((".thinking.jsonl", ".thinking.jsonl.gz")):
                     yield f
         elif p.exists():
             yield p

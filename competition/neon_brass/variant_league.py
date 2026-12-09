@@ -7,6 +7,11 @@ rules-only prompt an LLM in their seat would see, so their winning turns become 
     python3 harness/run_batch.py harness/batches/league_v1.json --resume
     # 2. ratings (Bradley-Terry, Elo scale, scripted normal = 1000) from the finished games
     python3 harness/variant_league.py rate harness/batches/league_v1.json traces/league_v1 --out traces/league_v1/ratings.json
+    # 2b. next generation: the best paced variants survive, mutants fill the pool, more games vs strong opponents
+    python3 harness/variant_league.py gen --parent-batch harness/batches/league_v1.json \
+        --parent-ratings traces/league_v1/ratings.json --keep 15 --opp-top 15 --anchor-frac 0.3 --prefix w \
+        --seed-start 21000 --out harness/batches/league_v2.json
+    #    (rate takes several "batch trace_dir" pairs to rate generations together)
     # 3. SFT rows: winning turns of recorded seats, against opponents at or above a rating
     python3 harness/halo_export.py traces/league_v1 --winner-only --controller-type scripted --plan-placement split \
         --thinking-style none --out exports/league_v1_raw.jsonl
@@ -94,30 +99,82 @@ def seat(v: dict) -> dict:
     return c
 
 
-def gen(a) -> dict:
-    rng = random.Random(a.seed)
-    n_paced = round(a.variants * a.paced_frac)
-    variants = [sample_variant(rng, i, i < n_paced) for i in range(a.variants)]
-    variants += [{"name": lv, "archetype": "anchor", "paced": False, "tune": {}} for lv in ANCHORS]
-    paced = [v for v in variants if v["paced"]]
-    if not paced:
-        raise SystemExit("no paced variants: nothing would record a prompt")
-    seeds, s = [], a.seed_start
-    while len(seeds) < a.games:      # training seeds only: the reserved eval block is stepped over
+def mutate(rng: random.Random, v: dict, name: str) -> dict:
+    """A child of a variant: numeric knobs scaled by 0.8-1.25, booleans flipped with p 0.15, pace kept mostly."""
+    tune = {}
+    for k, x in v["tune"].items():
+        if k == "every":
+            tune[k] = x if rng.random() < 0.7 else rng.choice(PACED_EVERY if v["paced"] else FAST_EVERY)
+        elif isinstance(x, bool):
+            tune[k] = (not x) if rng.random() < 0.15 else x
+        elif k == "scout_at" and x < 0:
+            tune[k] = x if rng.random() < 0.85 else rng.choice([900, 1500, 2400])
+        elif isinstance(x, int):
+            tune[k] = min(99999, max(1 if k in ("workers", "max_barracks", "max_factory", "queue_depth") else 0,
+                                     round(x * rng.uniform(0.8, 1.25))))
+        elif isinstance(x, float):
+            tune[k] = round(x * rng.uniform(0.8, 1.25), 2)
+        else:
+            tune[k] = x
+    return {"name": name, "archetype": v["archetype"], "paced": v["paced"], "tune": tune, "parent": v["name"]}
+
+
+def _training_seeds(start: int, n: int) -> list[int]:
+    seeds, s = [], start
+    while len(seeds) < n:            # training seeds only: the reserved eval block is stepped over
         if not is_eval_seed(s):
             seeds.append(s)
         s += 1
+    return seeds
+
+
+def evolve_pool(a, rng: random.Random) -> tuple[list[dict], list[dict]]:
+    """(recording pool, opponent pool) from a rated parent league: the top --keep paced variants survive, mutants of
+    them fill the paced slots, and the top --opp-top fast variants plus the anchors are the opponents."""
+    parents = {v["name"]: v for v in json.loads(Path(a.parent_batch).read_text())["variants"]}
+    rated = json.loads(Path(a.parent_ratings).read_text())["ratings"]
+    min_games = 3
+    top_paced = [parents[r["variant"]] for r in rated
+                 if r["paced"] and r["wins"] + r["losses"] + r["draws"] >= min_games][: a.keep]
+    top_fast = [parents[r["variant"]] for r in rated if not r["paced"] and r["archetype"] != "anchor"][: a.opp_top]
+    n_paced = round(a.variants * a.paced_frac)
+    children = [mutate(rng, top_paced[i % len(top_paced)], f"{a.prefix}{i:03d}-{top_paced[i % len(top_paced)]['archetype']}-p")
+                for i in range(max(0, n_paced - len(top_paced)))]
+    anchors = [{"name": lv, "archetype": "anchor", "paced": False, "tune": {}} for lv in ANCHORS]
+    return top_paced + children, top_fast + anchors
+
+
+def gen(a) -> dict:
+    rng = random.Random(a.seed)
+    if a.parent_batch:
+        paced, opponents = evolve_pool(a, rng)
+        variants = paced + opponents
+        how = (f"evolved from {Path(a.parent_batch).stem}: top {a.keep} paced variants + {len(paced) - a.keep} mutants; "
+               f"opponents the top {a.opp_top} fast variants and easy/normal/hard ({a.anchor_frac:.0%} of games vs normal/hard)")
+    else:
+        n_paced = round(a.variants * a.paced_frac)
+        variants = [sample_variant(rng, i, i < n_paced) for i in range(a.variants)]
+        variants += [{"name": lv, "archetype": "anchor", "paced": False, "tune": {}} for lv in ANCHORS]
+        paced = [v for v in variants if v["paced"]]
+        opponents = variants
+        how = f"{a.variants} sampled variants ({n_paced} paced) plus easy/normal/hard anchors"
+    if not paced:
+        raise SystemExit("no paced variants: nothing would record a prompt")
+    strong_anchors = [v for v in variants if v["archetype"] == "anchor" and v["name"] in ("normal", "hard")]
     pairings = []
-    for k, s in enumerate(seeds):
+    for k, s in enumerate(_training_seeds(a.seed_start, a.games)):
         x = rng.choice(paced)                                    # every game has at least one recording seat
-        y = rng.choice([v for v in variants if v is not x])
+        if strong_anchors and rng.random() < a.anchor_frac:
+            y = rng.choice(strong_anchors)
+        else:
+            y = rng.choice([v for v in opponents + (paced if a.parent_batch else []) if v is not x])
         p0, p1 = (x, y) if rng.random() < 0.5 else (y, x)        # random seat, random faction order
         pairings.append({"name": f"g{k:05d}", "v": [p0["name"], p1["name"]], "p0": seat(p0), "p1": seat(p1),
                          "seeds": [s], "factions": [list(rng.choice(ORDERS))]})
     return {"batch_id": a.batch_id or Path(a.out).stem,
-            "_doc": f"Scripted-variant league (free, local): {a.variants} sampled variants ({n_paced} paced, recording "
-                    f"the rules-only prompt) plus easy/normal/hard anchors, {len(pairings)} games, one training seed and "
-                    f"a random side each. harness/variant_league.py gen --seed {a.seed}.",
+            "_doc": f"Scripted-variant league (free, local): {how}; paced variants record the rules-only prompt. "
+                    f"{len(pairings)} games, one training seed and a random side each. "
+                    f"harness/variant_league.py gen --seed {a.seed} --seed-start {a.seed_start}.",
             "base_config": {"map": "res://data/maps/district_one.json", "max_ticks": a.max_ticks, "time_mode": "fast",
                             "trace_lean": True},
             "factions": [list(o) for o in ORDERS], "timeout_s": 900,
@@ -167,14 +224,18 @@ def bradley_terry(games: list[tuple[str, str, float]], iters: int = 500, prior: 
 
 
 def rate(a) -> dict:
-    batch = json.loads(Path(a.batch).read_text())
-    games = results(batch, Path(a.trace_dir))
+    if len(a.pairs) % 2:
+        raise SystemExit("rate takes batch trace_dir pairs")
+    games, meta = [], {}
+    for bp, td in zip(a.pairs[::2], a.pairs[1::2]):
+        batch = json.loads(Path(bp).read_text())
+        games += results(batch, Path(td))
+        meta.update({v["name"]: v for v in batch.get("variants", [])})
     elo = bradley_terry(games)
     rec = defaultdict(lambda: [0, 0, 0])
     for x, y, s in games:
         for n, sc in ((x, s), (y, 1.0 - s)):
             rec[n][0 if sc == 1.0 else 1 if sc == 0.0 else 2] += 1
-    meta = {v["name"]: v for v in batch.get("variants", [])}
     table = sorted(({"variant": n, "elo": e, "wins": rec[n][0], "losses": rec[n][1], "draws": rec[n][2],
                      "archetype": meta.get(n, {}).get("archetype", "?"), "paced": meta.get(n, {}).get("paced", False),
                      "every": meta.get(n, {}).get("tune", {}).get("every")} for n, e in elo.items()),
@@ -246,10 +307,15 @@ def main(argv=None) -> int:
     g.add_argument("--seed-start", type=int, default=20000)
     g.add_argument("--max-ticks", type=int, default=36000)
     g.add_argument("--batch-id", default="")
+    g.add_argument("--anchor-frac", type=float, default=0.0, help="share of games against scripted normal/hard")
+    g.add_argument("--parent-batch", default="", help="evolve from this rated league batch")
+    g.add_argument("--parent-ratings", default="")
+    g.add_argument("--keep", type=int, default=15, help="evolve: paced variants that survive")
+    g.add_argument("--opp-top", type=int, default=15, help="evolve: top fast variants kept as opponents")
+    g.add_argument("--prefix", default="w", help="evolve: name prefix of the mutants (unique per generation)")
     g.add_argument("--out", required=True)
-    r = sub.add_parser("rate")
-    r.add_argument("batch")
-    r.add_argument("trace_dir")
+    r = sub.add_parser("rate", help="ratings over one or more leagues: batch trace_dir [batch trace_dir ...]")
+    r.add_argument("pairs", nargs="+")
     r.add_argument("--out", required=True)
     s = sub.add_parser("select")
     s.add_argument("batch")
