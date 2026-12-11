@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# LoRA SFT of Gemma 4 E2B on HF Jobs, one GPU. HF_TOKEN must be exported (never echoed).
-#   CONFIG (default sft-smoke-e2b.yaml), TRAIN_ROWS / VAL_ROWS (0 = all), FLAVOR, TIMEOUT, SPLIT (smoke | v1 | v2), DRY_RUN=1
+# LoRA SFT of Gemma 4 E2B on HF Jobs. HF_TOKEN must be exported (never echoed).
+#   CONFIG (default sft-smoke-e2b.yaml), TRAIN_ROWS / VAL_ROWS (0 = all), FLAVOR, TIMEOUT, SPLIT (smoke | v1 | v2 | v2d),
+#   NPROC (default 1: one process; N > 1 is torchrun data parallel under FSDP2, so FLAVOR must carry N GPUs, e.g.
+#   rtx-pro-6000x8, and the config's per-device batch x gradient accumulation x N is the rows per step), DRY_RUN=1
 #   bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh
 set -euo pipefail
 : "${HF_TOKEN:?export HF_TOKEN first}"
@@ -11,6 +13,7 @@ SPLIT="${SPLIT:-smoke}"
 TRAIN_ROWS="${TRAIN_ROWS:-4000}"
 VAL_ROWS="${VAL_ROWS:-200}"
 BUCKET="${BUCKET:-akshayrakheja/halo-runs}"
+NPROC="${NPROC:-1}"
 case "$FLAVOR" in
     h200*) IMAGE=public.ecr.aws/whitecircle/halo:hopper-1.3.0 ;;
     *) IMAGE=public.ecr.aws/whitecircle/halo:blackwell-1.3.0 ;;
@@ -33,4 +36,4 @@ hf jobs run "$mode" \
     bash -lc "mkdir -p /tmp/nb && $(take "$TRAIN_ROWS") /data/$SPLIT/train.jsonl > /tmp/nb/train.jsonl \
         && $(take "$VAL_ROWS") /data/$SPLIT/val.jsonl > /tmp/nb/val.jsonl && wc -l /tmp/nb/*.jsonl \
         && python3 -c \"import datasets; datasets.load_dataset('json', data_files={'train': '/tmp/nb/train.jsonl', 'test': '/tmp/nb/val.jsonl'}).save_to_disk('/tmp/nb/ds')\" \
-        && bash /overlay/job_entry.sh halo launch sft $CONFIG -n 1"
+        && bash /overlay/job_entry.sh halo launch sft $CONFIG -n $NPROC"

@@ -4,10 +4,11 @@
 # commit e1848e0 of neon-brass, against opponents rated >= the field's median (632.1; scripted normal = 1000), at most
 # 150 rows per variant, Hackers/Suits rows equal, duplicates dropped: 54,931 train rows from 5,920 games, 1,411 val rows
 # from 151 other games. Same recipe as sft-v3-e2b.yaml except max_length (v2 rows are ~6.4k tokens) and warmup.
-# Estimate from SFT v3's measured ~7,750 tokens/s on one RTX PRO 6000: 348M train tokens, ~13.5 h with evals, ~$37;
-# the 16 h timeout caps it at $44.
-# Launch: SPLIT=v2d TRAIN_ROWS=0 VAL_ROWS=0 CONFIG=competition/neon_brass/hf_jobs/sft-v2d-e2b.yaml TIMEOUT=16h \
-#   bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh
+# Runs on 8 GPUs (torchrun data parallel, FSDP2): one RTX PRO 6000 measured 32.3 s per 32-row step (job
+# 6b1c7fdfcc12545d65634bc5, cancelled at step 15: 1,717 steps would take ~16 h), so 8 cards each take 4 rows a step
+# with no accumulation, the same 32 rows per step. Estimate ~2.4 h, ~$53 at $22/h; the 163 min timeout caps it at $60.
+# Launch: SPLIT=v2d TRAIN_ROWS=0 VAL_ROWS=0 CONFIG=competition/neon_brass/hf_jobs/sft-v2d-e2b.yaml \
+#   FLAVOR=rtx-pro-6000x8 NPROC=8 TIMEOUT=163m bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh
 
 # --- Model ---
 model_name_or_path: google/gemma-4-E2B-it
@@ -32,10 +33,10 @@ lora_alpha: 64
 lora_dropout: 0.0
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 
-# --- Training: 4 x 8 = 32 rows per step, 1 epoch (1,717 steps, ~13 h) ---
+# --- Training: 4 rows x 8 GPUs x 1 = 32 rows per step (v3: 4 x 1 GPU x 8), 1 epoch (1,717 steps) ---
 per_device_train_batch_size: 4
 per_device_eval_batch_size: 4
-gradient_accumulation_steps: 8
+gradient_accumulation_steps: 1        # NPROC=8; on one GPU this must be 8 to keep 32 rows per step
 num_train_epochs: 1.0
 learning_rate: 5.0e-05
 lr_scheduler_type: cosine
