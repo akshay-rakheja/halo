@@ -1,0 +1,58 @@
+# Modal smoke for the DAgger retrain (Neon Brass #50): continue LoRA SFT from the merged SFT v2d model on 8 x H100
+# (Modal workspace rhdeck), the v2d recipe on 960 train / 64 val rows of split v2d, 30 steps. Proves the H100 image with
+# this branch's overlay, the private base download and 8-GPU FSDP2, and measures s/step for sizing the real run.
+# Launch: competition/neon_brass/modal/nb_sft_modal.py::smoke --config competition/neon_brass/modal/sft-smoke-modal-e2b.yaml --split v2d
+
+# --- Model ---
+model_name_or_path: akshayrakheja/neon-brass-gemma4-e2b-sft-v2d-merged   # private; HF_TOKEN from the Modal secret
+attn_implementation: sdpa
+pad_token: <pad>
+
+# --- Data ---
+dataset:
+  - /tmp/nb/ds                        # train.jsonl + val.jsonl as train and test splits (the launcher writes it)
+conversation_field: prompt
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false   # split placement: PLAN and calls are two assistant messages
+assistant_message_template: "<|turn>model\n"
+max_length: 8192                      # v2d rows: mean 6,340 tokens, longest 7,403 (tool schemas included); a cut row would lose its completion
+packing: false
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Training: 4 rows x 8 GPUs x 1 = 32 rows per step (v3: 4 x 1 GPU x 8), 1 epoch (1,717 steps) ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 1        # NPROC=8; on one GPU this must be 8 to keep 32 rows per step
+max_steps: 30
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 3
+weight_decay: 0.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Eval / save (val.jsonl: games disjoint from train) ---
+eval_strategy: steps
+eval_steps: 15
+eval_on_start: true
+save_strategy: steps
+save_steps: 30
+save_total_limit: 1
+save_only_model: true
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false
+push_to_hub: false
+output_dir: /mnt/nb/outputs/smoke-modal
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
