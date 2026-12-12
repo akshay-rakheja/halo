@@ -6,9 +6,10 @@
 # from 151 other games. Same recipe as sft-v3-e2b.yaml except max_length (v2 rows are ~6.4k tokens) and warmup.
 # Runs on 8 GPUs (torchrun data parallel, FSDP2): one RTX PRO 6000 measured 32.3 s per 32-row step (job
 # 6b1c7fdfcc12545d65634bc5, cancelled at step 15: 1,717 steps would take ~16 h), so 8 cards each take 4 rows a step
-# with no accumulation, the same 32 rows per step. Estimate ~2.4 h, ~$53 at $22/h; the 163 min timeout caps it at $60.
+# with no accumulation, the same 32 rows per step. Estimate ~2.4 h, ~$53 at $22/h; approved up to $70, so the 188 min
+# timeout caps it at $68.93 (a first 163 min launch was cancelled after 2 min, ~$0.72, to lengthen it).
 # Launch: SPLIT=v2d TRAIN_ROWS=0 VAL_ROWS=0 CONFIG=competition/neon_brass/hf_jobs/sft-v2d-e2b.yaml \
-#   FLAVOR=rtx-pro-6000x8 NPROC=8 TIMEOUT=163m bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh
+#   FLAVOR=rtx-pro-6000x8 NPROC=8 TIMEOUT=188m bash competition/neon_brass/hf_jobs/launch_sft_smoke.sh
 
 # --- Model ---
 model_name_or_path: google/gemma-4-E2B-it
