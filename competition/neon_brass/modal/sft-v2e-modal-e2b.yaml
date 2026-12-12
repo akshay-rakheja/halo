@@ -1,0 +1,64 @@
+# SFT v2e (Neon Brass #50): the DAgger retrain. Continues LoRA SFT from the merged SFT v2d model on split v2e: teacher
+# turns from takeovers of SFT v2d's own games (60 games, seeds 940000-940014, fixed runner f490654 and notes fix 267691b;
+# labels per the Fable reviews: takeover_rows.py justified-wait rule b31253d, then eaf0b83: busy waits need brass < 300,
+# no set_rally at the takeover tick, passive label dropped where another teacher spends on the same prompt) plus a replay
+# sample of v2d's league rows, built by harness/dagger/mix_v2e.py (val held out by student seed: 940001, 940010).
+#   train.jsonl 23,000 rows (15,333 dagger + 7,667 league replay)  sha256 791e2191e86e58c096f7291656a0d4bcf58dbc4a6ecc7060b4a549ac19f66225
+#   val.jsonl      640 rows (   400 dagger +   240 league replay)  sha256 43d72ee897bc7f8c54ed11e919948446227b0fe4047bfb85c99e1c7aad398c11
+# 8 x H100 on Modal workspace rhdeck (served as H200 at the H100 rate), sized from the smoke (~3.1-3.5 s per 32-row step):
+# 23,000 rows = 719 steps, ~40 min of steps + ~5 min start-up + 4 evals, ~48 min, inside the 55 min function timeout.
+# Launch: competition/neon_brass/modal/nb_sft_modal.py::full --config competition/neon_brass/modal/sft-v2e-modal-e2b.yaml --split v2e
+
+# --- Model ---
+model_name_or_path: akshayrakheja/neon-brass-gemma4-e2b-sft-v2d-merged   # private; HF_TOKEN from the Modal secret
+attn_implementation: sdpa
+pad_token: <pad>
+
+# --- Data ---
+dataset:
+  - /tmp/nb/ds                        # train.jsonl + val.jsonl as train and test splits (the launcher writes it)
+conversation_field: prompt
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false   # split placement: PLAN and calls are two assistant messages
+assistant_message_template: "<|turn>model\n"
+max_length: 8192                      # as v2d: a truncation cap above the longest row, never reached
+packing: false
+
+# --- LoRA (a fresh adapter on the merged v2d weights, so step 0 is v2d exactly) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Training: 4 rows x 8 GPUs x 1 = 32 rows per step, 1 epoch ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 1
+num_train_epochs: 1.0
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+weight_decay: 0.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Eval / save. The checkpoint is picked by dev-seed games, not eval loss (Fable review), so every save is kept
+# and none is reloaded at the end. ---
+eval_strategy: steps
+eval_steps: 180                       # evals at 0, 180, 360, 540 (~30 s each)
+eval_on_start: true                   # sanity gate: v2d weights loaded -> a v2d-like loss (its val read 0.118-0.14), above
+                                      # it on the DAgger part; ~2.1 would mean base weights (v2d's step 0 read 2.142)
+save_strategy: steps
+save_steps: 180                       # checkpoints 180, 360, 540 and the final 719
+save_total_limit: 10                  # 4 saves (180, 360, 540, 719): all kept
+save_only_model: true
+load_best_model_at_end: false
+push_to_hub: false                    # adapters stay on the Modal volume; the chosen one goes to a private repo after
+output_dir: /mnt/nb/outputs/sft-v2e
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
