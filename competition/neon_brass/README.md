@@ -8,7 +8,7 @@ Code that turns Neon Brass game traces into Halo training rows, and the offline 
 | `tool_schema.py`, `halo_task/tools.json`, `halo_task/tools_v2.json` | The game's tool schema, exactly as the model sees it: 13 tools in ruleset v1, 14 in ruleset v2 (adds `research`). `eval.py` picks the file that matches the items' ruleset. |
 | `eval_split.json` | Seeds reserved for evaluation (900000-909999). The exporter drops their games. |
 | `template_parity.py` | Diffs the HF chat template render against llama-server's render of the GGUF the game plays. |
-| `halo_task/items.py` | Builds eval items from held-out games (`build`) and draws fresh items from the held-out pool (`generate`). |
+| `halo_task/items.py` | Builds eval items from held-out games (`build`) and draws fresh items from the held-out pool (`generate`). No two drawn items share a prompt, and `generate --exclude` leaves out the excluded items' ids and every item whose prompt matches one of theirs (exactly, or once digits are masked). |
 | `halo_task/placements.py`, `halo_task/placements.gd`, `halo_task/dedupe.py` | Ruleset v2 item build: replay each held-out game to record the legal build tiles of every decision, and drop pool items whose prompt matches a training row, exactly or near (digits masked). |
 | `halo_task/score.py` | Parses a reply in the formats the game accepts, validates each call against the schema and the state, and scores intent agreement with the reference decision. |
 | `grpo/`, `grpo_env/`, `game/` | Environmental GRPO: the decision environment and its config (`grpo/README.md`), the branch reward service, and the headless game it runs (the five folders of the game the branch server needs). |

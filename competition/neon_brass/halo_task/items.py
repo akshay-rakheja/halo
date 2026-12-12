@@ -21,6 +21,13 @@ sheet, per-turn cost line) is refused.
 build --min-tick T leaves out decisions before tick T (early prompts repeat across games with the same map, faction
 and seat, so they also turn up in training data; dedupe.py drops the exact repeats). build writes report.json in
 --out-dir: the tick distribution of the pool and the eval sample, by TICK_BANDS.
+
+No two sampled items share a prompt. Scripted games on seeds that share a map replay identically for long stretches,
+so the pool holds the same state, under different ids, from several games. sample (build and generate) skips a
+candidate whose user prompt matches one already drawn, by dedupe.py's keys: the sha256 of the user message text, or
+the same sha256 after every run of digits becomes "#" (near). generate --exclude leaves out the excluded files' ids
+and every item whose prompt matches one of theirs by either key, so a fresh draw never repeats an eval prompt under
+another id.
 """
 from __future__ import annotations
 
@@ -472,8 +479,28 @@ def build_pool(paths: list[Path], eval_seeds: tuple[int, int] | None, data_dir: 
     return pool
 
 
-def sample(pool: list[dict], n: int, seed: int, exclude: set[str] = frozenset()) -> list[dict]:
-    """n items drawn round-robin over (phase, main intent) strata; wait-only items capped at WAIT_SHARE."""
+def prompt_keys(item: dict) -> tuple[tuple[str, str], tuple[str, str]] | None:
+    """The item's user-prompt keys as dedupe.py matches prompts: ("exact", sha256 of the user message text) and
+    ("near", the sha256 after every run of digits becomes "#"); None for an item without a user message. dedupe.py
+    sits beside items.py in the repo and in the Halo submission copy (it imports items, so it is loaded here)."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    from dedupe import near_hash, prompt_hash, user_text
+    text = user_text(item)
+    return None if text is None else (("exact", prompt_hash(text)), ("near", near_hash(text)))
+
+
+def prompt_key_set(items: list[dict]) -> set[tuple[str, str]]:
+    """Every exact and near prompt key of the items (sample's exclude_prompts)."""
+    return {k for it in items for k in (prompt_keys(it) or ())}
+
+
+def sample(pool: list[dict], n: int, seed: int, exclude: set[str] = frozenset(),
+           exclude_prompts: set[tuple[str, str]] = frozenset(), stats: dict | None = None) -> list[dict]:
+    """n items drawn round-robin over (phase, main intent) strata; wait-only items capped at WAIT_SHARE.
+    A candidate is skipped when its exact or near prompt key (prompt_keys) is in exclude_prompts or belongs to an item
+    already drawn, so no two drawn items share a prompt. Items in exclude (ids) never enter the strata. stats, when
+    given, gets the number of candidates skipped as repeats of a drawn prompt and as excluded prompts."""
     rng = random.Random(seed)
     strata = defaultdict(list)
     for it in pool:
@@ -486,18 +513,31 @@ def sample(pool: list[dict], n: int, seed: int, exclude: set[str] = frozenset())
     keys = sorted(strata)
     rng.shuffle(keys)
     out, n_wait, max_wait = [], 0, int(n * WAIT_SHARE)
+    drawn: set[tuple[str, str]] = set()
+    skipped = {"repeat_prompt": 0, "excluded_prompt": 0}
     while len(out) < n and any(strata[k] for k in keys):
         for k in keys:
             if len(out) >= n:
                 break
             while strata[k]:
                 it = strata[k].pop()
-                if it["reference_intent"] == ["wait"]:
-                    if n_wait >= max_wait:
-                        continue
+                wait_only = it["reference_intent"] == ["wait"]
+                if wait_only and n_wait >= max_wait:
+                    continue
+                pk = prompt_keys(it) or ()
+                if any(x in exclude_prompts for x in pk):
+                    skipped["excluded_prompt"] += 1
+                    continue
+                if any(x in drawn for x in pk):
+                    skipped["repeat_prompt"] += 1
+                    continue
+                if wait_only:
                     n_wait += 1
                 out.append(it)
+                drawn.update(pk)
                 break
+    if stats is not None:
+        stats.update(skipped)
     return out
 
 
@@ -527,7 +567,8 @@ def main(argv=None) -> int:
                                                     "use the commit the games were played on")
     b.add_argument("--min-tick", type=int, default=0, help="leave out decisions before this tick (default 0: keep all)")
     b.add_argument("--placements", nargs="*", default=None, help="placements.py output for these traces (v2 games)")
-    g = sub.add_parser("generate", help="fresh items from the pool, disjoint from --exclude")
+    g = sub.add_parser("generate", help="fresh items from the pool, disjoint from --exclude by id and by prompt "
+                                        "(exact or near)")
     g.add_argument("--pool", required=True)
     g.add_argument("--exclude", nargs="*", default=[])
     g.add_argument("--n", type=int, default=300)
@@ -558,13 +599,16 @@ def main(argv=None) -> int:
             info["ruleset"] = ruleset
         print(json.dumps(info))
     else:
-        excl = {r["id"] for p in a.exclude for r in read_jsonl(p)}
+        excl_rows = [r for p in a.exclude for r in read_jsonl(p)]
+        excl, excl_prompts = {r["id"] for r in excl_rows}, prompt_key_set(excl_rows)
         pool = read_jsonl(a.pool)
         items_ruleset(pool)
         check_rules_only(pool)
-        rows = sample(pool, a.n, a.seed, excl)
+        st: dict = {}
+        rows = sample(pool, a.n, a.seed, excl, excl_prompts, st)
         n = write_jsonl(a.out, rows)
-        print(json.dumps({"fresh": n, "excluded": len(excl), "out": a.out}))
+        print(json.dumps({"fresh": n, "excluded": len(excl), "skipped_excluded_prompt": st["excluded_prompt"],
+                          "skipped_repeat_prompt": st["repeat_prompt"], "out": a.out}))
     return 0
 
 
