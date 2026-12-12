@@ -1,0 +1,67 @@
+# SFT v2f (Neon Brass #50): hard-bot imitation. Continues LoRA SFT from the merged SFT v2e c540 model (the v2e pick,
+# on the nb-runs volume) on split v2f: the scripted hard player's turns from 200 scripted games on training seeds
+# 970000-970049 (batches hardbot_v2f_a/b: hard vs normal and hard vs hard, both faction orders, ruleset v2, frozen code
+# e1848e0), built by harness/hardbot/rows_v2f.py (league row conventions: waits stripped, justified wait-only turns kept
+# as wait(20), unlisted ids dropped, exact repeats dropped, 120 phase-weighted rows per game), with every row whose user
+# prompt matches an eval or dev item pool prompt (exact or digits->'#') removed (halo_task/dedupe.py train --near), mixed
+# by harness/hardbot/mix_v2f.py with a replay sample of split v2e (wait-only turns capped at 15% of the hard rows; val
+# held out by seed: 970024, 970048; val rows whose prompt is also a train prompt dropped). The hard player is the judged eval's reference on 225 of its 300 items.
+#   train.jsonl 23,490 rows (17,400 hard + 6,090 v2e replay)  sha256 a4061811b66f852fe8fd38868c4d63ba34acd42c660c15d8c8480f91c9dc1e6b
+#   val.jsonl      586 rows (   388 hard +   198 v2e replay)  sha256 74b9b5868ad7999f5e636618cf38e7a313d8023bd39cff0c9535a27709f27a24
+# 8 x H100 on Modal workspace rhdeck, sized from v2e (~3.1-3.5 s per 32-row step): 23,490 rows = 735 steps, inside
+# the 55 min function timeout ($31.47 at most).
+# Launch: competition/neon_brass/modal/nb_sft_modal.py::full --config competition/neon_brass/modal/sft-v2f-modal-e2b.yaml --split v2f
+
+# --- Model ---
+model_name_or_path: /mnt/nb/merged/neon-brass-e2b-sft-v2e-c540   # the v2e pick, merged on the nb-runs volume
+attn_implementation: sdpa
+pad_token: <pad>
+
+# --- Data ---
+dataset:
+  - /tmp/nb/ds                        # train.jsonl + val.jsonl as train and test splits (the launcher writes it)
+conversation_field: prompt
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false   # split placement: PLAN and calls are two assistant messages
+assistant_message_template: "<|turn>model\n"
+max_length: 8192                      # as v2d/v2e: a truncation cap above the longest row, never reached
+packing: false
+
+# --- LoRA (a fresh adapter on the merged v2e c540 weights, so step 0 is c540 exactly) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Training: 4 rows x 8 GPUs x 1 = 32 rows per step, 1 epoch ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 1
+num_train_epochs: 1.0
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+weight_decay: 0.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Eval / save. The checkpoint is picked by dev-seed games, not eval loss (Fable review), so every save is kept
+# and none is reloaded at the end. ---
+eval_strategy: steps
+eval_steps: 180                       # evals at 0, 180, 360, 540, 720 (~30 s each)
+eval_on_start: true                   # sanity gate: c540 weights loaded -> a low loss on the replay part; ~2.1 would
+                                      # mean base weights
+save_strategy: steps
+save_steps: 180                       # checkpoints 180, 360, 540, 720 and the final 735
+save_total_limit: 10                  # 5 saves (180, 360, 540, 720, 735): all kept
+save_only_model: true
+load_best_model_at_end: false
+push_to_hub: false                    # adapters stay on the Modal volume; the chosen one goes to a private repo after
+output_dir: /mnt/nb/outputs/sft-v2f
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
