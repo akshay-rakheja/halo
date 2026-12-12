@@ -5,10 +5,12 @@
 
 Every row must be: prompt = [system, user, assistant "PLAN: ...", assistant with 1..MAX tool calls], tools = the game's
 tool list, each call a known tool with a dict of arguments that fits its JSON schema (required keys, no unknown keys,
-types, enums, ranges), no wait() call, and metadata naming a training seed (never a reserved eval seed). With --rules
+types, enums, ranges), no wait() call (with --allow-wait-only: a
+row may be one wait() call alone, the student's "nothing to do now"), and metadata naming a training seed (never a reserved eval seed). With --rules
 the prompts must be the rules-only style: one system prompt for every row, a user message that names the side and
-holds the state, and no advisor, cheat sheet or per-turn cost line. Also counts duplicate rows. Exit 1 on any error.
-Stdlib only.
+holds the state, and no advisor, cheat sheet or per-turn cost line. With --ruleset v2 the tools list must be ruleset
+v2's (game/ai/tools_v2.json, 14 tools) and every row's metadata.ruleset must say v2 (rows without it are v1). Also counts
+duplicate rows. Exit 1 on any error. Stdlib only.
 """
 from __future__ import annotations
 
@@ -51,13 +53,13 @@ def _type_ok(v, spec: dict) -> bool:
     return ok
 
 
-def check_call(c: dict, schemas: dict) -> str:
+def check_call(c: dict, schemas: dict, allow_wait: bool = False) -> str:
     if c.get("type") != "function" or not isinstance(c.get("function"), dict):
         return "call is not {type: function, function: {...}}"
     name = c["function"].get("name")
     if name not in schemas:
         return f"unknown tool {name!r}"
-    if name == "wait":
+    if name == "wait" and not allow_wait:
         return "wait() call in a target (league rows strip it)"
     args = c["function"].get("arguments")
     if not isinstance(args, dict):
@@ -75,8 +77,8 @@ def check_call(c: dict, schemas: dict) -> str:
     return ""
 
 
-def validate(path: Path, rules: bool, max_errors: int) -> dict:
-    tools = load_tools()
+def validate(path: Path, rules: bool, max_errors: int, wait_only: bool = False, ruleset: str = "v1") -> dict:
+    tools = load_tools(ruleset=ruleset)
     schemas = {t["function"]["name"]: t["function"]["parameters"] for t in tools}
     tools_hash = hashlib.sha1(json.dumps(tools, sort_keys=True).encode()).hexdigest()
     errors: list[str] = []
@@ -120,14 +122,21 @@ def validate(path: Path, rules: bool, max_errors: int) -> dict:
             if act.get("content") not in ("", None) or not isinstance(tc, list) or not 1 <= len(tc) <= MAX_CALLS:
                 err(n, f"bad tool-call message ({len(tc) if isinstance(tc, list) else 'none'} calls)")
                 continue
-            bad = next((m for m in (check_call(c, schemas) for c in tc) if m), "")
+            is_wait = [c.get("function", {}).get("name") == "wait" for c in tc]
+            if any(is_wait) and not (wait_only and len(tc) == 1):
+                err(n, "wait() mixed with other calls" if wait_only else "wait() call in a target (league rows strip it)")
+                continue
+            bad = next((m for m in (check_call(c, schemas, wait_only) for c in tc) if m), "")
             if bad:
                 err(n, bad)
                 continue
             if hashlib.sha1(json.dumps(r.get("tools"), sort_keys=True).encode()).hexdigest() != tools_hash:
-                err(n, "tools list differs from game/ai/tools.json")
+                err(n, f"tools list differs from ruleset {ruleset}'s tool file")
                 continue
             md = r.get("metadata") or {}
+            if str(md.get("ruleset", "v1")) != ruleset:
+                err(n, f"metadata ruleset {md.get('ruleset', 'v1')!r}, expected {ruleset!r}")
+                continue
             if is_eval_seed(int(md.get("seed", 0))):
                 err(n, f"reserved eval seed {md.get('seed')}")
                 continue
@@ -152,14 +161,15 @@ def validate(path: Path, rules: bool, max_errors: int) -> dict:
             systems[hashlib.sha1(sysm["content"].encode()).hexdigest()] += 1
             seen[hashlib.sha1((user["content"] + json.dumps(p[2:], sort_keys=True)).encode()).hexdigest()] += 1
             calls_per_row[len(tc)] += 1
+            st["wait_only_rows"] += all(is_wait)
             tool_use.update(c["function"]["name"] for c in tc)
             max_chars = max(max_chars, sum(len(m.get("content") or "") for m in p) + len(json.dumps(tc)))
             st["ok"] += 1
     if rules and len(systems) != 1:
         errors.append(f"{len(systems)} distinct system prompts (rules-only rows share one)")
         st["error_rows"] += 1
-    return {"file": str(path), "rows": st["rows"], "ok": st["ok"], "error_rows": st["error_rows"],
-            "distinct_system_prompts": len(systems), "duplicate_rows": sum(v - 1 for v in seen.values() if v > 1),
+    return {"file": str(path), "ruleset": ruleset, "rows": st["rows"], "ok": st["ok"], "error_rows": st["error_rows"],
+            "distinct_system_prompts": len(systems), "wait_only_rows": st["wait_only_rows"], "duplicate_rows": sum(v - 1 for v in seen.values() if v > 1),
             "sides": dict(sides), "calls_per_row": dict(sorted(calls_per_row.items())),
             "tools": dict(tool_use.most_common()), "max_row_chars": max_chars, "errors": errors}
 
@@ -169,10 +179,12 @@ def main(argv=None) -> int:
     ap.add_argument("files", nargs="+")
     ap.add_argument("--rules", action="store_true", help="also require the rules-only prompt style")
     ap.add_argument("--max-errors", type=int, default=20)
+    ap.add_argument("--allow-wait-only", action="store_true", help="accept rows whose only call is one wait()")
+    ap.add_argument("--ruleset", choices=("v1", "v2"), default="v1", help="the rows' ruleset (tools list and metadata)")
     a = ap.parse_args(argv)
     bad = 0
     for f in a.files:
-        res = validate(Path(f), a.rules, a.max_errors)
+        res = validate(Path(f), a.rules, a.max_errors, a.allow_wait_only, a.ruleset)
         print(json.dumps(res, indent=1))
         bad += res["error_rows"]
     return 1 if bad else 0

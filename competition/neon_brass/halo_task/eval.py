@@ -7,6 +7,9 @@ Items come from items.py (a local path, or hf://<dataset repo>/<file> for a publ
 For each seed every item's prompt is sent once with the game's tool schema; replies are scored by
 score.py. Prints one JSON object: per-seed metrics, their mean and spread, and the headline
 `agreement`. --out also writes every reply and its score.
+
+The tool list follows the items' ruleset: tools.json (v1) or tools_v2.json (v2, game/ai/tools_v2.json). An item
+file that mixes rulesets is refused. A v2 run adds "ruleset": "v2" to the printed JSON; v1 output is unchanged.
 """
 from __future__ import annotations
 
@@ -19,11 +22,21 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from items import read_jsonl, without_advisor  # noqa: E402
-from score import aggregate, score_item, tools_by_name  # noqa: E402
+from items import check_rules_only, items_ruleset, read_jsonl, without_advisor  # noqa: E402
+from score import aggregate, load_tools, score_item, tools_by_name  # noqa: E402
 
-TOOLS_PATH = Path(__file__).resolve().parent / "tools.json"
 METRICS = ("agreement", "valid_call_rate", "clean_rate", "parse_rate", "plan_rate")
+
+
+def tools_for(items: list[dict]) -> tuple[str, list[dict]]:
+    """(ruleset, tool list) of an item file; a file that mixes rulesets, or holds a v2 item whose prompt is not
+    rules-only, is refused."""
+    try:
+        rs = items_ruleset(items)
+        check_rules_only(items)
+    except ValueError as e:
+        raise SystemExit(f"eval: {e}")
+    return rs, load_tools(rs)
 
 
 def load_items(spec: str) -> list[dict]:
@@ -58,8 +71,9 @@ def main(argv=None) -> int:
     ap.add_argument("--no-advisor", action="store_true", help="drop the ADVISOR block from each prompt (advisor off)")
     a = ap.parse_args(argv)
 
-    items = load_items(a.items)[: a.limit]
-    tools = json.loads(TOOLS_PATH.read_text())
+    items = load_items(a.items)
+    ruleset, tools = tools_for(items)
+    items = items[: a.limit]
     spec = tools_by_name(tools)
     backend = build_backend(a)
     per_seed, dump = {}, []
@@ -75,6 +89,8 @@ def main(argv=None) -> int:
     spread = {m: round(statistics.pstdev([s[m] for s in per_seed.values()]), 4) for m in METRICS}
     out = {"model": a.model, "backend": a.backend, "advisor": not a.no_advisor, "items": len(items), "seeds": a.seeds,
            "agreement": summary["agreement"], "mean": summary, "std": spread, "per_seed": per_seed}
+    if ruleset != "v1":
+        out = {"ruleset": ruleset, **out}
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         with open(a.out, "w") as f:

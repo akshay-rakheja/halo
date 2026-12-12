@@ -10,7 +10,7 @@ set -euo pipefail
 : "${HF_TOKEN:?export HF_TOKEN first}"
 : "${MODELS:?set MODELS to the Hub ids to score}"
 SEEDS="${SEEDS:-0 1 2}"
-ITEMS="${ITEMS:-hf://akshayrakheja/neon-brass-decision-eval:eval.jsonl}"
+ITEMS="${ITEMS:-hf://akshayrakheja/neon-brass-decision-eval:eval_v2.jsonl}"
 RESULTS="${RESULTS:-akshayrakheja/neon-brass-eval-runs}"
 RUN="${RUN:-eval-$(date -u +%m%d%H%M)}"
 FLAVOR="${FLAVOR:-rtx-pro-6000}"

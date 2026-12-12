@@ -57,11 +57,37 @@ def find_godot(explicit: str | None = None) -> str | None:
 
 
 def git_sha() -> str:
+    """$NB_GIT_SHA when set (a checkout without .git, e.g. a cloud job's `git archive`), else the repo's HEAD."""
+    if os.environ.get("NB_GIT_SHA"):
+        return os.environ["NB_GIT_SHA"]
     try:
         out = subprocess.run(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
         return out.stdout.strip() or "unknown"
     except (OSError, subprocess.SubprocessError):
         return "unknown"
+
+
+def godot_version(godot: str) -> str:
+    """`godot --version`, e.g. "4.7.2.stable.official.ed1daf0bf" ("unknown" if it cannot be run)."""
+    try:
+        out = subprocess.run([godot, "--headless", "--version"], capture_output=True, text=True, timeout=60)
+        lines = [ln.strip() for ln in out.stdout.splitlines() if ln.strip()]
+        return lines[-1] if lines else "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
+def host_info(godot: str | None = None) -> dict:
+    """Where a batch ran (manifest "host"): machine, OS, CPU count, Godot build; an HF job adds its id and flavor."""
+    import platform
+    info = {"node": platform.node(), "system": platform.system(), "machine": platform.machine(),
+            "platform": platform.platform(), "cpus": os.cpu_count()}
+    if godot:
+        info["godot"] = godot_version(godot)
+    for k, env in (("hf_job_id", "HF_JOB_ID"), ("hf_job_flavor", "HF_JOB_FLAVOR")):
+        if os.environ.get(env):
+            info[k] = os.environ[env]
+    return info
 
 
 def read_jsonl(path: str | Path) -> Iterator[dict]:
@@ -100,8 +126,34 @@ def iter_trace_files(paths: Iterable[str | Path]) -> Iterator[Path]:
             yield p
 
 
+RULESETS = ("v1", "v2")
+
+
+def batch_ruleset(batch: dict) -> str:
+    """Ruleset of a batch file: base_config.ruleset (docs/spec-v2.md §1; missing means v1)."""
+    return str((batch.get("base_config") or {}).get("ruleset", "v1"))
+
+
+def trace_ruleset(start: dict) -> str:
+    """Ruleset of a traced match from its match_start line: the runner's field, else the config's; missing = v1."""
+    return str(start.get("ruleset") or (start.get("config") or {}).get("ruleset") or "v1")
+
+
+def has_omniscient_seat(start: dict) -> bool:
+    """True when a seat of a traced match played with unfogged observations (spec-v2 §10: never training data)."""
+    if any(start.get("omniscient") or []):
+        return True
+    return any(isinstance(c, dict) and c.get("omniscient") for c in start.get("controllers") or [])
+
+
 def controller_label(c: dict) -> str:
-    """Stable human-readable label for a controller config, e.g. 'scripted:normal', 'llm:ollama:gemma3:4b'."""
+    """Stable human-readable label for a controller config, e.g. 'scripted:normal', 'llm:ollama:gemma3:4b'.
+    An omniscient seat (spec-v2 §10) gets '+omni', so it never pools with its fogged twin."""
+    lab = _controller_label(c)
+    return lab + "+omni" if c.get("omniscient") else lab
+
+
+def _controller_label(c: dict) -> str:
     t = str(c.get("type", "?"))
     if t == "scripted":
         return f"scripted:{c.get('variant') or c.get('level', 'normal')}"   # league variants carry their own name
