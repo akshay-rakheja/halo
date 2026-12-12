@@ -1,0 +1,134 @@
+# GRPO v2b (Neon Brass #50): environmental GRPO of Gemma 4 E2B on ruleset v2 decisions, anchor reward, on Modal.
+# One episode = one decision: the rules-only system prompt, the turn's observation, the 14 v2 tools; a PLAN line and
+# up to 12 native tool calls, one tool message per call, done. Graded by the game repo's branch service
+# (harness/grpo_env, nb_grpo_modal.py unpacks it at /nb/lane): headless Godot restores the match at the decision,
+# applies the reply through the game's own LLM path after the reply's Mac latency, plays 600 ticks on (the seat's
+# scripted teacher takes over 100 ticks after the reply's commands land), and scores the position D against the
+# teacher's own move.
+#
+# REWARD (mix b, agreement anchor; nb_env.py's default weights):
+#   0.2 * format_valid + 0.5 * agreement + 0.3 * sigmoid((D_reply - D_teacher) / 150)
+#   format_valid = parsed * the share of calls the sim accepted; agreement = intent F1 vs the teacher's reference (the
+#   offline eval's metric) as a tie-break anchor: the game term alone cannot tell a do-nothing reply from the teacher's
+#   (the teacher takes over 100 ticks later). At 0.5 it dominates: half the reward pays for copying the teacher's intents.
+# PROBE (2026-12-12, 20 pool states, Mac = Linux bit for bit; the game repo's harness/batches/grpo_v2_record): the game
+#   term does not tell the teacher's move from wait(20): teacher better on 8/20 states, mean -0.03 (k=4 rollouts: 7/20,
+#   -0.02; no latency: 9/20, +0.005), and the same reply ~100 ticks later moves it by sd 0.16. It guards against harmful
+#   moves; it does not reward good ones. Mix a ranks teacher > wait on 16/20, mix b on 20/20: b is the probe's pick.
+# LATENCY (as the in-game evals charge it): latency_model mac, latency_ms = 83.6 + 2.43 * processed prompt tokens
+#   + 47.5 * completion tokens (harness/cloud/latency_proxy.py mac_2srv_v2d), ceil(ms / 50) ticks; the reply's
+#   commands apply that many ticks after the decision, and the seat's scripted teacher takes over 100 ticks after
+#   that (takeover_after_latency: the model's own next decision cycle, wait then its next latency), so a fast wait
+#   does not hand the seat to the instant bot sooner than a slower real move would. The teacher baseline answers at
+#   latency 0 (as scripted seats do in game), one baseline per state, so a slower reply of the same commands scores
+#   lower: the reward prices verbosity the way the game does.
+#
+# Data: /mnt/nb/data/grpo_v2/train.jsonl (see the game repo's harness/batches/grpo_v2_record): rows from the scripted
+#   hard player's games (hardbot_v2f, seeds 970000-970049) and from SFT v2d's own games played back
+#   (dagger_v2e_student, seeds 940000-940014), states from tick 600, deduped exact and near against the eval and dev
+#   item pools. Never eval seeds 900000-909999 or dev seeds 950000-959999.
+# Start model: --model (nb_grpo_modal.py; default the merged SFT v2e c540 on the volume, or a merged v2f checkpoint).
+# Launch: competition/neon_brass/modal/launch_grpo_v2.sh smoke|full b
+
+# --- Model: set by the launcher (--model_name_or_path) ---
+model_name_or_path: /mnt/nb/merged/neon-brass-e2b-sft-v2e-c540
+attn_implementation: sdpa
+rollout_thinking: false            # E2B's stock template reads enable_thinking; no chat_template pin (the Dec 8 smoke)
+
+# --- LoRA on the language model; the full-weight sync pushes the merged weights to vLLM each step ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Environment ---
+environment_type: neon_brass
+max_turns: 1
+rewards:
+  - source: environment
+environment_kwargs:
+  ruleset: v2                      # v2 tools (harness/halo_task/tools_v2.json, 14 incl. research); refuses non-v2 rows
+  max_tool_calls_per_turn: 12
+  latency_model: mac               # the reply's commands apply after its Mac latency (see LATENCY)
+  reward_client_kwargs:            # the branch service (harness/grpo_env/branch_service.py ServiceConfig)
+    procs: 12                      # Godot processes; one restore per group, the other replies clone it
+    work_dir: /tmp/nb_branch       # Godot logs, materialised sources (service_8765.log, logs/godot_*.log)
+    server_script: res://../harness/grpo_env/branch_server_pb.gd   # also restores the model's own games (playback)
+    horizon: 600
+    takeover_ticks: 100
+    takeover_after_latency: 1      # the teacher takes over 100 ticks after the reply's commands apply (see LATENCY)
+    sigma: 150.0
+    k: 1
+    baseline_latency_ticks: 0      # the teacher answers at latency 0
+    w_format: 0.2
+    w_agreement: 0.5
+    w_game: 0.3
+    score_timeout_s: 600
+  reward_range: [0.0, 1.0]         # the weights sum to 1, so the reward is already in [0, 1]
+  invalid_call_penalty: 0.0        # format_valid already prices refused calls
+  max_concurrent_scores: 8         # per actor; the service queues per Godot process
+context_fields: [nb_system, nb_item]
+
+# --- Ray workers: 24 cores in the container; 12 go to Godot ---
+rollout_actor_budget: 16
+
+# --- vLLM server: same container, GPU 0 (nb_grpo_modal.py starts it) ---
+rollout_server_url: "http://localhost:8000"
+rollout_connection_timeout: 1200.0
+request_timeout: 120.0
+episode_timeout: 900               # generation + a score queued behind other groups on its Godot process
+
+# --- Rollout generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 512            # a PLAN line and 12 calls run ~300 tokens
+
+# --- Dataset: the launcher copies /mnt/nb/data/grpo_v2/train.jsonl here ---
+dataset:
+  - /tmp/nb/grpo/train.jsonl
+test_size: 0.02
+max_prompt_length: null            # system + tools + user: median 6,341 tokens, max 6,884; + 512 = 7,396 < 8,192
+
+# --- GRPO objective: 16 prompts x G=8 = 128 episodes per step ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+scale_rewards: batch
+scale_rewards_std_floor: 0.1
+drop_degenerate_groups: true       # a group whose 8 replies score the same carries no signal
+top_entropy_quantile: 1.0
+num_generations_eval: 1
+
+# --- Training: one trainer GPU (GPU 1) ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 16    # 8 x 16 = 128 episodes per step, divisible by G
+max_steps: 80                      # the launcher passes --max_steps (smoke 3, full 80: ~3.3-5.6 h, cap 6 h)
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output: the launcher sets output_dir to /mnt/nb/outputs/<out> on the nb-runs volume ---
+output_dir: /mnt/nb/outputs/grpo-v2b
+save_strategy: steps
+save_steps: 25
+save_only_model: true
+save_total_limit: 4
+eval_strategy: steps
+eval_steps: 25
+eval_rollout_batch_size: 64
+logging_steps: 1
+logging_first_step: true
+log_completions: true
+num_completions_to_print: 2
+report_to: none
