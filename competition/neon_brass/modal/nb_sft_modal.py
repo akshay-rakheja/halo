@@ -13,7 +13,10 @@ the Volume; the config may also push the adapter to the Hub (HF_TOKEN comes from
     (::full for the real run)
 
 Cost control: each function's timeout is its spending cap. 8 x H100 on Modal is $0.001192/s per GPU ($34.33/h for 8);
-smoke: 15 min, at most ~$8.6. full: FULL_TIMEOUT_S, set from the smoke's measured s/step before the run.
+smoke: 15 min, at most ~$8.6. full: 55 min, at most $31.47. The run is sized from the smoke (~3.1 s per 32-row step on
+the H200s Modal served, ~4 min of start-up and evals) to end well inside it; a timeout still keeps every checkpoint
+already written (Volume background commits). Budget for the DAgger retrain on workspace rhdeck: $40 in all; $4.56 was
+spent by the smoke, so the full run's cap plus merge/GGUF (CPU, under $1) stays inside it.
 """
 from __future__ import annotations
 
@@ -27,7 +30,7 @@ HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"   # H100/H200 (human
 GPU = "H100:8"
 NPROC = 8
 SMOKE_TIMEOUT_S = 15 * 60
-FULL_TIMEOUT_S = 60 * 60          # set before the full run (docstring)
+FULL_TIMEOUT_S = 55 * 60          # $31.47 at most (docstring)
 
 overlay = os.environ.get("NB_OVERLAY", "")
 image = (
