@@ -15,28 +15,65 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We post-trained Gemma 4 E2B with Halo to play Neon Brass, a deterministic 1v1 real-time strategy game. The model plays it through native tool calls. Each turn it gets a rules-only system prompt, the observable state and 14 tools, and answers with a PLAN line and up to 12 calls. Its own decision time is charged as game time.
+
+Four LoRA SFT stages (`halo launch sft`) chain on merged weights:
+
+1. **v2d:** winning turns from a 20,000-game scripted league.
+2. **v2e:** DAgger by takeover. The model plays, the game is restored at the model's own states, and scripted teachers play on from there.
+3. **v2f:** imitation of the scripted hard player.
+4. **v2g:** a second DAgger round on v2f's games.
+
+We submit SFT v2g step 610. A rule fixed before any result picked it, using 30 games on held-out dev seeds at real latency on an L4. It won 5 of them; the previous pick won 2. A GRPO challenger trained with game-rollout rewards won 4 and lost the pick.
+
+The configs, the launchers, the game, its scripted players and the data builders are in `competition/neon_brass/`. Training data never overlaps the eval: every split was checked against the eval and dev item pools, exact and digit-normalized, with 0 shared prompts.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+**The judged eval.** `eval_v2` has 300 held-out decision states and scores agreement with the scripted reference player: the F1 of intents, from 0 to 1.
+
+| Model | Agreement |
+|---|---|
+| google/gemma-4-E2B-it | **0.08** |
+| SFT v2g c610 | **0.2906** |
+
+- Both scores are the mean of eval seeds 0, 1 and 2 (3 repeats), on one H100.
+- Settings: temperature 0.7, max_new_tokens 384, batch 16, bf16. Training seed 42.
+- A paired bootstrap over items puts the difference at +0.2106 (95% CI 0.1737 to 0.2482).
+
+| Point | Base | c610 |
+|---|---|---|
+| Eval seed 0, agreement | 0.0663 | 0.2728 |
+| Eval seed 1, agreement | 0.087 | 0.2981 |
+| Eval seed 2, agreement | 0.0868 | 0.301 |
+| Valid call rate | 0.6816 | 0.9897 |
+| Parse rate | 0.7434 | 1.0 |
+| Games vs scripted easy: wins / 10, mean return | 0, -1.765 | 2, 4.019 |
+| Games vs scripted normal: wins / 10, mean return | 0, -1.956 | 0, 1.915 |
+| Games vs scripted hard: wins / 10, mean return | 0, -2.056 | 0, 1.062 |
+
+The games use held-out eval seeds 900000-900004 in both faction orders. The q4_0 GGUF runs in llama.cpp on one L4, at real latency.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python3 competition/neon_brass/halo_task/eval.py --model akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610-merged --items hf://akshayrakheja/neon-brass-decision-eval:eval_v2.jsonl --seeds 0 1 2
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+It needs one H100 and takes about 10 minutes. The same command with `--model google/gemma-4-E2B-it` scores the base model.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+<!-- To confirm with the participant (builds_on). -->
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- **Games.** The scripted hard bot is unbeaten, and wins against normal are rare.
+- **Two game sets that disagree.** On the dev seeds that made the pick, c610 won 5 and v2f c360 won 2. On the held-out eval seeds, played after the pick, c610 won 2 and v2f c360 won 3. Both gaps are within the noise of 10 games per cell.
+- **The metric.** Agreement with one scripted player measures imitation, not strength. The pick chose more wins over higher dev agreement.
+- **Hardware.** Game results depend on latency: at laptop speed the same model makes far fewer decisions per game and wins less.
+- **GRPO.** Its 600-tick rollout reward barely moved in 50 steps.
+- **Regressions.** We ran no general-capability regression eval.
 
 ## Acknowledgment
 

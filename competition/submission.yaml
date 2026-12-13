@@ -31,10 +31,10 @@ track: "ft-gemma"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Gemma 4 E2B plays a real-time strategy game through tool calls: SFT and DAgger by takeover with Halo"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Neon Brass is a deterministic 1v1 real-time strategy game (Godot) that a model plays through native tool calls: a rules-only system prompt, the observable state each turn, 14 tools and up to 12 calls a turn, with the model's own decision time charged as game time. We post-trained google/gemma-4-E2B-it on it with Halo, in four chained LoRA SFT stages, each on the merged weights of the stage before: winning turns from a 20,000-game scripted league (v2d); DAgger by takeover on the model's own games, with scripted teachers (v2e); imitation of the scripted hard player (v2f); and a second DAgger round on v2f's games (v2g). We submit SFT v2g step 610. A rule fixed before any result picked it: 30 games on held-out dev seeds at real latency on an L4, where it won 5 and the previous pick (v2f c360) won 2. A GRPO challenger with game-rollout rewards won 4 and lost the pick. The judged eval scores agreement with the scripted reference player on 300 held-out decision states. The game, its scripted players, the data builders and every config are in competition/neon_brass."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "python3 competition/neon_brass/halo_task/eval.py --model akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610-merged --items hf://akshayrakheja/neon-brass-decision-eval:eval_v2.jsonl --seeds 0 1 2"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 10     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,29 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "decision agreement with the scripted reference player (judged eval, eval_v2)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "mean intent F1, 0 to 1"
+  baseline: 0.08    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.2906       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "Judged eval: eval_v2.jsonl, 300 held-out decision states from 93 scripted games on eval seeds 900200-900223, scored as the F1 between the intents of the reply's valid calls and the scripted reference's, averaged over items. Sampling at temperature 0.7, max_new_tokens 384, eval seeds 0 1 2, HF backend, batch 16, bf16. One H100 on Modal, image halo:hopper-1.3.0. Value and baseline are the means over the 3 eval seeds. A paired bootstrap over items (10,000 resamples, rng seed 0) puts the difference at +0.2106, 95% CI 0.1737 to 0.2482. Training seed 42 is the TrainingArguments default (the config sets none). Game points: 10 games per opponent on held-out eval seeds 900000-900004, both faction orders, the q4_0 GGUF in llama.cpp on one L4, with the real decision time charged as game ticks; the return is the model seat's mean return."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {label: "eval seed 0, agreement", baseline: 0.0663, value: 0.2728}
+    - {label: "eval seed 1, agreement", baseline: 0.087, value: 0.2981}
+    - {label: "eval seed 2, agreement", baseline: 0.0868, value: 0.301}
+    - {label: "valid call rate, mean of 3 seeds", baseline: 0.6816, value: 0.9897}
+    - {label: "parse rate, mean of 3 seeds", baseline: 0.7434, value: 1.0}
+    - {label: "games vs scripted easy, wins of 10 (L4, real latency)", baseline: 0, value: 2}
+    - {label: "games vs scripted easy, mean return (L4, real latency)", baseline: -1.765, value: 4.019}
+    - {label: "games vs scripted normal, wins of 10 (L4, real latency)", baseline: 0, value: 0}
+    - {label: "games vs scripted normal, mean return (L4, real latency)", baseline: -1.956, value: 1.915}
+    - {label: "games vs scripted hard, wins of 10 (L4, real latency)", baseline: 0, value: 0}
+    - {label: "games vs scripted hard, mean return (L4, real latency)", baseline: -2.056, value: 1.062}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,13 +113,13 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610-merged"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  recipe: "competition/neon_brass/modal/sft-v2g-modal-e2b.yaml"            # path of the Halo config you trained with
+  command: "NB_OVERLAY=/tmp/nb_overlay modal run competition/neon_brass/modal/nb_sft_modal.py::full --config competition/neon_brass/modal/sft-v2g-modal-e2b.yaml --split v2g"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/akshayrakheja/neon-brass-sft-v1"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/neon_brass"   # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
+  generated_with: ["local llama.cpp: akshayrakheja/neon-brass-gemma4-e2b-sft-v2d", "modal: akshayrakheja/neon-brass-gemma4-e2b-sft-v2f-c360"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python3 competition/neon_brass/halo_task/eval.py --model google/gemma-4-E2B-it --items hf://akshayrakheja/neon-brass-decision-eval:eval_v2.jsonl --seeds 0 1 2"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/akshayrakheja/neon-brass-decision-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -150,15 +161,15 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/akshayrakheja/neon-brass-halo-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/neon_brass/v2/harness/batches/final_pick_record", "competition/neon_brass/v2/harness/batches/dagger_v2g_record", "competition/neon_brass/v2/harness/batches/v2f_pick_matrix_record", "competition/neon_brass/v2/harness/batches/hardbot_v2f_record", "competition/neon_brass/v2/harness/batches/grpo_v2_record", "competition/neon_brass/v2/harness/batches/eval_items_v2_record", "competition/neon_brass/v2/harness/batches/dev_items_v2_record"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code", model: "claude-fable-5-2"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Training data. The dataset repo holds the submitted lineage under v2d/, v2e/, v2f/ and v2g/, plus grpo_v2/ for the GRPO challenger. v2d/ to v2g/ each have SHA256SUMS, stats.json and halo_data.yaml; grpo_v2/ has SHA256SUMS, its manifest and its dedupe report. The ruleset v1 folders (v1/, v2/, v3/, smoke/, sources/) belong to earlier models (some of their labels came from Claude Sonnet 5.5 through OpenRouter) and are not in the submitted model's lineage. In the submitted lineage, every label is a scripted player's accepted commands: no language model wrote a label. The DAgger states come from games our own earlier checkpoints played (generated_with): SFT v2d on a Mac for round 1, SFT v2f c360 on Modal for round 2. Overlap: every split in the lineage (train and val) and the GRPO prompts were checked against the eval and dev item pools, exact and with digit runs normalized, with 0 shared prompts; training never used eval seeds 900000-909999 or dev seeds 950000-959999. Selection: checkpoints were picked on dev items and dev games only, and the eval file was read after the pick. The LoRA adapter Halo trained is akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610; the merged repo is what the eval loads. Games cannot run inside the rerun budget, so the game points come with their records under artifacts; competition/neon_brass/v2 is the game and harness at the submitted lane commit (no art or audio); a headless game from it matched the full repository's game bit for bit (seed 970000, 3,000 ticks, the same final state hash)."           # free form: anything else the judges should know
+limitations: "The scripted hard bot is unbeaten, and wins against normal are rare. The two game sets disagree within their noise: on the dev seeds that made the pick c610 won 5 games and v2f c360 2, while on the held-out eval seeds, played after the pick, c610 won 2 (against easy) and v2f c360 3. The judged metric measures imitation of one scripted player, not strength: the pick traded 0.015 of dev agreement for more wins. Game results depend on hardware: the same model makes far fewer decisions per game at laptop speed and wins less. Ten games per cell is a small sample; rerunning one checkpoint on the same seeds moved mean return by about 0.05 (llama.cpp on GPU is not bit-deterministic). GRPO with a 600-tick rollout reward barely moved the reward in 50 steps. The DAgger student games and the GRPO reward used Mac-latency timing. Only the 2B-effective E2B model was trained; no general-capability regression eval was run."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
