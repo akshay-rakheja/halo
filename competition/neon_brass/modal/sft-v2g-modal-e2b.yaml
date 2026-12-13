@@ -1,0 +1,70 @@
+# SFT v2g (Neon Brass #50): DAgger on the SFT v2f c360 student. Continues LoRA SFT from the merged SFT v2f c360 model
+# (the v2f pick, on the nb-runs volume) on split v2g. The student played 72 games on fresh training seeds 941000-941011
+# vs scripted easy/normal/hard at Mac latency (batch dagger_v2g_student, lane aa133f1: 2/24, 0/24, 0/24 wins); every
+# 200 ticks of each game (first 600, window 400, tail 300) the game was restored and the teachers in
+# harness/dagger/teachers_v2.json played on (harness/cloud/modal_takeovers.py, lane ff3a0ed: 7,746 branches), and
+# harness/dagger/takeover_rows.py turned the teacher turns into rows (identity check, justified waits only, rally calls
+# stripped, conflict-passive turns dropped): 33,544 rows, sha256 b86de997. Rows whose user prompt matches an eval or dev
+# item pool prompt (exact or digits->'#') removed (halo_task/dedupe.py train --near: 5 eval hits, 0 dev), then mixed by
+# harness/hardbot/mix_v2f.py with a replay sample of split v2f (replay ratio 0.5, the 13,000 takeover rows nearest their
+# takeover point (dt <= 183 ticks), wait-only turns capped at 15%, val held out by seed: 941006, 941011; val rows whose
+# prompt is also a train prompt dropped). Final check: train+val vs the eval and dev pools, exact and near: 0 hits.
+#   train.jsonl 19,500 rows (13,000 DAgger + 6,500 v2f replay)  sha256 51b36a6b68e3d7e331eeeee278c792fee4e84f601cfd3707a7d6412c0f37dd1c
+#   val.jsonl      598 rows (   400 DAgger +   198 v2f replay)  sha256 10ae82499514204aefc5f3faf4da269930004bee5e85a0bf8471405c3dc2bd19
+# 8 x H100 on Modal workspace rhdeck, sized from v2f (3.36 s per 32-row step, 735 steps in 41 min): 19,500 rows = 610
+# steps, ~35 min of training, inside the 55 min function timeout ($31.47 at most).
+# Launch: competition/neon_brass/modal/nb_sft_modal.py::full --config competition/neon_brass/modal/sft-v2g-modal-e2b.yaml --split v2g
+
+# --- Model ---
+model_name_or_path: /mnt/nb/merged/neon-brass-e2b-sft-v2f-c360   # the v2f pick, merged on the nb-runs volume
+attn_implementation: sdpa
+pad_token: <pad>
+
+# --- Data ---
+dataset:
+  - /tmp/nb/ds                        # train.jsonl + val.jsonl as train and test splits (the launcher writes it)
+conversation_field: prompt
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false   # split placement: PLAN and calls are two assistant messages
+assistant_message_template: "<|turn>model\n"
+max_length: 8192                      # as v2d/v2e: a truncation cap above the longest row, never reached
+packing: false
+
+# --- LoRA (a fresh adapter on the merged v2f c360 weights, so step 0 is v2f c360 exactly) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Training: 4 rows x 8 GPUs x 1 = 32 rows per step, 1 epoch ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 1
+num_train_epochs: 1.0
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+weight_decay: 0.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Eval / save. The checkpoint is picked by dev-seed games, not eval loss (Fable review), so every save is kept
+# and none is reloaded at the end. ---
+eval_strategy: steps
+eval_steps: 150                       # evals at 0, 150, 300, 450, 600 (~30 s each)
+eval_on_start: true                   # sanity gate: v2f c360 weights loaded -> a low loss on the replay part; ~2.1 would
+                                      # mean base weights
+save_strategy: steps
+save_steps: 150                       # checkpoints 150, 300, 450, 600 and the final 610
+save_total_limit: 10                  # 5 saves (150, 300, 450, 600, 610): all kept
+save_only_model: true
+load_best_model_at_end: false
+push_to_hub: false                    # adapters stay on the Modal volume; the chosen one goes to a private repo after
+output_dir: /mnt/nb/outputs/sft-v2g
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+remove_unused_columns: false
