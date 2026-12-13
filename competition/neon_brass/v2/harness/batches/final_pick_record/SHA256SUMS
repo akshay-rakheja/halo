@@ -1,4 +1,4 @@
-89447cd73d5d7b4faea4b85dcdc84abc328a6b0d24c752fb94939eed83b62d22  ./README.md
+1bd8e160ceddeb6c77a167b6f28932532b581b299a8f1c24125afee51dcf1917  ./README.md
 af3d6c58ca304ede9d2df059497ba0feaf0e71cbe9ece0ca5d3e34a7b64ef466  ./dev_games/dev_games.json
 bff2411caf5dd52a9d360418982eecce884675d5b3ae44cbe3407884d9771fb0  ./dev_items/neon-brass-e2b-grpo-v2b-s50.json
 3725b37f31a8d21e5fca331940ed2ff4dc9fd5accb21e2c0b2750b9c1095822c  ./dev_items/neon-brass-e2b-sft-v2f-c360.json
@@ -17,3 +17,7 @@ c9276c68b1fb8a37332fcf2924a8d9e73229a91737e2800dfdce177c321a7f80  ./judged_eval_
 2f3ba17767843f81f803c6a3f42097647d0390dbb3cb0cc61f5d5bf4f7583aac  ./pick_by_opp.txt
 772fd1450d6d7ec327bdbf9d931a91d202ca33ed0465ccc6820b253625a8c558  ./pick_final.py
 1748f8e410ac127081667904e870c4043676c87e4cd33d4944dd412936d98406  ./pick_final_result.txt
+314c66637075cd46569d4036b504e3e79b62470e58741e30ea84d7d463a487fa  ./repro_check/COMMIT
+4b7ae97d93ff0dadd6327a00315dc9978288b679bf122aa403a005280d016403  ./repro_check/repro_check_modal.py
+277dc5bff0568a7a4b40db8b2ae41c28692345681e03ac3f27c02c3591bb4252  ./repro_check/repro_results.json
+0de728271acd33883fc860493006320dfd4144b28b1bcbfd266f2995e16089f6  ./repro_check/repro_run.log

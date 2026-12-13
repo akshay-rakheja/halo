@@ -1,6 +1,6 @@
 # Neon Brass ruleset v2: the game and data code behind the competition model
 
-This folder is a snapshot of the game repo (statechangelabs/neon-brass) at commit `f7e14bfdd6c6a525f8b7f373fb93f256a947f3b0` (`LANE_REVISION`). It holds
+This folder is a snapshot of the game repo (statechangelabs/neon-brass) at commit `b3a04f23ca6bae9ca4bc31fdffa97783186162b1` (`LANE_REVISION`). It holds
 `git archive <commit> game harness`, with two changes:
 
 - `game/assets/` is left out. These are art and audio files, 67.5 MB, that headless play never loads. A scripted

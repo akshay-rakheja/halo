@@ -1,0 +1,107 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rhdeck/main/ap-OB8qwpfZP67cmdEtV4tGw5
+✓ Created objects.
+├── ✓ Uploaded 
+│   /private/tmp/claude-501/-Users-akshayrakheja-orca-workspaces-neon-brass-snag
+│   gletooth/3a6ddd76-3d38-4ea3-8eda-7e5ab8151f7e/scratchpad/repro/repro_check_m
+│   odal.py
+├── ✓ Uploaded 
+│   /private/tmp/claude-501/-Users-akshayrakheja-orca-workspaces-neon-brass-snag
+│   gletooth/3a6ddd76-3d38-4ea3-8eda-7e5ab8151f7e/scratchpad/repro/work.tar
+└── ✓ Created Function run.
+{"model": "google/gemma-4-E2B-it", "hf_token_present": false, "rc": 0, "seconds": 674}
+ 300,
+   "agreement": 0.087,
+   "valid_call_rate": 0.6803,
+   "clean_rate": 0.2333,
+   "parse_rate": 0.7367,
+   "plan_rate": 0.9733,
+   "errors": {
+    "unknown_node": 178,
+    "unparsable": 22,
+    "unknown_unit": 11,
+    "bad_spot": 5,
+    "site_busy": 4,
+    "not_ready": 3,
+    "unfinished": 1,
+    "bad_type": 1,
+    "cannot_research": 1,
+    "cannot_train_here": 1
+   },
+   "seconds": 202.3
+  },
+  "2": {
+   "items": 300,
+   "agreement": 0.0868,
+   "valid_call_rate": 0.6747,
+   "clean_rate": 0.24,
+   "parse_rate": 0.7267,
+   "plan_rate": 0.9767,
+   "errors": {
+    "unknown_node": 151,
+    "unparsable": 27,
+    "site_busy": 11,
+    "unknown_unit": 11,
+    "bad_spot": 9,
+    "cannot_train_here": 2,
+    "not_ready": 2,
+    "not_a_worker": 1,
+    "busy": 1
+   },
+   "seconds": 195.5
+  }
+ }
+}
+
+{"model": "akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610-merged", "hf_token_present": false, "rc": 0, "seconds": 468}
+lan_rate": 0.0016
+ },
+ "per_seed": {
+  "0": {
+   "items": 300,
+   "agreement": 0.2728,
+   "valid_call_rate": 0.9881,
+   "clean_rate": 0.9833,
+   "parse_rate": 1.0,
+   "plan_rate": 0.9533,
+   "errors": {
+    "bad_spot": 4,
+    "unknown_unit": 1
+   },
+   "seconds": 139.7
+  },
+  "1": {
+   "items": 300,
+   "agreement": 0.2981,
+   "valid_call_rate": 0.9906,
+   "clean_rate": 0.9867,
+   "parse_rate": 1.0,
+   "plan_rate": 0.9567,
+   "errors": {
+    "unknown_unit": 2,
+    "bad_spot": 1,
+    "no_ability": 1
+   },
+   "seconds": 135.2
+  },
+  "2": {
+   "items": 300,
+   "agreement": 0.301,
+   "valid_call_rate": 0.9904,
+   "clean_rate": 0.9867,
+   "parse_rate": 1.0,
+   "plan_rate": 0.9533,
+   "errors": {
+    "bad_spot": 2,
+    "unknown_unit": 1,
+    "unknown_target": 1
+   },
+   "seconds": 130.8
+  }
+ }
+}
+
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/rhdeck/main/ap-OB8qwpfZP67cmdEtV4tGw5
+exit 0

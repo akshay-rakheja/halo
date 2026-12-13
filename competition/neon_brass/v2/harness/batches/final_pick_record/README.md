@@ -76,3 +76,17 @@ These games were played after the pick, so they did not enter it. Batches `eval_
 Each cell is wins, then the LLM seat's mean return. Rejected commands: c610 25.5% / 23.0% / 30.1%, against v2f c360's 22.1% / 20.1% / 21.2%.
 
 **The two game sets disagree.** On the dev seeds that made the pick, c610 beat v2f c360 on wins, 5 to 2. On the eval seeds it won one game fewer against easy (2 to 3), while its return was higher against easy and normal and lower against hard. Over all 60 games c610 won 7 and v2f c360 won 5. With 10 games per cell, these differences are within run-to-run noise. The honest reading is that DAgger round 2 plays at least as well as v2f c360, not clearly better. The pick stays c610 as the rule says: changing it now would be selecting on the eval seeds.
+
+## Token-less reproduce check (`repro_check/`)
+
+This check ran after the model, the eval data and the code were public. The judged command ran from a clean export of the private copy's `work` branch at `95e1adc2`: `git archive`, with its sha256 in `COMMIT`. Each model ran on one H100 on Modal, in `halo:hopper-1.3.0`. No Modal secret was attached: `huggingface_hub.get_token()` returned nothing (`hf_token_present: false`), and the Hub warned that the requests were unauthenticated. Both models scored exactly what the judged run above recorded:
+
+| Model | Agreement | Per seed (0, 1, 2) | Valid call rate | Parse rate | Exit code | Wall time |
+|---|---|---|---|---|---|---|
+| google/gemma-4-E2B-it | 0.0800 | 0.0663, 0.0870, 0.0868 | 0.6816 | 0.7434 | 0 | 674 s |
+| `akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610-merged` | 0.2906 | 0.2728, 0.2981, 0.3010 | 0.9897 | 1.0 | 0 | 468 s |
+
+The files:
+- `repro_check_modal.py`: the Modal app.
+- `repro_results.json`: each command with its exit code, the end of its stdout (the eval's JSON summary) and the end of its stderr.
+- `repro_run.log`: the Modal run log.
