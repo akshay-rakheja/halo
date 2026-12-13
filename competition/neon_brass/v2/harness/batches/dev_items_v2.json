@@ -1,0 +1,83 @@
+{
+ "batch_id": "dev_items_v2",
+ "_doc": "DEV twin of eval_items_v2 for checkpoint selection on the judged decision-eval metric (agreement), so training checkpoints are picked without touching the real eval items (eval_v2.jsonl): identical setup (scripted hard players record the student's exact v2 rules-only prompt, hard_vs_normal and hard_vs_hard, both faction orders, ruleset v2, map pool by seed % 3) on dev seeds 950100-950108 (9 seeds, 3 per map; dev range 950000-959999 is never trained on, 950010-950014 were the in-game checkpoint picks). purpose is \"dev\" because run_batch.py only lets eval batches use the reserved eval seeds 900000-909999. Run from the frozen commit e1848e0 like eval_items_v2, then placements.py, items.py build --eval-seeds 950100-950108 --min-tick 600, dedupe.py pool --near against the training files, items.py generate --n 300 --seed 0 -> dev_v2.jsonl (harness/batches/dev_items_v2_record). Never export for training.",
+ "purpose": "dev",
+ "base_config": {
+  "ruleset": "v2",
+  "map": "pool",
+  "max_ticks": 36000,
+  "time_mode": "fast",
+  "trace_lean": true
+ },
+ "seeds": {
+  "start": 950100,
+  "count": 9
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "hard_vs_normal",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   }
+  },
+  {
+   "name": "hard_vs_hard",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   }
+  }
+ ],
+ "timeout_s": 1800
+}

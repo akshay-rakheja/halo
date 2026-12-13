@@ -1,0 +1,195 @@
+{
+ "rows": {
+  "train": 54931,
+  "val": 1411
+ },
+ "games": {
+  "train": 5920,
+  "val": 151
+ },
+ "variants": 486,
+ "rows_per_variant": {
+  "min": 6,
+  "median": 131.0,
+  "max": 150,
+  "at_cap": 192,
+  "under_50": 51
+ },
+ "factions_all": {
+  "suits": 28171,
+  "hackers": 28171
+ },
+ "opponent_elo_quartiles": [
+  678.3,
+  733.8,
+  783.2
+ ],
+ "longest_row_chars": [
+  15497,
+  "g02609__hs__s62609 t21140"
+ ],
+ "checks_failed": {},
+ "examples": {},
+ "train": {
+  "archetype": {
+   "tech_overclock": 6026,
+   "boom": 5353,
+   "timing": 5348,
+   "tech_swarm": 5158,
+   "tech_fortress": 5093,
+   "turtle": 4741,
+   "adaptive": 4711,
+   "harass": 4341,
+   "masts": 4182,
+   "rush": 4055,
+   "wild": 3286,
+   "tech_drone_wing": 2637
+  },
+  "faction": {
+   "suits": 27512,
+   "hackers": 27419
+  },
+  "map": {
+   "long_haul": 19374,
+   "district_two": 18906,
+   "canal_cross": 16651
+  },
+  "phase": {
+   "late (>=7.5 min)": 23707,
+   "mid (2.5-7.5 min)": 22172,
+   "early (<2.5 min)": 9052
+  },
+  "every": {
+   "100": 18553,
+   "60": 11087,
+   "80": 9944,
+   "120": 7948,
+   "150": 7399
+  },
+  "opponent_archetype": {
+   "timing": 7775,
+   "tech_fortress": 7653,
+   "rush": 6954,
+   "boom": 6128,
+   "tech_overclock": 5811,
+   "adaptive": 3760,
+   "turtle": 3210,
+   "tech_drone_wing": 2816,
+   "masts": 2730,
+   "harass": 2220,
+   "wild": 2130,
+   "anchor": 2070,
+   "tech_swarm": 1674
+  },
+  "calls_per_row": {
+   "1": 23632,
+   "2": 13745,
+   "3": 8993,
+   "4": 4791,
+   "5": 2288,
+   "6": 918,
+   "7": 367,
+   "8": 127,
+   "9": 50,
+   "10": 13,
+   "11": 7
+  },
+  "wait_only": {
+   "false": 45984,
+   "true": 8947
+  },
+  "tool": {
+   "attack_move": 38841,
+   "train": 31096,
+   "set_rally": 13972,
+   "wait": 8947,
+   "gather": 8054,
+   "attack": 6078,
+   "move": 5236,
+   "build": 4393,
+   "use_ability": 1123,
+   "research": 715
+  },
+  "wait_only_share": 0.1629
+ },
+ "val": {
+  "archetype": {
+   "turtle": 220,
+   "tech_overclock": 206,
+   "timing": 168,
+   "boom": 151,
+   "harass": 143,
+   "tech_fortress": 141,
+   "rush": 98,
+   "adaptive": 77,
+   "tech_drone_wing": 68,
+   "masts": 65,
+   "tech_swarm": 39,
+   "wild": 35
+  },
+  "faction": {
+   "hackers": 752,
+   "suits": 659
+  },
+  "map": {
+   "district_two": 489,
+   "long_haul": 467,
+   "canal_cross": 455
+  },
+  "phase": {
+   "late (>=7.5 min)": 666,
+   "mid (2.5-7.5 min)": 525,
+   "early (<2.5 min)": 220
+  },
+  "every": {
+   "100": 519,
+   "120": 287,
+   "80": 230,
+   "150": 203,
+   "60": 172
+  },
+  "opponent_archetype": {
+   "timing": 262,
+   "tech_fortress": 217,
+   "boom": 208,
+   "rush": 176,
+   "masts": 119,
+   "adaptive": 95,
+   "tech_swarm": 77,
+   "turtle": 72,
+   "tech_overclock": 65,
+   "harass": 52,
+   "anchor": 27,
+   "wild": 24,
+   "tech_drone_wing": 17
+  },
+  "calls_per_row": {
+   "1": 577,
+   "2": 366,
+   "3": 231,
+   "4": 133,
+   "5": 71,
+   "6": 21,
+   "7": 5,
+   "8": 4,
+   "9": 3
+  },
+  "wait_only": {
+   "false": 1211,
+   "true": 200
+  },
+  "tool": {
+   "attack_move": 1049,
+   "train": 855,
+   "set_rally": 342,
+   "gather": 215,
+   "wait": 200,
+   "attack": 161,
+   "move": 136,
+   "build": 114,
+   "use_ability": 26,
+   "research": 11
+  },
+  "wait_only_share": 0.1417
+ }
+}

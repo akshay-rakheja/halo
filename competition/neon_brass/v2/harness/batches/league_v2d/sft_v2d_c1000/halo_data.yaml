@@ -1,0 +1,7 @@
+# data section for a Halo SFT config (PLAN and calls are two assistant messages: train on both)
+dataset: train.jsonl
+eval_dataset: val.jsonl
+conversation_field: prompt
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false

@@ -1,0 +1,34 @@
+[
+ {
+  "games": 24,
+  "decisions": 29702,
+  "checkpoints_verified": 300,
+  "games_without_checkpoints": 0,
+  "seconds": 1400.8,
+  "out": "placements_0.jsonl"
+ },
+ {
+  "games": 24,
+  "decisions": 31760,
+  "checkpoints_verified": 321,
+  "games_without_checkpoints": 0,
+  "seconds": 1506.0,
+  "out": "placements_1.jsonl"
+ },
+ {
+  "games": 24,
+  "decisions": 30584,
+  "checkpoints_verified": 308,
+  "games_without_checkpoints": 0,
+  "seconds": 1450.2,
+  "out": "placements_2.jsonl"
+ },
+ {
+  "games": 24,
+  "decisions": 30162,
+  "checkpoints_verified": 305,
+  "games_without_checkpoints": 0,
+  "seconds": 1451.1,
+  "out": "placements_3.jsonl"
+ }
+]

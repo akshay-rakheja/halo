@@ -1,0 +1,51 @@
+{
+ "batch_id": "scripted_teacher_v1",
+ "_doc": "Free, local: scripted hard teacher games for SFT v1 (training seeds 1000-1099, both faction orders). Every hard seat records the exact LLM prompt and a PLAN line. Uses the current lite prompt (Suits tactics, retreat rule).",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 1000,
+  "count": 100
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "hard_vs_normal",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "hard_vs_hard",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  }
+ ],
+ "timeout_s": 1800
+}

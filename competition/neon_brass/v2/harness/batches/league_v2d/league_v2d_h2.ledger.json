@@ -1,0 +1,499 @@
+{
+ "ledger_v": 1,
+ "runs": {
+  "league_v2d-1211-1552": {
+   "run_id": "league_v2d-1211-1552",
+   "created": "2026-12-11T20:52:31Z",
+   "batch_sha256": "1154b947ce6a802650c7115e16ab2bea9664ee607f8eef6cda95d6aa5beaa12e",
+   "git_sha": "e1848e0031da5a2d842fff9638cf2f0f15688bcf",
+   "game_tree": "93c0bacf0f0643d61966ed0d4f384cf74e0afb00",
+   "repo": "akshayrakheja/neon-brass-cloud-runs",
+   "split": {
+    "cloud_shards": 10,
+    "local_rate": 0.0,
+    "cloud_rate": 38.0,
+    "overhead_min": 4.0,
+    "canaries": 48,
+    "run_id": "league_v2d-1211-1552"
+   },
+   "games_total": 10000,
+   "eta_min": 30.3,
+   "canary_ids": [
+    "g10104__hs__s70104",
+    "g10312__sh__s70312",
+    "g10520__hs__s70520",
+    "g10729__sh__s70729",
+    "g10937__hs__s70937",
+    "g11145__hs__s71145",
+    "g11354__sh__s71354",
+    "g11562__sh__s71562",
+    "g11770__sh__s71770",
+    "g11979__hh__s71979",
+    "g12187__hs__s72187",
+    "g12395__sh__s72395",
+    "g12604__ss__s72604",
+    "g12812__sh__s72812",
+    "g13020__sh__s73020",
+    "g13229__sh__s73229",
+    "g13437__hs__s73437",
+    "g13645__sh__s73645",
+    "g13854__hs__s73854",
+    "g14062__sh__s74062",
+    "g14270__sh__s74270",
+    "g14479__sh__s74479",
+    "g14687__hs__s74687",
+    "g14895__hh__s74895",
+    "g15104__hs__s75104",
+    "g15312__sh__s75312",
+    "g15520__hs__s75520",
+    "g15729__hs__s75729",
+    "g15937__sh__s75937",
+    "g16145__hs__s76145",
+    "g16354__hs__s76354",
+    "g16562__hs__s76562",
+    "g16770__hs__s76770",
+    "g16979__hs__s76979",
+    "g17187__sh__s77187",
+    "g17395__sh__s77395",
+    "g17604__hs__s77604",
+    "g17812__hs__s77812",
+    "g18020__hs__s78020",
+    "g18229__sh__s78229",
+    "g18437__ss__s78437",
+    "g18645__hs__s78645",
+    "g18854__sh__s78854",
+    "g19062__hs__s79062",
+    "g19270__hs__s79270",
+    "g19479__sh__s79479",
+    "g19687__sh__s79687",
+    "g19895__sh__s79895"
+   ],
+   "shards": [
+    {
+     "name": "local",
+     "kind": "local",
+     "games": 48,
+     "canaries": 48,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/local.json",
+     "sha256": "8acdd00a522c89b13cc86eb68f9fa3d20a0ca1e0f0b8500ad64bf1714faf4a4c",
+     "eta_min": 1.3
+    },
+    {
+     "name": "c000",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 5,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c000.json",
+     "sha256": "1d84799a82de12c0095fa50adb67e14537f76ae6c9dedc51faa2e5e97d971987",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c001",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 5,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c001.json",
+     "sha256": "535b3c8ffa29083772d644ba6b8bedac229d87a617b931ad62f83c000b003169",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c002",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 5,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c002.json",
+     "sha256": "93b71291461964f3ddddd4d4693cda2d45573668535f8d54559ee8aa2b191523",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c003",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 5,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c003.json",
+     "sha256": "ed8ce09ba74b8189dc1e96098810abb03a38e1a24d3266a927e9bed40614aab9",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c004",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 5,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c004.json",
+     "sha256": "1306bb8a6785c1aa0f9c81fc7fd68d92b4bb52d0ad97dd5afe6e4ce9a0eddf37",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c005",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 5,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c005.json",
+     "sha256": "8e3282db7fe2c4dd4510294aca254c36559056b7175dc2619c789cfa2b1fa1ae",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c006",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 5,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c006.json",
+     "sha256": "afa582f108f4023eaf1d4e5c8c62fbe95153dfd5aa1c6b4d72982dcaac406a8a",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c007",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 5,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c007.json",
+     "sha256": "2cb482de2451a30dd17aaa67add0a26df5cafb445ebaefe7dc4e307cce80dabb",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c008",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 4,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c008.json",
+     "sha256": "be44208a69862461c1ff49e0d5ddbfefde8bfda168066c74d8aaef53ef8e51ed",
+     "eta_min": 30.3
+    },
+    {
+     "name": "c009",
+     "kind": "cloud",
+     "games": 1000,
+     "canaries": 4,
+     "file": "traces/cloud/league_v2d-1211-1552/shards/c009.json",
+     "sha256": "9b31f21fdf02277eb7a734fb9e1cdfda32f5888b84cf79cbb541b0a3a2a4cc9f",
+     "eta_min": 30.3
+    }
+   ],
+   "jobs": {
+    "c000": {
+     "job_id": "6b1c6411cc12545d6562d128",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c6411cc12545d6562d128",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:17Z",
+     "finished_at": "2026-12-11T21:26:57Z",
+     "billed_min": 28,
+     "cost_usd": 0.4667
+    },
+    "c001": {
+     "job_id": "6b1c641183f78225c49e75ee",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c641183f78225c49e75ee",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:09Z",
+     "finished_at": "2026-12-11T21:24:12Z",
+     "billed_min": 26,
+     "cost_usd": 0.4333
+    },
+    "c002": {
+     "job_id": "6b1c641183f78225c49e75f0",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c641183f78225c49e75f0",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:06Z",
+     "finished_at": "2026-12-11T21:24:39Z",
+     "billed_min": 26,
+     "cost_usd": 0.4333
+    },
+    "c003": {
+     "job_id": "6b1c641183f78225c49e75f2",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c641183f78225c49e75f2",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:04Z",
+     "finished_at": "2026-12-11T21:27:36Z",
+     "billed_min": 29,
+     "cost_usd": 0.4833
+    },
+    "c004": {
+     "job_id": "6b1c6411cc12545d6562d12c",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c6411cc12545d6562d12c",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:05Z",
+     "finished_at": "2026-12-11T21:24:48Z",
+     "billed_min": 26,
+     "cost_usd": 0.4333
+    },
+    "c005": {
+     "job_id": "6b1c641183f78225c49e75f6",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c641183f78225c49e75f6",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:03Z",
+     "finished_at": "2026-12-11T21:25:51Z",
+     "billed_min": 27,
+     "cost_usd": 0.45
+    },
+    "c006": {
+     "job_id": "6b1c641183f78225c49e75f9",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c641183f78225c49e75f9",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:10Z",
+     "finished_at": "2026-12-11T21:24:41Z",
+     "billed_min": 26,
+     "cost_usd": 0.4333
+    },
+    "c007": {
+     "job_id": "6b1c6411cc12545d6562d12f",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c6411cc12545d6562d12f",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:26Z",
+     "finished_at": "2026-12-11T21:26:42Z",
+     "billed_min": 28,
+     "cost_usd": 0.4667
+    },
+    "c008": {
+     "job_id": "6b1c641183f78225c49e75fd",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c641183f78225c49e75fd",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:57Z",
+     "started_at": "2026-12-11T20:59:09Z",
+     "finished_at": "2026-12-11T21:25:07Z",
+     "billed_min": 26,
+     "cost_usd": 0.4333
+    },
+    "c009": {
+     "job_id": "6b1c641283f78225c49e75ff",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1c641283f78225c49e75ff",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 3000,
+     "soft_deadline_s": 2340,
+     "eta_min": 30.3,
+     "launched_at": "2026-12-11T20:58:57Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T20:58:58Z",
+     "started_at": "2026-12-11T20:59:05Z",
+     "finished_at": "2026-12-11T21:26:42Z",
+     "billed_min": 28,
+     "cost_usd": 0.4667
+    }
+   },
+   "events": [
+    {
+     "t": "2026-12-11T20:52:32Z",
+     "what": "split",
+     "shards": 11
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c000",
+     "job_id": "6b1c6411cc12545d6562d128",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c001",
+     "job_id": "6b1c641183f78225c49e75ee",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c002",
+     "job_id": "6b1c641183f78225c49e75f0",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c003",
+     "job_id": "6b1c641183f78225c49e75f2",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c004",
+     "job_id": "6b1c6411cc12545d6562d12c",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c005",
+     "job_id": "6b1c641183f78225c49e75f6",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c006",
+     "job_id": "6b1c641183f78225c49e75f9",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c007",
+     "job_id": "6b1c6411cc12545d6562d12f",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c008",
+     "job_id": "6b1c641183f78225c49e75fd",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:58:57Z",
+     "what": "launch",
+     "shard": "c009",
+     "job_id": "6b1c641283f78225c49e75ff",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T20:59:01Z",
+     "what": "local_start",
+     "shard": "local",
+     "parallel": 8,
+     "host": {
+      "node": "Akshays-Mac-mini.local",
+      "system": "Darwin",
+      "machine": "arm64",
+      "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+      "cpus": 10,
+      "godot": "4.7.2.stable.official.ed1daf0bf"
+     }
+    },
+    {
+     "t": "2026-12-11T21:00:08Z",
+     "what": "local_end",
+     "shard": "local",
+     "exit": 0,
+     "wall_s": 67.0
+    },
+    {
+     "t": "2026-12-11T21:28:26Z",
+     "what": "all_jobs_ended",
+     "cost_usd": 4.4999
+    },
+    {
+     "t": "2026-12-11T21:31:24Z",
+     "what": "collect",
+     "gate": "pass",
+     "ok": 10000,
+     "missing": 0,
+     "failed": 0
+    }
+   ],
+   "code": {
+    "path": "code/e1848e0031da5a2d842fff9638cf2f0f15688bcf.tar.gz",
+    "sha256": "154cb2e19e5cb612c9a3983ebbf4b9ef0830c2266aa4280fae74daefc0cb19c6",
+    "bytes": 56922552
+   },
+   "runner": {
+    "path": "runner/job_entry-6f742acb367e79bb.py",
+    "sha256": "6f742acb367e79bbc3129f0f9b835dcc6bfd910051899c0616dfbf013f7bc616"
+   },
+   "launch": {
+    "t": "2026-12-11T20:58:56Z",
+    "image": "python:3.12-slim",
+    "verify": false,
+    "checkpoint_min": 15.0,
+    "scheduling_timeout": "30m",
+    "max_cost_usd": 9.0,
+    "expected_cost_usd": 5.053,
+    "worst_cost_usd": 8.334
+   },
+   "totals": {
+    "jobs": 10,
+    "running": 0,
+    "terminal": 10,
+    "cost_usd": 4.4999,
+    "billed_min": 270
+   },
+   "collect": {
+    "t": "2026-12-11T21:31:24Z",
+    "out": "traces/league_v2d_run/h2/league_v2d",
+    "ok": 10000,
+    "failed": 0,
+    "missing": 0,
+    "unexpected": 0,
+    "quarantined": 0,
+    "gate": "pass",
+    "gate_compared": 48,
+    "gate_different": [],
+    "problems": {},
+    "rerun": null
+   }
+  }
+ },
+ "batch": "traces/league_v2d_run/league_v2d_h2.json",
+ "batch_id": "league_v2d"
+}

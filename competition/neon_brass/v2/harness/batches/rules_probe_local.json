@@ -1,0 +1,116 @@
+{
+ "batch_id": "rules_probe_local",
+ "_doc": "Rules-only prompt probe (free, local): base Gemma 4 E2B and SFT v2 (q4_0 GGUFs) with prompt=rules (rules and stats only, no strategy, no advisor) vs scripted easy and normal, seeds 4000-4001, both faction orders, 16 games.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 4000,
+  "count": 2
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "llama_servers": [
+  {
+   "gguf": "local:gemma-4-E2B_q4_0-it.gguf",
+   "port": 18081,
+   "ctx": 8192,
+   "args": []
+  },
+  {
+   "gguf": "local:neon-brass-e2b-sft-v2_q4_0.gguf",
+   "port": 18082,
+   "ctx": 8192,
+   "args": []
+  }
+ ],
+ "endpoint_concurrency": {
+  "http://127.0.0.1:18081": 1,
+  "http://127.0.0.1:18082": 1
+ },
+ "timeout_s": 3600,
+ "pairings": [
+  {
+   "name": "base_rules_vs_easy",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18081",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "easy"
+   }
+  },
+  {
+   "name": "base_rules_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18081",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "sftv2_rules_vs_easy",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18082",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "easy"
+   }
+  },
+  {
+   "name": "sftv2_rules_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18082",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "batch_id": "openrouter_vs_deepseek",
+ "_doc": "PAID (~$3 OpenRouter + ~$1 Nebius): 4 matches, Claude Sonnet 5.5 via OpenRouter vs DeepSeek V4 Pro on Nebius (thinking off), seeds 6-7, both faction orders. Tests whether a model opponent gives longer games with more mid- and late-game states than the scripted bot. Needs OPENROUTER_API_KEY and NEBIUS_API_KEY.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 6,
+  "count": 2
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "sonnet55_or_vs_dsv4pro",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "anthropic/claude-sonnet-5.5",
+    "max_tokens": 16000,
+    "max_think_ms": 30000,
+    "advisor_pick": false,
+    "plan": true
+   },
+   "p1": {
+    "type": "remote_api",
+    "provider": "openai",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "api_key_env": "NEBIUS_API_KEY",
+    "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "max_think_ms": 30000,
+    "max_tokens": 768,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12,
+    "chat_template_kwargs": {
+     "thinking": false,
+     "enable_thinking": false
+    }
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "https://api.tokenfactory.nebius.com/v1": 3,
+  "https://openrouter.ai/api/v1": 4
+ },
+ "timeout_s": 5400
+}

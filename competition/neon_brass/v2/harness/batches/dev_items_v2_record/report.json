@@ -1,0 +1,61 @@
+{
+  "ruleset": "v2",
+  "min_tick": 600,
+  "below_min_tick": 2088,
+  "pool": {
+    "items": 40890,
+    "min_tick": 609,
+    "median_tick": 6552,
+    "by_tick_band": {
+      "0-599": {
+        "items": 0,
+        "share": 0.0
+      },
+      "600-1199": {
+        "items": 2088,
+        "share": 0.0511
+      },
+      "1200-2999": {
+        "items": 6120,
+        "share": 0.1497
+      },
+      "3000+": {
+        "items": 32682,
+        "share": 0.7993
+      }
+    },
+    "by_phase": {
+      "early": 8208,
+      "late": 12268,
+      "mid": 20414
+    }
+  },
+  "eval": {
+    "items": 300,
+    "min_tick": 609,
+    "median_tick": 6111,
+    "by_tick_band": {
+      "0-599": {
+        "items": 0,
+        "share": 0.0
+      },
+      "600-1199": {
+        "items": 16,
+        "share": 0.0533
+      },
+      "1200-2999": {
+        "items": 78,
+        "share": 0.26
+      },
+      "3000+": {
+        "items": 206,
+        "share": 0.6867
+      }
+    },
+    "by_phase": {
+      "early": 94,
+      "late": 100,
+      "mid": 106
+    }
+  }
+}

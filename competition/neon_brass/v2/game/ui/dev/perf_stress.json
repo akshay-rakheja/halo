@@ -1,0 +1,16 @@
+{
+	"seed": 7,
+	"map": "res://data/maps/district_one.json",
+	"max_ticks": 24000,
+	"players": [
+		{"faction": "hackers", "controller": {"type": "scripted", "level": "normal"}},
+		{"faction": "suits", "controller": {"type": "scripted", "level": "hard"}}
+	],
+	"rules": {"pop_cap": 100, "start_brass": 12000, "start_workers": 20},
+	"time_mode": "fast",
+	"speed": 1.0,
+	"fixed_latency_ticks": 0,
+	"trace_path": "traces/perf_stress.jsonl",
+	"replay_path": "recordings/perf_stress.replay.json",
+	"headless": true
+}

@@ -1,0 +1,186 @@
+{
+ "pools": {
+  "hardbot_v2f": {
+   "dir": "<scratch>/pools/hb_v2f",
+   "pool_rows": 2400,
+   "games": 200,
+   "skipped": {
+    "before_min_tick": 8700
+   },
+   "rows": 2400,
+   "rows_sha256": "229d850e0ad60be332d568c71e7ca55535976919ddc6244330e0383d0fb98fe2",
+   "manifest": {
+    "system_sha256": "c2e832beb180cfa4cc668cd35a9a64ccb910e33600593f4ba2cd119a9cbb001d",
+    "git_sha": {
+     "unknown": 2400
+    },
+    "rows": 2400,
+    "matches": 200,
+    "seeds": [
+     970000,
+     970049
+    ],
+    "ruleset": "v2",
+    "excluded_ids": 0,
+    "pool_dir": "<scratch>/pools/hb_v2f",
+    "tools": [
+     "move",
+     "attack",
+     "attack_move",
+     "stop",
+     "gather",
+     "build",
+     "train",
+     "research",
+     "cancel",
+     "set_rally",
+     "use_ability",
+     "group",
+     "wait",
+     "note"
+    ],
+    "phases": {
+     "early": 837,
+     "mid": 836,
+     "late": 727
+    },
+    "factions": {
+     "hackers": 1252,
+     "suits": 1148
+    }
+   }
+  },
+  "student_v2e": {
+   "dir": "<scratch>/pools/pb_v2e",
+   "pool_rows": 1200,
+   "games": 60,
+   "skipped": {
+    "before_min_tick": 440
+   },
+   "rows": 1200,
+   "rows_sha256": "c385c944142455b4c7b5e12f24b75e1036a912c5d919d49241a859bd296a8a56",
+   "manifest": {
+    "system_sha256": "c2e832beb180cfa4cc668cd35a9a64ccb910e33600593f4ba2cd119a9cbb001d",
+    "git_sha": {
+     "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f": 1200
+    },
+    "rows": 1200,
+    "matches": 60,
+    "seeds": [
+     940000,
+     940014
+    ],
+    "ruleset": "v2",
+    "excluded_ids": 0,
+    "pool_dir": "<scratch>/pools/pb_v2e",
+    "tools": [
+     "move",
+     "attack",
+     "attack_move",
+     "stop",
+     "gather",
+     "build",
+     "train",
+     "research",
+     "cancel",
+     "set_rally",
+     "use_ability",
+     "group",
+     "wait",
+     "note"
+    ],
+    "phases": {
+     "early": 589,
+     "mid": 585,
+     "late": 26
+    },
+    "factions": {
+     "hackers": 600,
+     "suits": 600
+    }
+   }
+  }
+ },
+ "steps": {
+  "1_rows": {
+   "hardbot_v2f": 2400,
+   "student_v2e": 1200,
+   "total": 3600
+  },
+  "2_self_dedupe_exact": {
+   "dropped": {
+    "hardbot_v2f": 379
+   },
+   "kept": {
+    "hardbot_v2f": 2021,
+    "student_v2e": 1200
+   },
+   "total": 3221
+  },
+  "3_dedupe_eval_dev_near": {
+   "dropped": 772,
+   "kept": {
+    "hardbot_v2f": 1252,
+    "student_v2e": 1197
+   },
+   "total": 2449,
+   "report": "dedupe_report.json"
+  }
+ },
+ "system_sha256": "c2e832beb180cfa4cc668cd35a9a64ccb910e33600593f4ba2cd119a9cbb001d",
+ "against": [
+  {
+   "file": "traces/eval_items_v2_build/items/pool_clean.jsonl",
+   "sha256": "ab95247d481400a688025250074dc51c77d60232c0db1fad09ff24563dc3e29d"
+  },
+  {
+   "file": "traces/eval_items_v2_build/items/eval_v2.jsonl",
+   "sha256": "ff26cdee7f55e8636a32e61af865b2be0c4cbd87a46311abb2ef8981cb4dfc69"
+  },
+  {
+   "file": "traces/eval_items_v2_build/items/eval_v2_dupes_d2c40637.jsonl",
+   "sha256": "d2c4063702aa171c0fac8420228be829e6a55dc891e581844c4bac3ba32df171"
+  },
+  {
+   "file": "traces/eval_items_v2_build/items/fresh_seed7.jsonl",
+   "sha256": "32d08370f51ba9eb3cc87f6c755786ba37eac3fe2300694627468d5e4f00c815"
+  },
+  {
+   "file": "traces/dev_items_v2_build/items/pool_clean.jsonl",
+   "sha256": "4b8f61de54835e0bc3fca639b8a2ff925299034438230643ee514417f3ac8b9c"
+  },
+  {
+   "file": "traces/dev_items_v2_build/items/dev_v2.jsonl",
+   "sha256": "ef6a778b8e5a73a00cf4aee17f454766d51d78da41589a52929f68ede753c6f7"
+  }
+ ],
+ "train": {
+  "file": "<scratch>/rows_v2/train.jsonl",
+  "rows": 2449,
+  "sha256": "fa9da04fecb5c064bac1607c9b1acb0a9d7b8106ee8d15ac0a0ab55c1fbdbe42",
+  "bytes": 57829724,
+  "phases": {
+   "late": 753,
+   "early": 638,
+   "mid": 1058
+  },
+  "factions": {
+   "suits": 1231,
+   "hackers": 1218
+  },
+  "kinds": {
+   "scripted": 1252,
+   "student_playback": 1197
+  },
+  "wait_only": 54,
+  "seeds": [
+   940000,
+   970049
+  ],
+  "seed_ranges": [
+   "940000",
+   "970000"
+  ],
+  "min_tick": 600
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "file": "traces/hardbot_v2f_rows/sft_v2f/train.jsonl",
+ "ruleset": "v2",
+ "rows": 23490,
+ "ok": 23490,
+ "error_rows": 0,
+ "distinct_system_prompts": 1,
+ "wait_only_rows": 3455,
+ "duplicate_rows": 0,
+ "sides": {
+  "hackers": 12059,
+  "suits": 11431
+ },
+ "calls_per_row": {
+  "1": 13683,
+  "2": 5967,
+  "3": 2380,
+  "4": 814,
+  "5": 381,
+  "6": 180,
+  "7": 68,
+  "8": 13,
+  "9": 3,
+  "10": 1
+ },
+ "tools": {
+  "attack_move": 14834,
+  "train": 7667,
+  "wait": 3455,
+  "build": 2856,
+  "set_rally": 2797,
+  "move": 2781,
+  "gather": 2227,
+  "attack": 2195,
+  "use_ability": 476,
+  "research": 327
+ },
+ "max_row_chars": 15491,
+ "errors": []
+}

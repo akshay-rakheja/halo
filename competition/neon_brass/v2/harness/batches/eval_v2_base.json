@@ -1,0 +1,84 @@
+{
+ "batch_id": "eval_v2_base",
+ "purpose": "eval",
+ "_doc": "Base gemma-4-E2B-it (q4_0 GGUF, the game's local model). Standing in-game baseline on ruleset v2 (docs/data-v2.md \u00a76): the LLM seat (rules-only prompt, PLAN line, 12 commands, no advisor: the prompt the v2d rows were recorded with) vs scripted normal and hard, eval seeds 900000-900004, both faction orders, 10 games each. map \"pool\" gives each seed one map of rules.map_pool (seed % 3: district_two, canal_cross, long_haul), the three maps the league played. Two llama-servers, one game each at a time.",
+ "base_config": {
+  "ruleset": "v2",
+  "map": "pool",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 900000,
+  "count": 5
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "base_rules_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18081",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor": false,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "base_rules_vs_hard",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18082",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor": false,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard"
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "http://127.0.0.1:18081": 1,
+  "http://127.0.0.1:18082": 1
+ },
+ "llama_servers": [
+  {
+   "gguf": "local:gemma-4-E2B_q4_0-it.gguf",
+   "port": 18081,
+   "ctx": 8192,
+   "args": []
+  },
+  {
+   "gguf": "local:gemma-4-E2B_q4_0-it.gguf",
+   "port": 18082,
+   "ctx": 8192,
+   "args": []
+  }
+ ],
+ "timeout_s": 7200
+}

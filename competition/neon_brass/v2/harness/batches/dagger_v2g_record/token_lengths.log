@@ -1,0 +1,2 @@
+traces/dagger_v2g_rows/sft_v2g/train.jsonl rows 19500; longest 40 by chars: max 7202 tokens, min 6502; random 300: median 6240, p95 6772, max 6940; over 8192: 0
+traces/dagger_v2g_rows/sft_v2g/val.jsonl rows 598; longest 40 by chars: max 7003 tokens, min 6485; random 300: median 6181, p95 6752, max 6964; over 8192: 0

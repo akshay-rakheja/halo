@@ -1,0 +1,304 @@
+{
+ "ledger_v": 1,
+ "runs": {
+  "cloud_det_v2-1211-0335": {
+   "run_id": "cloud_det_v2-1211-0335",
+   "created": "2026-12-11T08:35:18Z",
+   "batch_sha256": "6ceeede3909e70f646cddea39e327380c2c98d63047d23586f8cadc858a624a5",
+   "git_sha": "d6037eb6c22d70380ad92f1e3b0e6f6350253fa9",
+   "game_tree": "a6d5f481a99861e0033da53f18c9ae5a3e197c23",
+   "repo": "akshayrakheja/neon-brass-cloud-runs",
+   "split": {
+    "cloud_shards": 1,
+    "local_rate": 0.0,
+    "cloud_rate": 10.0,
+    "overhead_min": 4.0,
+    "canaries": 30,
+    "run_id": "cloud_det_v2-1211-0335"
+   },
+   "games_total": 30,
+   "eta_min": 7.0,
+   "canary_ids": [
+    "g00059__sh__s40059",
+    "g00153__sh__s40153",
+    "g00230__sh__s40230",
+    "g00234__sh__s40234",
+    "g00352__hs__s40352",
+    "g00451__sh__s40451",
+    "g00640__hs__s40640",
+    "g00690__hs__s40690",
+    "g00774__sh__s40774",
+    "g00835__sh__s40835",
+    "g01572__hs__s41572",
+    "g01642__hs__s41642",
+    "g01702__hs__s41702",
+    "g01768__hs__s41768",
+    "g01901__sh__s41901",
+    "g02237__sh__s42237",
+    "g02476__sh__s42476",
+    "g02690__hs__s42690",
+    "g02769__hs__s42769",
+    "g02795__sh__s42795",
+    "g02817__hs__s42817",
+    "g02879__hs__s42879",
+    "g02927__sh__s42927",
+    "g02967__sh__s42967",
+    "voi_a00031__sh__s43229",
+    "voi_a00039__sh__s43237",
+    "voi_a00111__sh__s43309",
+    "voi_o00030__hs__s43030",
+    "voi_o00037__hs__s43037",
+    "voi_o00122__hs__s43122"
+   ],
+   "shards": [
+    {
+     "name": "local",
+     "kind": "local",
+     "games": 30,
+     "canaries": 30,
+     "file": "traces/cloud/cloud_det_v2-1211-0335/shards/local.json",
+     "sha256": "1f22bdcae775502bb3973e94079e1aa8af9197d91ab3837ffbf08920b2eb0c90",
+     "eta_min": 3.0
+    },
+    {
+     "name": "c000",
+     "kind": "cloud",
+     "games": 30,
+     "canaries": 30,
+     "file": "traces/cloud/cloud_det_v2-1211-0335/shards/c000.json",
+     "sha256": "760dee72d673a9edf4c73c29f44ace2fc62258a68592797989393bee08ad8d19",
+     "eta_min": 7.0
+    }
+   ],
+   "jobs": {
+    "c000": {
+     "job_id": "6b1bb5eb1d2c2e31c0b5d32b",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1bb5eb1d2c2e31c0b5d32b",
+     "flavor": "cpu-upgrade",
+     "price_per_hour": 0.03,
+     "timeout_s": 1560,
+     "soft_deadline_s": 900,
+     "eta_min": 7.0,
+     "launched_at": "2026-12-11T08:35:55Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T08:35:55Z",
+     "started_at": "2026-12-11T08:36:27Z",
+     "finished_at": "2026-12-11T08:42:32Z",
+     "billed_min": 7,
+     "cost_usd": 0.0035
+    }
+   },
+   "events": [
+    {
+     "t": "2026-12-11T08:35:18Z",
+     "what": "split",
+     "shards": 2
+    },
+    {
+     "t": "2026-12-11T08:35:55Z",
+     "what": "launch",
+     "shard": "c000",
+     "job_id": "6b1bb5eb1d2c2e31c0b5d32b",
+     "flavor": "cpu-upgrade"
+    },
+    {
+     "t": "2026-12-11T08:35:57Z",
+     "what": "local_start",
+     "shard": "local",
+     "parallel": 2,
+     "host": {
+      "node": "Akshays-Mac-mini.local",
+      "system": "Darwin",
+      "machine": "arm64",
+      "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+      "cpus": 10,
+      "godot": "4.7.2.stable.official.ed1daf0bf"
+     }
+    },
+    {
+     "t": "2026-12-11T08:39:51Z",
+     "what": "local_end",
+     "shard": "local",
+     "exit": 0,
+     "wall_s": 234.4
+    },
+    {
+     "t": "2026-12-11T08:42:52Z",
+     "what": "all_jobs_ended",
+     "cost_usd": 0.0035
+    },
+    {
+     "t": "2026-12-11T08:42:59Z",
+     "what": "collect",
+     "gate": "pass",
+     "ok": 30,
+     "missing": 0,
+     "failed": 0
+    }
+   ],
+   "code": {
+    "path": "code/d6037eb6c22d70380ad92f1e3b0e6f6350253fa9.tar.gz",
+    "sha256": "0d57e93e8a302324de89daa0b1157f1ed5078caef0c0e91bc0ec4053a5ce54a1",
+    "bytes": 56787363
+   },
+   "runner": {
+    "path": "runner/job_entry-6f742acb367e79bb.py",
+    "sha256": "6f742acb367e79bbc3129f0f9b835dcc6bfd910051899c0616dfbf013f7bc616"
+   },
+   "launch": {
+    "t": "2026-12-11T08:35:55Z",
+    "image": "python:3.12-slim",
+    "verify": true,
+    "checkpoint_min": 15,
+    "scheduling_timeout": "30m",
+    "max_cost_usd": 1.0,
+    "expected_cost_usd": 0.004,
+    "worst_cost_usd": 0.013
+   },
+   "totals": {
+    "jobs": 1,
+    "running": 0,
+    "terminal": 1,
+    "cost_usd": 0.0035,
+    "billed_min": 7
+   },
+   "collect": {
+    "t": "2026-12-11T08:42:59Z",
+    "out": "/Users/akshayrakheja/Documents/neon-brass/.claude/worktrees/agent-a415734d6063f288b/traces/cloud/cloud_det_v2-1211-0335/merged/cloud_det_v2",
+    "ok": 30,
+    "failed": 0,
+    "missing": 0,
+    "unexpected": 0,
+    "quarantined": 0,
+    "gate": "pass",
+    "gate_compared": 30,
+    "gate_different": [],
+    "problems": {},
+    "rerun": null
+   },
+   "determinism": {
+    "t": "2026-12-11T08:43:02Z",
+    "pass": true,
+    "compared": 30,
+    "identical": 30,
+    "different": [],
+    "prompt_byte_samples": [
+     {
+      "match_id": "g00059__sh__s40059",
+      "decision": 0,
+      "system_bytes": [
+       9341,
+       9341
+      ],
+      "user_bytes": [
+       1049,
+       1049
+      ],
+      "system_equal": true,
+      "user_equal": true,
+      "user_sha256": "ac5ae066ed96ddd5"
+     },
+     {
+      "match_id": "g00059__sh__s40059",
+      "decision": 179,
+      "system_bytes": [
+       9341,
+       9341
+      ],
+      "user_bytes": [
+       3919,
+       3919
+      ],
+      "system_equal": true,
+      "user_equal": true,
+      "user_sha256": "296f3ca88b43cb35"
+     },
+     {
+      "match_id": "g00153__sh__s40153",
+      "decision": 1,
+      "system_bytes": [
+       9341,
+       9341
+      ],
+      "user_bytes": [
+       1046,
+       1046
+      ],
+      "system_equal": true,
+      "user_equal": true,
+      "user_sha256": "205e63d10a53a3c9"
+     },
+     {
+      "match_id": "g00153__sh__s40153",
+      "decision": 529,
+      "system_bytes": [
+       9341,
+       9341
+      ],
+      "user_bytes": [
+       2444,
+       2444
+      ],
+      "system_equal": true,
+      "user_equal": true,
+      "user_sha256": "4c4dd7060cae8e44"
+     },
+     {
+      "match_id": "g00230__sh__s40230",
+      "decision": 2,
+      "system_bytes": [
+       9341,
+       9341
+      ],
+      "user_bytes": [
+       1050,
+       1050
+      ],
+      "system_equal": true,
+      "user_equal": true,
+      "user_sha256": "0d2ff035b219015e"
+     },
+     {
+      "match_id": "g00230__sh__s40230",
+      "decision": 907,
+      "system_bytes": [
+       9341,
+       9341
+      ],
+      "user_bytes": [
+       3435,
+       3435
+      ],
+      "system_equal": true,
+      "user_equal": true,
+      "user_sha256": "4601a0be47c1617b"
+     }
+    ],
+    "report": "traces/cloud/cloud_det_v2-1211-0335/determinism.json",
+    "local_host": {
+     "node": "Akshays-Mac-mini.local",
+     "system": "Darwin",
+     "machine": "arm64",
+     "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+     "cpus": 10,
+     "godot": "4.7.2.stable.official.ed1daf0bf"
+    },
+    "cloud_host": {
+     "node": "j-akshayrakheja-6b1bb5eb1d2c2e31c0b5d32b-a4k04i6q-a56a3-96jb4",
+     "machine": "x86_64",
+     "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.41",
+     "cpu_model": "AMD EPYC 7R13 Processor",
+     "cores": 8,
+     "os_cpu_count": 64,
+     "hf_job_id": "6b1bb5eb1d2c2e31c0b5d32b",
+     "hf_job_flavor": "cpu-upgrade",
+     "memory": "32.0G",
+     "python": "3.12.16"
+    }
+   }
+  }
+ },
+ "batch": "harness/batches/cloud_det_v2.json",
+ "batch_id": "cloud_det_v2"
+}

@@ -1,0 +1,17 @@
+e5a5f297839a614ca456fabd0f7109b678b26efcea067581bb8d9996d8fb671c  ./README.md
+01ca9f660c83cc92e230bd5515ccdec21650363fbdb15facf20c4728bfae978d  ./dev_items/neon-brass-e2b-sft-v2e-c540.json
+e5db18fb9418366dfbfbb922fed38e9ed5596087d3da5c9155e262fd0c9e16ba  ./dev_items/neon-brass-e2b-sft-v2f-c180.json
+3725b37f31a8d21e5fca331940ed2ff4dc9fd5accb21e2c0b2750b9c1095822c  ./dev_items/neon-brass-e2b-sft-v2f-c360.json
+f7b4a10dcd2b6de29c9cce19ece34f19d626324ff875800a4e9b56ffe6c9ee31  ./dev_items/neon-brass-e2b-sft-v2f-c540.json
+29bcee0e53405311bf3ae597390f86e95ac3482f6f77b5a5d330fc0e0614e307  ./dev_items/neon-brass-e2b-sft-v2f-c720.json
+5f2202f2295c4f243a84419adc5dcd98adadce1eea6e13a216e3169c8ee24ad4  ./dev_items/neon-brass-e2b-sft-v2f-c735.json
+8fffc85f7765737a57840eda698e3563f81082fa2bc3eb00a227c2c53da8ba79  ./judged_eval_v2/gemma-4-E2B-it.json
+55306bf6adcf533150b222a417951282912deda2761d926686300a7ece65c513  ./judged_eval_v2/neon-brass-e2b-sft-v2e-c540.json
+84b55d97b2d4a691fc172429b62b665bbbb2d0a91faeba4b3b6fb2a63ea333e9  ./judged_eval_v2/neon-brass-e2b-sft-v2f-c360.json
+ade8f721eeed5d5a7c2ce06ee31bc7a1790154fa6d97427c3f08630f1b461716  ./judged_eval_v2/neon-brass-gemma4-e2b-sft-v2d-merged.json
+c27cc44bccb0a3d74442f9631e5525f80d249e18340bf3cb16d8c56aefc3d543  ./judged_eval_v2/paired_bootstrap.json
+60d948d72a3cfd0d59d8ff0ec0fd9dc4f8c1207bad3e92d2335809bd83ec6348  ./matrix.json
+eb7b735bd107ec502d0d03985c7cb35d63b9058ca170ec0a27eceea3bdc7704f  ./matrix.txt
+d55d59ad31af6d84b0b612310fc2ab8586dbeed4d9e0536f269e36ee62a73269  ./matrix_table.py
+b0c3b8c93749f24d886668408e4b858302d918463f7be84fe24a090d244ffc2b  ./pick.txt
+f8b0305a0e58932f876f2fa1c98eef917751ecb2f4f389109c7a4c529a935558  ./pick_v2f.py

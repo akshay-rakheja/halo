@@ -1,0 +1,48 @@
+{
+ "batch_id": "openrouter_pilot",
+ "_doc": "PAID (~$3-6): 8 matches, Claude Sonnet 5.5 via OpenRouter vs scripted hard, seeds 2-5, both faction orders. Measures Sonnet's win rate and cost per match before the main Sonnet run. Reasoning at OpenRouter's default (high, adaptive), as in cost_probe_claude. Needs OPENROUTER_API_KEY. Then: python3 harness/cost_report.py traces/openrouter_pilot",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 2,
+  "count": 4
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "sonnet55_or_vs_hard",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "anthropic/claude-sonnet-5.5",
+    "max_tokens": 16000,
+    "max_think_ms": 30000,
+    "advisor_pick": false,
+    "plan": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "https://openrouter.ai/api/v1": 4
+ },
+ "timeout_s": 5400
+}

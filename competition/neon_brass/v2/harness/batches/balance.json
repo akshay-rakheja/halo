@@ -1,0 +1,11 @@
+{
+  "batch_id": "balance",
+  "base_config": {"map": "res://data/maps/district_one.json", "max_ticks": 72000, "time_mode": "fast"},
+  "pairings": [
+    {"name": "normal_vs_normal", "p0": {"type": "scripted", "level": "normal"}, "p1": {"type": "scripted", "level": "normal"}},
+    {"name": "hard_vs_hard",     "p0": {"type": "scripted", "level": "hard"},   "p1": {"type": "scripted", "level": "hard"}}
+  ],
+  "seeds": {"start": 1, "count": 30},
+  "factions": [["hackers", "suits"], ["suits", "hackers"], ["hackers", "hackers"], ["suits", "suits"]],
+  "verify_replays": false
+}

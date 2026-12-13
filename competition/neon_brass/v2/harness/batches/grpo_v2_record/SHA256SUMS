@@ -1,0 +1,5 @@
+fa9da04fecb5c064bac1607c9b1acb0a9d7b8106ee8d15ac0a0ab55c1fbdbe42  traces/grpo_v2_build/train.jsonl.gz (uncompressed; nb-runs:/data/grpo_v2/train.jsonl)
+6ec319ab4fe3c4b2b3d923745ee16244b330d20d5165fbf7ca39781e88caaa10  traces/grpo_v2_build/pool_hardbot_v2f.jsonl.gz (uncompressed)
+90261614578018837e0dedd5475377b2a03ccb56236377a6985aecf3d9c268f3  traces/grpo_v2_build/pool_student_v2e.jsonl.gz (uncompressed)
+e06bb4e60880e128a64181a623999aaf32b27f3087a5e4cd7c078b9f09083ee6  nb-runs:/code/grpo_v2/lane-fbffff1bbbe8-dirty.tar (fbffff1 + this record's working-tree files in harness/grpo_env, harness/grpo_halo)
+e5d22b97c9cb92db3499291da52f90b7b450aaedd689e8d39aadb3deaf0c13be  probe rows (the 20 train.jsonl rows in probe_ids.txt)

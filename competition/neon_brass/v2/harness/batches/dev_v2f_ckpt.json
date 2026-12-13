@@ -1,0 +1,84 @@
+{
+  "batch_id": "dev_v2f_ckpt",
+  "purpose": "dev",
+  "_doc": "Checkpoint pick for SFT v2f (continued SFT from v2e c540 on the scripted hard player's rows, #50): each candidate GGUF (the v2f saves) plays this batch on Modal (harness/cloud/modal_games.py --latency mac) with the GGUF swapped in; everything else is dev_v2e_ckpt's setup (LLM seat config, opponents normal + hard, both faction orders, ruleset v2, map pool, dev seeds 950010-950014): 20 games per candidate. The incumbent is v2e c540, whose line is its dev_v2e_ckpt run (same seeds, setup and game code). Dev seeds (950000-959999) are never trained on. Rule fixed before any v2f result: (1) decision gate on the dev items (dev_v2.jsonl, seeds 950100-950108, 3 seeds): parse_rate and valid_call_rate each at most 0.01 below c540's; (2) game gate on this batch: wins at least c540's and the LLM seat's mean return (summary.returns[seat]) at least c540's minus 0.25; (3) among the candidates that pass both gates, c540 included, pick the highest dev-items agreement (ties: higher mean return). The judged metric is agreement, the gates keep the in-game headline from dropping.",
+  "base_config": {
+    "ruleset": "v2",
+    "map": "pool",
+    "max_ticks": 36000,
+    "time_mode": "fast"
+  },
+  "seeds": {
+    "start": 950010,
+    "count": 5
+  },
+  "factions": [
+    [
+      "hackers",
+      "suits"
+    ],
+    [
+      "suits",
+      "hackers"
+    ]
+  ],
+  "pairings": [
+    {
+      "name": "dev_v2f_vs_normal",
+      "p0": {
+        "type": "llm",
+        "backend": "llama_server",
+        "base_url": "http://127.0.0.1:18083",
+        "model": "local",
+        "max_think_ms": 20000,
+        "prompt": "rules",
+        "plan": true,
+        "max_commands": 12,
+        "advisor": false,
+        "advisor_pick": false
+      },
+      "p1": {
+        "type": "scripted",
+        "level": "normal"
+      }
+    },
+    {
+      "name": "dev_v2f_vs_hard",
+      "p0": {
+        "type": "llm",
+        "backend": "llama_server",
+        "base_url": "http://127.0.0.1:18084",
+        "model": "local",
+        "max_think_ms": 20000,
+        "prompt": "rules",
+        "plan": true,
+        "max_commands": 12,
+        "advisor": false,
+        "advisor_pick": false
+      },
+      "p1": {
+        "type": "scripted",
+        "level": "hard"
+      }
+    }
+  ],
+  "endpoint_concurrency": {
+    "http://127.0.0.1:18083": 1,
+    "http://127.0.0.1:18084": 1
+  },
+  "llama_servers": [
+    {
+      "gguf": "local:neon-brass-e2b-sft-v2d_q4_0.gguf",
+      "port": 18083,
+      "ctx": 8192,
+      "args": []
+    },
+    {
+      "gguf": "local:neon-brass-e2b-sft-v2d_q4_0.gguf",
+      "port": 18084,
+      "ctx": 8192,
+      "args": []
+    }
+  ],
+  "timeout_s": 7200
+}

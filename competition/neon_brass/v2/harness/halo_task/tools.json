@@ -1,0 +1,389 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "move",
+      "description": "Move units to tile coordinates (they ignore enemies on the way).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ids of your units."
+          },
+          "x": {
+            "type": "number",
+            "description": "Target tile x (0-63)."
+          },
+          "y": {
+            "type": "number",
+            "description": "Target tile y (0-63)."
+          }
+        },
+        "required": [
+          "units",
+          "x",
+          "y"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "attack",
+      "description": "Units chase and attack one visible enemy unit or building.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ids of your units."
+          },
+          "target": {
+            "type": "integer",
+            "description": "Id of a visible enemy."
+          }
+        },
+        "required": [
+          "units",
+          "target"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "attack_move",
+      "description": "Move to a point, engaging any enemy seen on the way. Best way to send an army.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ids of your units."
+          },
+          "x": {
+            "type": "number",
+            "description": "Target tile x (0-63)."
+          },
+          "y": {
+            "type": "number",
+            "description": "Target tile y (0-63)."
+          }
+        },
+        "required": [
+          "units",
+          "x",
+          "y"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "stop",
+      "description": "Stop units (cancel their orders).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ids of your units."
+          }
+        },
+        "required": [
+          "units"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "gather",
+      "description": "Workers gather brass from a node and auto-return it to the nearest HQ, looping.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ids of your workers."
+          },
+          "node": {
+            "type": "integer",
+            "description": "Id of a brass_node."
+          }
+        },
+        "required": [
+          "units",
+          "node"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "build",
+      "description": "A worker builds a structure with its top-left corner at tile (x,y). Cost is paid on placement. factory requires a finished barracks.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "integer",
+            "description": "Id of one of your workers."
+          },
+          "building": {
+            "type": "string",
+            "enum": [
+              "barracks",
+              "factory"
+            ],
+            "description": "Structure type."
+          },
+          "x": {
+            "type": "integer",
+            "description": "Top-left tile x."
+          },
+          "y": {
+            "type": "integer",
+            "description": "Top-left tile y."
+          }
+        },
+        "required": [
+          "unit",
+          "building",
+          "x",
+          "y"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "train",
+      "description": "Queue units at a building (hq: worker, barracks: infantry, factory: tank). Queue holds 5.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "building": {
+            "type": "integer",
+            "description": "Id of your building."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "worker",
+              "infantry",
+              "tank"
+            ],
+            "description": "Unit type."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "How many (1-5)."
+          }
+        },
+        "required": [
+          "building",
+          "unit"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "cancel",
+      "description": "Cancel a production queue slot and get a refund.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "building": {
+            "type": "integer",
+            "description": "Id of your building."
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Queue slot (0 = current)."
+          }
+        },
+        "required": [
+          "building",
+          "index"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "set_rally",
+      "description": "Set where new units from a building go. If node is a brass_node, new workers gather it.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "building": {
+            "type": "integer",
+            "description": "Id of your building."
+          },
+          "x": {
+            "type": "number",
+            "description": "Rally tile x."
+          },
+          "y": {
+            "type": "number",
+            "description": "Rally tile y."
+          },
+          "node": {
+            "type": "integer",
+            "description": "Optional brass_node id."
+          }
+        },
+        "required": [
+          "building",
+          "x",
+          "y"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "use_ability",
+      "description": "Use a unit ability. Hackers infantry: 'hijack' converts an enemy worker in range (long cooldown).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "integer",
+            "description": "Id of your unit."
+          },
+          "ability": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Ability name, e.g. hijack."
+          },
+          "target": {
+            "type": "integer",
+            "description": "Target entity id."
+          },
+          "x": {
+            "type": "number",
+            "description": "Target tile x."
+          },
+          "y": {
+            "type": "number",
+            "description": "Target tile y."
+          }
+        },
+        "required": [
+          "unit",
+          "ability"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "group",
+      "description": "Control groups: op=set stores units in slot 0-9, op=recall returns them.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "set",
+              "recall"
+            ],
+            "description": "set or recall."
+          },
+          "slot": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9,
+            "description": "Slot 0-9."
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Units (for set)."
+          }
+        },
+        "required": [
+          "op",
+          "slot"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "wait",
+      "description": "Do nothing new; call me again in N ticks (20 ticks = 1 s).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Ticks to wait (1-200)."
+          }
+        },
+        "required": [
+          "ticks"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "note",
+      "description": "Write a short note (<=200 chars) to your future self; the last 3 notes are shown to you next time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Plan / memory."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  }
+]

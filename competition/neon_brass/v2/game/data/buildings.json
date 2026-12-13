@@ -1,0 +1,21 @@
+{
+ "_doc": "Building stats per faction. dmg/range/cooldown (optional) = defensive turret, range measured from the building centre. w/h = footprint in tiles (top-left anchored). vision in milli-tiles. build_ticks = worker construction time. trains = unit ids this building produces. requires = building id that must be complete before this one can be placed.",
+ "hq": {
+  "role": "win condition, trains worker, accepts brass",
+  "w": 4, "h": 4, "trains": ["worker"], "requires": "", "buildable": false,
+  "hackers": {"name": "Signal Den", "hp": 2000, "armor": 2, "vision": 9000, "cost": 0, "build_ticks": 0, "dmg": 10, "range": 6500, "cooldown": 20},
+  "suits":   {"name": "Corporate Tower", "hp": 2200, "armor": 3, "vision": 9000, "cost": 0, "build_ticks": 0, "dmg": 10, "range": 6500, "cooldown": 20}
+ },
+ "barracks": {
+  "role": "trains infantry",
+  "w": 3, "h": 3, "trains": ["infantry"], "requires": "", "buildable": true,
+  "hackers": {"name": "Rig Shop", "hp": 450, "armor": 1, "vision": 6000, "cost": 140, "build_ticks": 440},
+  "suits":   {"name": "Security Lobby", "hp": 550, "armor": 2, "vision": 6000, "cost": 160, "build_ticks": 500}
+ },
+ "factory": {
+  "role": "trains tank (requires barracks)",
+  "w": 3, "h": 3, "trains": ["tank"], "requires": "barracks", "buildable": true,
+  "hackers": {"name": "Boiler Garage", "hp": 600, "armor": 1, "vision": 6000, "cost": 220, "build_ticks": 600},
+  "suits":   {"name": "Armour Works", "hp": 750, "armor": 2, "vision": 6000, "cost": 250, "build_ticks": 680}
+ }
+}

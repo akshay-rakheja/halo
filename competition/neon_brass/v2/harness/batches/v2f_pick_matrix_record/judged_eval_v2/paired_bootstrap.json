@@ -1,0 +1,58 @@
+{
+ "items": 300,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "bootstrap": "paired over items, 10000 resamples, rng seed 0, 95% percentile CI",
+ "replies_sha256": {
+  "gemma-4-E2B-it.replies.jsonl": "309f388faf91f139a4a71bcf7f4bc528d080b61996caa6bc947132240bfc33e6",
+  "neon-brass-gemma4-e2b-sft-v2d-merged.replies.jsonl": "e7fa2c7ac3dd45630cf519571c1b434f778e40a4d05717d2661aedbc5554f78a",
+  "neon-brass-e2b-sft-v2e-c540.replies.jsonl": "28d44a9a10e2cc7c30ade979bf353e9c3e7821eefff58f31e3195da1f3ab4fe9",
+  "neon-brass-e2b-sft-v2f-c360.replies.jsonl": "49e13ac20f5042a5b5017fb93fc3a9509d601b7c010b2220c4f187cab8053822"
+ },
+ "mean": {
+  "base": 0.0642,
+  "v2d": 0.2588,
+  "v2e_c540": 0.2528,
+  "v2f_c360": 0.306
+ },
+ "paired": {
+  "v2f_c360-base": {
+   "diff": 0.2418,
+   "ci95": [
+    0.2048,
+    0.2793
+   ]
+  },
+  "v2f_c360-v2d": {
+   "diff": 0.0472,
+   "ci95": [
+    0.0173,
+    0.0769
+   ]
+  },
+  "v2f_c360-v2e_c540": {
+   "diff": 0.0531,
+   "ci95": [
+    0.0247,
+    0.0822
+   ]
+  },
+  "v2d-base": {
+   "diff": 0.1946,
+   "ci95": [
+    0.1604,
+    0.2302
+   ]
+  },
+  "v2e_c540-base": {
+   "diff": 0.1887,
+   "ci95": [
+    0.1566,
+    0.2218
+   ]
+  }
+ }
+}

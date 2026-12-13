@@ -1,0 +1,84 @@
+{
+ "batch_id": "dagger_v2d_student",
+ "purpose": "train",
+ "_doc": "DAgger round 1 on ruleset v2 (#50): the student SFT v2d (same GGUF and LLM seat as eval_v2_sftv2d: rules-only prompt, PLAN line, 12 commands, no advisor) plays scripted normal and hard on training seeds 940000-940014, both faction orders, 60 games, two llama-servers one game each (the eval's setup, so the student reaches the same kind of states). These games are never rows themselves: harness/dagger/takeover_v2.gd restores them at student decision ticks and lets paced league teachers play on from there; the teachers' turns are the rows.",
+ "base_config": {
+  "ruleset": "v2",
+  "map": "pool",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 940000,
+  "count": 15
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "dg1_sftv2d_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18083",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor": false,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "dg1_sftv2d_vs_hard",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18084",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor": false,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard"
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "http://127.0.0.1:18083": 1,
+  "http://127.0.0.1:18084": 1
+ },
+ "llama_servers": [
+  {
+   "gguf": "local:neon-brass-e2b-sft-v2d_q4_0.gguf",
+   "port": 18083,
+   "ctx": 8192,
+   "args": []
+  },
+  {
+   "gguf": "local:neon-brass-e2b-sft-v2d_q4_0.gguf",
+   "port": 18084,
+   "ctx": 8192,
+   "args": []
+  }
+ ],
+ "timeout_s": 7200
+}

@@ -1,0 +1,23 @@
+{
+ "league": {
+  "path": "traces/league_v2d_run/sft_v2d_cmed/selected.jsonl",
+  "rows_in": 56342,
+  "no_call_dropped": 0,
+  "matches": 6071,
+  "val_matches": 151,
+  "train_rows": 54931,
+  "repeat": 1,
+  "train_rows_weighted": 54931,
+  "val_rows": 1411,
+  "system_replaced": 0,
+  "wait_only_train": 8947,
+  "factions": {
+   "suits": 27512,
+   "hackers": 27419
+  }
+ },
+ "total": {
+  "train": 54931,
+  "val": 1411
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "_doc": "Ruleset v2 building stats (docs/spec-v2.md). As v1 plus: armor_class, dropoff, pop_provided, anchor_radius/anchor_types (placement near own hq/depot), researches (tech ids), max_count, stealth_radius, ability fields, weapon. A faction missing from an entry cannot build that type.",
+ "hq": {
+  "role": "win condition, trains worker, accepts brass",
+  "armor_class": "structure",
+  "w": 4,
+  "h": 4,
+  "trains": [
+   "worker"
+  ],
+  "requires": "",
+  "buildable": false,
+  "dropoff": true,
+  "pop_provided": 15,
+  "hackers": {
+   "name": "Signal Den",
+   "hp": 2000,
+   "armor": 2,
+   "vision": 9000,
+   "cost": 0,
+   "build_ticks": 0,
+   "dmg": 10,
+   "range": 6500,
+   "cooldown": 20,
+   "weapon": "bolt"
+  },
+  "suits": {
+   "name": "Corporate Tower",
+   "hp": 2200,
+   "armor": 3,
+   "vision": 9000,
+   "cost": 0,
+   "build_ticks": 0,
+   "dmg": 10,
+   "range": 6500,
+   "cooldown": 20,
+   "weapon": "bolt",
+   "ability": "sweep",
+   "ability_cost": 50,
+   "ability_cooldown": 900,
+   "sweep_radius": 10000,
+   "sweep_ticks": 160
+  }
+ },
+ "barracks": {
+  "role": "trains infantry and anti-armour",
+  "armor_class": "structure",
+  "w": 3,
+  "h": 3,
+  "trains": [
+   "infantry",
+   "antiarmor"
+  ],
+  "requires": "",
+  "buildable": true,
+  "hackers": {
+   "name": "Rig Shop",
+   "hp": 450,
+   "armor": 1,
+   "vision": 6000,
+   "cost": 140,
+   "build_ticks": 440
+  },
+  "suits": {
+   "name": "Security Lobby",
+   "hp": 550,
+   "armor": 2,
+   "vision": 6000,
+   "cost": 160,
+   "build_ticks": 500
+  }
+ },
+ "factory": {
+  "role": "trains tanks and siege (requires barracks)",
+  "armor_class": "structure",
+  "w": 3,
+  "h": 3,
+  "trains": [
+   "tank",
+   "siege"
+  ],
+  "requires": "barracks",
+  "buildable": true,
+  "hackers": {
+   "name": "Boiler Garage",
+   "hp": 600,
+   "armor": 1,
+   "vision": 6000,
+   "cost": 220,
+   "build_ticks": 600
+  },
+  "suits": {
+   "name": "Armour Works",
+   "hp": 750,
+   "armor": 2,
+   "vision": 6000,
+   "cost": 250,
+   "build_ticks": 680
+  }
+ },
+ "depot": {
+  "role": "accepts brass (expansion), +10 population",
+  "armor_class": "structure",
+  "w": 3,
+  "h": 3,
+  "trains": [],
+  "requires": "",
+  "buildable": true,
+  "dropoff": true,
+  "pop_provided": 10,
+  "hackers": {
+   "name": "Relay Shack",
+   "hp": 450,
+   "armor": 1,
+   "vision": 7000,
+   "cost": 100,
+   "build_ticks": 360
+  },
+  "suits": {
+   "name": "Branch Office",
+   "hp": 550,
+   "armor": 2,
+   "vision": 7000,
+   "cost": 125,
+   "build_ticks": 400
+  }
+ },
+ "turret": {
+  "role": "static defence; only within 8 tiles of your hq or a depot (requires barracks)",
+  "armor_class": "structure",
+  "w": 2,
+  "h": 2,
+  "trains": [],
+  "requires": "barracks",
+  "buildable": true,
+  "anchor_radius": 8000,
+  "anchor_types": [
+   "hq",
+   "depot"
+  ],
+  "hackers": {
+   "name": "Spark Coil",
+   "hp": 400,
+   "armor": 1,
+   "vision": 7500,
+   "cost": 100,
+   "build_ticks": 300,
+   "dmg": 12,
+   "range": 6000,
+   "cooldown": 20,
+   "projectile_ticks": 0,
+   "weapon": "bolt"
+  },
+  "suits": {
+   "name": "Sentry Post",
+   "hp": 500,
+   "armor": 2,
+   "vision": 7500,
+   "cost": 125,
+   "build_ticks": 340,
+   "dmg": 15,
+   "range": 6000,
+   "cooldown": 20,
+   "projectile_ticks": 0,
+   "weapon": "bolt"
+  }
+ },
+ "lab": {
+  "role": "research: upgrades and one doctrine per game (requires barracks)",
+  "armor_class": "structure",
+  "w": 3,
+  "h": 3,
+  "requires": "barracks",
+  "buildable": true,
+  "hackers": {
+   "name": "Back Room",
+   "hp": 500,
+   "armor": 1,
+   "vision": 6000,
+   "cost": 150,
+   "build_ticks": 500,
+   "trains": [],
+   "researches": [
+    "weapons",
+    "armor",
+    "logistics",
+    "mobility",
+    "swarm",
+    "overclock"
+   ]
+  },
+  "suits": {
+   "name": "R&D Floor",
+   "hp": 600,
+   "armor": 2,
+   "vision": 6000,
+   "cost": 175,
+   "build_ticks": 560,
+   "trains": [
+    "drone"
+   ],
+   "researches": [
+    "weapons",
+    "armor",
+    "logistics",
+    "mobility",
+    "fortress",
+    "drone_wing"
+   ]
+  },
+  "trains": [],
+  "_trains_doc": "faction entries override trains/researches"
+ },
+ "sensor": {
+  "role": "hidden listening post (Hackers): vision; enemies see it only from within 1.5 tiles; max 4",
+  "armor_class": "structure",
+  "w": 1,
+  "h": 1,
+  "trains": [],
+  "requires": "",
+  "buildable": true,
+  "max_count": 4,
+  "stealth_radius": 1500,
+  "hackers": {
+   "name": "Wiretap",
+   "hp": 30,
+   "armor": 0,
+   "vision": 7000,
+   "cost": 30,
+   "build_ticks": 40
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "batch_id": "eval_v2_sftv2f",
+  "purpose": "eval",
+  "_doc": "SFT v2f checkpoint c360 (hard-bot imitation: LoRA continued from merged v2e c540 on split v2f, Modal; step 360; picked on dev items + dev seeds 950010-950014 by the rule in dev_v2f_ckpt.json). q4_0 GGUF neon-brass-e2b-sft-v2f-c360_q4_0.gguf (sha256 38066074..., nb-runs /gguf). Otherwise eval_v2_sftv2e's setup exactly (LLM seat: rules-only prompt, PLAN line, 12 commands, no advisor; ruleset v2, map pool, eval seeds 900000-900004, both faction orders), so the rows compare directly.",
+  "base_config": {
+    "ruleset": "v2",
+    "map": "pool",
+    "max_ticks": 36000,
+    "time_mode": "fast"
+  },
+  "seeds": {
+    "start": 900000,
+    "count": 5
+  },
+  "factions": [
+    [
+      "hackers",
+      "suits"
+    ],
+    [
+      "suits",
+      "hackers"
+    ]
+  ],
+  "pairings": [
+    {
+      "name": "sftv2f_rules_vs_normal",
+      "p0": {
+        "type": "llm",
+        "backend": "llama_server",
+        "base_url": "http://127.0.0.1:18083",
+        "model": "local",
+        "max_think_ms": 20000,
+        "prompt": "rules",
+        "plan": true,
+        "max_commands": 12,
+        "advisor": false,
+        "advisor_pick": false
+      },
+      "p1": {
+        "type": "scripted",
+        "level": "normal"
+      }
+    },
+    {
+      "name": "sftv2f_rules_vs_hard",
+      "p0": {
+        "type": "llm",
+        "backend": "llama_server",
+        "base_url": "http://127.0.0.1:18084",
+        "model": "local",
+        "max_think_ms": 20000,
+        "prompt": "rules",
+        "plan": true,
+        "max_commands": 12,
+        "advisor": false,
+        "advisor_pick": false
+      },
+      "p1": {
+        "type": "scripted",
+        "level": "hard"
+      }
+    }
+  ],
+  "endpoint_concurrency": {
+    "http://127.0.0.1:18083": 1,
+    "http://127.0.0.1:18084": 1
+  },
+  "llama_servers": [
+    {
+      "gguf": "local:neon-brass-e2b-sft-v2f-c360_q4_0.gguf",
+      "port": 18083,
+      "ctx": 8192,
+      "args": []
+    },
+    {
+      "gguf": "local:neon-brass-e2b-sft-v2f-c360_q4_0.gguf",
+      "port": 18084,
+      "ctx": 8192,
+      "args": []
+    }
+  ],
+  "timeout_s": 7200
+}

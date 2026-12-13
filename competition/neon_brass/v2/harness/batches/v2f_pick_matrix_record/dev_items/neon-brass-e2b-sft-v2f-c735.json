@@ -1,0 +1,70 @@
+{
+  "ruleset": "v2",
+  "model": "/mnt/nb/merged/neon-brass-e2b-sft-v2f-c735",
+  "backend": "hf",
+  "advisor": true,
+  "items": 300,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "agreement": 0.265,
+  "mean": {
+    "agreement": 0.265,
+    "valid_call_rate": 0.9849,
+    "clean_rate": 0.98,
+    "parse_rate": 1.0,
+    "plan_rate": 0.9745
+  },
+  "std": {
+    "agreement": 0.0204,
+    "valid_call_rate": 0.004,
+    "clean_rate": 0.0055,
+    "parse_rate": 0.0,
+    "plan_rate": 0.0032
+  },
+  "per_seed": {
+    "0": {
+      "items": 300,
+      "agreement": 0.2937,
+      "valid_call_rate": 0.9849,
+      "clean_rate": 0.98,
+      "parse_rate": 1.0,
+      "plan_rate": 0.97,
+      "errors": {
+        "bad_spot": 3,
+        "unknown_unit": 3
+      },
+      "seconds": 205.2
+    },
+    "1": {
+      "items": 300,
+      "agreement": 0.253,
+      "valid_call_rate": 0.98,
+      "clean_rate": 0.9733,
+      "parse_rate": 1.0,
+      "plan_rate": 0.9767,
+      "errors": {
+        "bad_spot": 4,
+        "unknown_unit": 3,
+        "unknown_target": 1
+      },
+      "seconds": 201.6
+    },
+    "2": {
+      "items": 300,
+      "agreement": 0.2483,
+      "valid_call_rate": 0.9898,
+      "clean_rate": 0.9867,
+      "parse_rate": 1.0,
+      "plan_rate": 0.9767,
+      "errors": {
+        "unknown_unit": 2,
+        "bad_spot": 1,
+        "not_ready": 1
+      },
+      "seconds": 200.2
+    }
+  }
+}

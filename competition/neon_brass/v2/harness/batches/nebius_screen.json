@@ -1,0 +1,95 @@
+{
+ "batch_id": "nebius_screen",
+ "_doc": "Screen Nebius Token Factory teachers vs scripted hard (2 matches each, both faction orders). Key: set -a; . ~/.config/neon-brass/nebius.env; set +a. Cost: python3 harness/cost_report.py traces/nebius_screen. Settings from a direct probe: DeepSeek thinking off via chat_template_kwargs (2.2 s, native calls); GLM-5.4 and gpt-oss reasoning_effort low (GLM default thinking takes 17 s; its thinking-off switch breaks tool calls).",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 1,
+  "count": 1
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "deepseek_v41_flash_vs_hard",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openai",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "api_key_env": "NEBIUS_API_KEY",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "max_think_ms": 30000,
+    "max_tokens": 768,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12,
+    "chat_template_kwargs": {
+     "thinking": false,
+     "enable_thinking": false
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  },
+  {
+   "name": "glm54_vs_hard",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openai",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "api_key_env": "NEBIUS_API_KEY",
+    "model": "zai-org/GLM-5.4",
+    "max_think_ms": 30000,
+    "max_tokens": 768,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12,
+    "reasoning_effort": "low"
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  },
+  {
+   "name": "gptoss120b_vs_hard",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openai",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "api_key_env": "NEBIUS_API_KEY",
+    "model": "openai/gpt-oss-120b",
+    "max_think_ms": 30000,
+    "max_tokens": 768,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12,
+    "reasoning_effort": "low"
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "https://api.tokenfactory.nebius.com/v1": 3
+ },
+ "timeout_s": 5400
+}

@@ -1,0 +1,34 @@
+{
+  "tool": "halo_task/dedupe.py train",
+  "match": "sha256 of the user message text, UTF-8, nothing normalised; the shared system prompt is not part of the key; or near: the same sha256 after every run of digits is replaced by '#'",
+  "pool": [
+    {
+      "file": "eval_v2.jsonl",
+      "sha256": "ff26cdee7f55e8636a32e61af865b2be0c4cbd87a46311abb2ef8981cb4dfc69"
+    }
+  ],
+  "pool_items": 300,
+  "pool_distinct_prompts": 300,
+  "train": [
+    {
+      "file": "dev_v2.jsonl",
+      "sha256": "ef6a778b8e5a73a00cf4aee17f454766d51d78da41589a52929f68ede753c6f7",
+      "rows": 300,
+      "hits": 0
+    },
+    {
+      "file": "pool_clean.jsonl",
+      "sha256": "4b8f61de54835e0bc3fca639b8a2ff925299034438230643ee514417f3ac8b9c",
+      "rows": 22428,
+      "hits": 0
+    }
+  ],
+  "hits": 0,
+  "by_tick_band": {
+    "0-599": 0,
+    "600-1199": 0,
+    "1200-2999": 0,
+    "3000+": 0
+  },
+  "rows": []
+}

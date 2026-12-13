@@ -1,0 +1,115 @@
+{
+ "batch_id": "eval_ingame_sftv2",
+ "_doc": "eval_ingame.json with SFT v2 (q4_0 GGUF from private HF akshayrakheja/neon-brass-gemma4-e2b-sft-v2-gguf in the local models dir) on two llama-servers. Same seeds, seats and pairings.",
+ "purpose": "eval",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 900000,
+  "count": 5
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "sftv2_adv_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18081",
+    "model": "local",
+    "max_think_ms": 20000,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "sftv2_noadv_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18082",
+    "model": "local",
+    "max_think_ms": 20000,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12,
+    "advisor": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "sftv2_adv_vs_hard",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18081",
+    "model": "local",
+    "max_think_ms": 20000,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard"
+   }
+  },
+  {
+   "name": "sftv2_noadv_vs_hard",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18082",
+    "model": "local",
+    "max_think_ms": 20000,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12,
+    "advisor": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard"
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "http://127.0.0.1:18081": 1,
+  "http://127.0.0.1:18082": 1
+ },
+ "llama_servers": [
+  {
+   "gguf": "local:neon-brass-e2b-sft-v2_q4_0.gguf",
+   "port": 18081,
+   "ctx": 8192,
+   "args": []
+  },
+  {
+   "gguf": "local:neon-brass-e2b-sft-v2_q4_0.gguf",
+   "port": 18082,
+   "ctx": 8192,
+   "args": []
+  }
+ ],
+ "timeout_s": 7200
+}

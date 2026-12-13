@@ -1,0 +1,46 @@
+{
+ "batch_id": "overnight_claude",
+ "_doc": "PAID: Claude Sonnet 5.5 as a teacher against the hard bot. Needs ANTHROPIC_API_KEY exported in the shell that runs it. Roughly 100-300 decisions per match at about 3k input tokens each, so budget on the order of a few dollars per match; run a single match first (--hours omitted, seeds count 1) to measure. Run: python3 harness/run_batch.py harness/batches/overnight_claude.json --hours 8 --resume Teacher format: advisor suggestions shown but not numbered (advisor_pick false), PLAN line on, own tool calls, so rows match the student's prompt.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "pairings": [
+  {
+   "name": "sonnet55_vs_hard",
+   "p0": {
+    "type": "remote_api",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "max_think_ms": 30000,
+    "advisor_pick": false,
+    "plan": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  }
+ ],
+ "seeds": {
+  "start": 1,
+  "count": 2
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "endpoint_concurrency": {
+  "remote:anthropic": 2
+ },
+ "timeout_s": 5400
+}

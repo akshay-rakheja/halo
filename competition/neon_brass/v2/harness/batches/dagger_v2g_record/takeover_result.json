@@ -1,0 +1,24 @@
+{
+ "run": "dagger_v2g_student",
+ "batch_id": "dagger_v2g_student",
+ "student_traces": 72,
+ "godot": "4.7.2.stable.official.ed1daf0bf",
+ "git_sha": "ff3a0ed78ca94e8ec6a018096285bf46d41c56bd",
+ "nproc": 80,
+ "import_rc": 0,
+ "takeovers": {
+  "rc": 0,
+  "seconds": 224,
+  "stdout_tail": "{\"games\": 72, \"ok\": 72, \"failed\": [], \"branches\": 7746, \"skipped_unfinished\": [], \"args\": {\"student\": \"/tmp/student\", \"out\": \"/tmp/takeover\", \"teachers\": \"harness/dagger/teachers_v2.json\", \"parallel\": 60, \"every\": 200, \"first\": 600, \"window\": 400, \"tail\": 300, \"seat\": 0}}\n",
+  "stderr_tail": ""
+ },
+ "rows": {
+  "rc": 0,
+  "seconds": 128,
+  "stdout_tail": "{\"branches\": 7746, \"not_branch\": 1, \"takeover_rally_calls_stripped\": 19980, \"takeover_rally_only_to_wait\": 379, \"wait_only_dropped_unjustified\": 5888, \"not_teacher_seat\": 116339, \"duplicate\": 5506, \"unlisted_id\": 290, \"kept\": 33544, \"first_turn_kept\": 5107, \"conflict_passive_dropped\": 1187, \"wait_only_kept\": 6335, \"wait_only_kept_busy\": 1460, \"wait_only_kept_poor\": 4875, \"identity_failures\": {}, \"student_games\": 72, \"rows_by_teacher\": {\"w005\": 14125, \"w005r\": 10306, \"w328\": 4076, \"w144\": 5037}}\n",
+  "stderr_tail": "",
+  "sha256": "b86de997aaa322dcae13a9277e3934dce032116aeebd62ef0ab91c274404289a",
+  "lines": 33544
+ },
+ "seconds": 415
+}

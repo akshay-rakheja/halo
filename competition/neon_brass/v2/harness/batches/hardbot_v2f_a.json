@@ -1,0 +1,75 @@
+{
+ "batch_id": "hardbot_v2f_a",
+ "purpose": "train",
+ "_doc": "Scripted HARD player decisions on training seeds for SFT v2f (#50): the judged decision eval's reference is the scripted hard player (225 of its 300 items; the rest scripted normal), and hard beats every LLM checkpoint in game, so v2f learns hard's play on its own states. Same recording as eval_items_v2 (v2 rules-only prompt, native tools, PLAN, 12 commands, no advisor), but only hard seats record: hard_vs_normal records p0, hard_vs_hard records both. Training seeds 970000-970049 in two halves (a: 970000-970024, b: 970025-970049); never eval seeds (900000-909999) or dev seeds (950000-959999); the v2d league used 60000-79999. Map pool by seed % 3, both faction orders.",
+ "base_config": {
+  "ruleset": "v2",
+  "map": "pool",
+  "max_ticks": 36000,
+  "time_mode": "fast",
+  "trace_lean": true
+ },
+ "seeds": {
+  "start": 970000,
+  "count": 25
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "hard_vs_normal",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "hard_vs_hard",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   }
+  }
+ ],
+ "timeout_s": 1800
+}

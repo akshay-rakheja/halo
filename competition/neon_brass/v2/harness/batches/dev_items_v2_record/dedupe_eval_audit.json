@@ -1,0 +1,104 @@
+{
+ "tool": "halo_task/dedupe.py pool",
+ "match": "sha256 of the user message text, UTF-8, nothing normalised; the shared system prompt is not part of the key; or near: the same sha256 after every run of digits is replaced by '#'",
+ "pool": {
+  "file": "pool_notrain.jsonl.gz",
+  "sha256": "6c15dd4283bc8e6cd0306955dbc89e1de65594072a5cd4b09b336c351ec1f401",
+  "items": 39939,
+  "distinct_prompts": 29286,
+  "items_sharing_a_prompt": 15478
+ },
+ "train": [
+  {
+   "file": "pool_clean.jsonl",
+   "sha256": "ab95247d481400a688025250074dc51c77d60232c0db1fad09ff24563dc3e29d",
+   "rows": 114104,
+   "rows_with_user": 114104,
+   "distinct_prompts": 76448
+  },
+  {
+   "file": "eval_v2.jsonl",
+   "sha256": "d2c4063702aa171c0fac8420228be829e6a55dc891e581844c4bac3ba32df171",
+   "rows": 300,
+   "rows_with_user": 300,
+   "distinct_prompts": 283
+  }
+ ],
+ "train_distinct_prompts": 76448,
+ "dropped": 17357,
+ "kept": 22582,
+ "dropped_near_only": 589,
+ "out": {
+  "file": "pool_noeval.jsonl.gz",
+  "sha256": "0d7cee0a471ebcaa95b4025ba9e5aabc83f7312dbc63fb735580eca2e882071b"
+ },
+ "by_tick_band": {
+  "0-599": {
+   "pool": 0,
+   "dropped": 0,
+   "kept": 0,
+   "dropped_share": 0.0
+  },
+  "600-1199": {
+   "pool": 1164,
+   "dropped": 1164,
+   "kept": 0,
+   "dropped_share": 1.0
+  },
+  "1200-2999": {
+   "pool": 6093,
+   "dropped": 6093,
+   "kept": 0,
+   "dropped_share": 1.0
+  },
+  "3000+": {
+   "pool": 32682,
+   "dropped": 10100,
+   "kept": 22582,
+   "dropped_share": 0.309
+  }
+ },
+ "dropped_by_match": {
+  "exact": 16768,
+  "near": 589
+ },
+ "dropped_by_game": {
+  "hard_vs_hard__hs__s950100": 467,
+  "hard_vs_hard__hs__s950101": 519,
+  "hard_vs_hard__hs__s950102": 425,
+  "hard_vs_hard__hs__s950103": 524,
+  "hard_vs_hard__hs__s950104": 531,
+  "hard_vs_hard__hs__s950105": 404,
+  "hard_vs_hard__hs__s950106": 399,
+  "hard_vs_hard__hs__s950107": 520,
+  "hard_vs_hard__hs__s950108": 414,
+  "hard_vs_hard__sh__s950100": 416,
+  "hard_vs_hard__sh__s950101": 547,
+  "hard_vs_hard__sh__s950102": 425,
+  "hard_vs_hard__sh__s950103": 445,
+  "hard_vs_hard__sh__s950104": 571,
+  "hard_vs_hard__sh__s950105": 404,
+  "hard_vs_hard__sh__s950106": 413,
+  "hard_vs_hard__sh__s950107": 552,
+  "hard_vs_hard__sh__s950108": 414,
+  "hard_vs_normal__hs__s950100": 526,
+  "hard_vs_normal__hs__s950101": 493,
+  "hard_vs_normal__hs__s950102": 413,
+  "hard_vs_normal__hs__s950103": 532,
+  "hard_vs_normal__hs__s950104": 493,
+  "hard_vs_normal__hs__s950105": 445,
+  "hard_vs_normal__hs__s950106": 537,
+  "hard_vs_normal__hs__s950107": 493,
+  "hard_vs_normal__hs__s950108": 411,
+  "hard_vs_normal__sh__s950100": 515,
+  "hard_vs_normal__sh__s950101": 552,
+  "hard_vs_normal__sh__s950102": 427,
+  "hard_vs_normal__sh__s950103": 647,
+  "hard_vs_normal__sh__s950104": 545,
+  "hard_vs_normal__sh__s950105": 426,
+  "hard_vs_normal__sh__s950106": 556,
+  "hard_vs_normal__sh__s950107": 536,
+  "hard_vs_normal__sh__s950108": 420
+ },
+ "dropped_items": "omitted here (17357 entries, 3.3 MB): full list in traces/dev_items_v2_build/items/dedupe_eval_audit.json, sha256 in SHA256SUMS"
+}

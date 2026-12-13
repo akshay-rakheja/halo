@@ -1,0 +1,2 @@
+sft_v2f/train.jsonl rows 23490; longest 40 by chars: max 7286 tokens, min 6838; random 300: median 6580, p95 6846, max 6968; over 8192: 0
+sft_v2f/val.jsonl rows 586; longest 40 by chars: max 7105 tokens, min 6685; random 300: median 6570, p95 6861, max 7105; over 8192: 0

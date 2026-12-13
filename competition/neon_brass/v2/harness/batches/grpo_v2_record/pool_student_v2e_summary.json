@@ -1,0 +1,44 @@
+{
+ "rows": 1200,
+ "games": 60,
+ "skipped": {
+  "before_min_tick": 440
+ },
+ "kind": "student_playback",
+ "teacher": {
+  "type": "scripted",
+  "level": "hard"
+ },
+ "ruleset": "v2",
+ "min_tick": 600,
+ "per_match": 20,
+ "system_sha256": "c2e832beb180cfa4cc668cd35a9a64ccb910e33600593f4ba2cd119a9cbb001d",
+ "git_sha": {
+  "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f": 1200
+ },
+ "phases": {
+  "early": 589,
+  "mid": 585,
+  "late": 26
+ },
+ "factions": {
+  "hackers": 600,
+  "suits": 600
+ },
+ "maps": {
+  "canal_cross": 400,
+  "long_haul": 400,
+  "district_two": 400
+ },
+ "wait_only": 0,
+ "seeds": [
+  940000,
+  940014
+ ],
+ "playback_states": {
+  "decisions": 1920,
+  "checkpoints_verified": 450,
+  "restore_advance": 1920
+ },
+ "out_dir": "<scratch>/pools/pb_v2e"
+}

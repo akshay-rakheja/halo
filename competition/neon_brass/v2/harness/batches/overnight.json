@@ -1,0 +1,79 @@
+{
+ "batch_id": "overnight",
+ "_doc": "Unattended data collection, local and free. Run: python3 harness/run_batch.py harness/batches/overnight.json --hours 8 --resume. Scripted-vs-scripted matches fill the CPU in parallel; the Gemma 4 E2B pairing (the student's base model, q4_0 GGUF on a batch-managed llama-server) runs one match at a time. Export: python3 harness/halo_export.py traces/overnight --out traces/exports/overnight_sft.jsonl Scripted hard players record the lite prompt (record_prompt) so their turns export as imitation rows: python3 harness/halo_export.py traces/overnight --controller-type scripted --winner-only --skip-wait-only --out traces/exports/teacher_sft.jsonl. Teacher rows carry a PLAN line in assistant content (synthesized from the bot's reasons). Run the trained student with {\"advisor_pick\": false, \"plan\": true, \"max_commands\": 12} so its prompt matches.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "pairings": [
+  {
+   "name": "hard_vs_normal",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "hard_vs_hard",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": true
+   }
+  },
+  {
+   "name": "gemma4_e2b_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18080",
+    "model": "local",
+    "max_think_ms": 20000,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  }
+ ],
+ "seeds": {
+  "start": 1,
+  "count": 4
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "endpoint_concurrency": {
+  "http://127.0.0.1:18080": 1
+ },
+ "timeout_s": 3600,
+ "llama_servers": [
+  {
+   "gguf": "local:gemma-4-E2B_q4_0-it.gguf",
+   "port": 18080,
+   "ctx": 8192,
+   "args": []
+  }
+ ]
+}

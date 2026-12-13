@@ -1,0 +1,83 @@
+{
+ "batch_id": "eval_items_v2",
+ "_doc": "Pool of held-out ruleset v2 decision states for the offline eval (eval_items.json's design on v2): scripted hard players record the student's exact v2 rules-only prompt (record_prompt, as the v2 league's recording seats) on reserved eval seeds 900200-900223; the map rotates over the v2 pool by seed (map pool: seed % 3, 8 seeds per map); both faction orders. Run it only after the v2 freeze, from the frozen commit: python3 harness/run_batch.py harness/batches/eval_items_v2.json. Build items from that commit (placements.py re-runs the games, items.py reads game/data/v2): python3 harness/halo_task/placements.py traces/eval_items_v2 --out <new versioned dir>/placements.jsonl, then python3 harness/halo_task/items.py build traces/eval_items_v2 --placements <new versioned dir>/placements.jsonl --out-dir <new versioned dir>, then dedupe.py against the training data (docs/halo.md, Ruleset v2). Never exported for training (halo_export.py drops reserved seeds).",
+ "purpose": "eval",
+ "base_config": {
+  "ruleset": "v2",
+  "map": "pool",
+  "max_ticks": 36000,
+  "time_mode": "fast",
+  "trace_lean": true
+ },
+ "seeds": {
+  "start": 900200,
+  "count": 24
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "pairings": [
+  {
+   "name": "hard_vs_normal",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   }
+  },
+  {
+   "name": "hard_vs_hard",
+   "p0": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   }
+  }
+ ],
+ "timeout_s": 1800
+}

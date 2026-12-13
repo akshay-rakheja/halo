@@ -1,0 +1,1 @@
+train.jsonl rows 2449; prompt+system+tools with generation prompt; longest 40 by chars: max 6884 tokens, min 6751; random 300: median 6341, p95 6751, max 6845; max + 512 completion = 7396 (cap 8192)

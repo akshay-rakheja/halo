@@ -1,0 +1,10 @@
+{
+  "batch_id": "bots",
+  "base_config": {"map": "res://data/maps/district_one.json", "max_ticks": 72000, "time_mode": "fast"},
+  "pairings": [
+    {"name": "normal_vs_normal", "p0": {"type": "scripted", "level": "normal"}, "p1": {"type": "scripted", "level": "normal"}},
+    {"name": "normal_vs_hard",   "p0": {"type": "scripted", "level": "normal"}, "p1": {"type": "scripted", "level": "hard"}}
+  ],
+  "seeds": {"start": 1, "count": 10},
+  "verify_replays": true
+}

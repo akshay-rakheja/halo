@@ -1,0 +1,14 @@
+ok    manifest git_sha e1848e0031
+ok    games ok 10000 of 10000; statuses {'ok': 10000}
+ok    every pairing has exactly one ok game
+ok    missing 0, failed 0, unexpected 0
+ok    determinism gate pass (48/48 canaries identical)
+ok    every game's seed is its pairing's seed
+ok    no eval seed (900000-909999)
+ok    10000/10000 traces start with the frozen sha, ruleset v2 and their seed
+ok    validate_traces exit 0: {"files": 10000, "invalid": 0, "decisions": 3570003, "errors": 0}
+ok    replays re-run to the same hash: 40/40 (shards {'c005': 7, 'c006': 4, 'local': 4, 'c004': 5, 'c007': 5, 'c001': 5, 'c002': 4, 'c003': 1, 'c000': 5})
+
+end reasons {'elimination': 875, 'hq': 8279, 'mast': 716, 'tick_cap': 130}; median 11.5 min; Suits win 5441/9973 (54.6%) of decisive games; focus games per variant 20-20 over 500 variants; shards {'c000': 1083, 'c001': 1083, 'c002': 1083, 'c003': 1083, 'c004': 1083, 'c005': 1082, 'c006': 1082, 'c007': 1082, 'local': 1339}
+
+AUDIT PASS

@@ -1,0 +1,123 @@
+# Environmental GRPO of the SFT v2 Gemma 4 E2B on Neon Brass ruleset v2 decisions (rules-only prompt, 14 tools).
+# One episode = one decision: a PLAN line and up to 12 native tool calls, one tool message per call, done; graded by
+# the branch service (competition/neon_brass/grpo_env): headless Godot restores the match at the decision, applies the
+# reply through the game's own LLM path, plays 600 ticks on (the seat's scripted bot takes over 100 ticks after the
+# decision), and scores the position D against the seat's own scripted move from the same state.
+#
+# REWARD (read this before launching; this is NOT the approved mix). docs/grpo_env.md "Reward for v2" has the numbers.
+#   This config:  0.2 * format_valid + 0.1 * agreement + 0.7 * sigmoid((D_reply - D_teacher) / 150)
+#   Approved on 2026-12-08: w_format 0.2, w_agreement 0.5, w_game 0.3. At 0.5 the teacher-agreement term dominates:
+#   the reward mostly pays for copying the scripted bot's intents (procedure; the rules-only principle of 2026-12-09)
+#   rather than for game results. Here the game term leads; a 0.1 agreement anchor stays because the branch game term
+#   alone cannot tell a do-nothing reply from the teacher's (the bot takes over 100 ticks later): in the v2 noise study
+#   (pre-freeze rules, 24 states) 0.8-game-only ranked the teacher above "wait" in 46% of states, this mix in 88%.
+#   To run the approved mix instead, set w_agreement: 0.5 and w_game: 0.3 below; for game-only, 0.0 and 0.8.
+#
+# Starting checkpoint: a parameter. The launcher passes --model_name_or_path=$MODEL (the merged SFT v2 checkpoint:
+# merge_sft_adapter.sh; a LoRA adapter cannot be served for the weight sync). The value below is a placeholder that
+# fails loudly if the override is missing.
+#   MODEL=<merged SFT v2 repo> MAX_STEPS=150 bash competition/neon_brass/hf_jobs/launch_env_grpo_nb_v2.sh
+#
+# Data: make_grpo_rows.py --ruleset v2 over a build_pool.py --ruleset v2 pool built from the frozen v2 data run's
+# traces (training seeds only, both seats recorded), pushed as the private dataset below. The game copy the job
+# ships must be that same commit: every restore is checked against the traces' hash checkpoints.
+
+# --- Model: set by the launcher (--model_name_or_path=$MODEL) ---
+model_name_or_path: SET_MODEL_TO_THE_MERGED_SFT_V2_CHECKPOINT
+attn_implementation: sdpa
+rollout_thinking: false            # E2B's stock template reads enable_thinking; no chat_template pin (see the smoke)
+
+# --- LoRA on the language model; the full-weight sync pushes the merged weights each step ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Environment ---
+environment_type: neon_brass
+max_turns: 1
+rewards:
+  - source: environment
+environment_kwargs:
+  ruleset: v2                      # v2 tools (halo_task/tools_v2.json, 14 incl. research); refuses non-v2 rows
+  max_tool_calls_per_turn: 12
+  reward_client_kwargs:            # the branch service (grpo_env/branch_service.py ServiceConfig)
+    procs: 12                      # Godot processes (v2 rollouts cost ~2.5x v1's); one restore per group
+    work_dir: /tmp/nb_branch       # Godot binary, import copy, sources, logs (service_8765.log, logs/godot_*.log)
+    horizon: 600
+    takeover_ticks: 100
+    sigma: 150.0
+    k: 1
+    w_format: 0.2                  # parsed_ok * accepted_frac (the sim's accept/reject)
+    w_agreement: 0.1               # intent F1 vs the teacher, a tie-break anchor (approved mix: 0.5; see REWARD)
+    w_game: 0.7                    # sigmoid((D_reply - D_teacher) / sigma) (approved mix: 0.3; see REWARD)
+    score_timeout_s: 600
+  reward_range: [0.0, 1.0]         # the weights sum to 1, so the reward is already in [0, 1]
+  ms_per_token: 0.0                # 0 replays at zero latency (the teacher baseline uses the same latency)
+  invalid_call_penalty: 0.0        # format_valid already prices refused calls
+  max_concurrent_scores: 8         # per actor; the service queues per Godot process
+context_fields: [nb_system, nb_item]
+
+# --- Ray workers: the rtx-pro-6000 flavor has 23 vCPUs (nproc reports the host's 192); 12 go to Godot ---
+rollout_actor_budget: 16
+
+# --- vLLM server ---
+rollout_server_url: "http://localhost:8000"
+rollout_connection_timeout: 1200.0
+request_timeout: 120.0
+episode_timeout: 900               # generation + a score queued behind other groups on its Godot process
+
+# --- Rollout generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 512            # a PLAN line and 12 calls run ~300 tokens
+
+# --- Dataset: make_grpo_rows.py --ruleset v2 output (prompt + nb_system + nb_item), disjoint from the eval seeds ---
+dataset:
+  - akshayrakheja/neon-brass-grpo-v2
+test_size: 0.02
+max_prompt_length: null            # v2: ~10.6k chars of system + user text plus 14 tool schemas; vLLM serves 8192
+
+# --- GRPO objective: 16 prompts x G=8 = 128 episodes per step ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+scale_rewards: batch
+scale_rewards_std_floor: 0.1
+drop_degenerate_groups: true       # a group whose 8 replies score the same carries no signal
+top_entropy_quantile: 1.0
+num_generations_eval: 1
+
+# --- Training: one trainer GPU ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 16    # 8 x 16 = 128 episodes per step, divisible by G
+max_steps: 150                     # the launcher's MAX_STEPS overrides; ~2 min a step (docs/grpo_env.md, v2 plan)
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: /outputs/env-grpo-nb-v2-e2b
+save_strategy: steps
+save_steps: 25
+save_only_model: true
+save_total_limit: 6
+eval_strategy: steps
+eval_steps: 25
+eval_rollout_batch_size: 64
+logging_steps: 1
+logging_first_step: true
+log_completions: true
+num_completions_to_print: 2
+report_to: none

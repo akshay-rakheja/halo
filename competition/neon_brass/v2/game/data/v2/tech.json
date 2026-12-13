@@ -1,0 +1,177 @@
+{
+ "_doc": "Ruleset v2 research (docs/spec-v2.md section 5). Each tech: cost (brass), ticks (research time), requires (building type that must be finished), doctrine (exclusive: one per player per game), faction (only that faction may research it), effects: [{key, value, types}] where types is a list of unit/building ids or \"army\" (every unit type except worker). Effect keys: dmg_pct, armor_add, speed_pct, carry_add, train_pct, hp_pct, range_add, slow_ticks_pct, ability_range_add. Unlocks are not effects: a unit's requires_tech and an ability's ability_requires_tech name the tech that enables them.",
+ "weapons": {
+  "name": "Hot-Loaded Rounds",
+  "cost": 150,
+  "ticks": 1200,
+  "requires": "lab",
+  "doctrine": false,
+  "effects": [
+   {
+    "key": "dmg_pct",
+    "value": 15,
+    "types": "army"
+   }
+  ]
+ },
+ "armor": {
+  "name": "Riveted Plating",
+  "cost": 150,
+  "ticks": 1200,
+  "requires": "lab",
+  "doctrine": false,
+  "effects": [
+   {
+    "key": "armor_add",
+    "value": 1,
+    "types": "army"
+   }
+  ]
+ },
+ "logistics": {
+  "name": "Deep Satchels",
+  "cost": 100,
+  "ticks": 900,
+  "requires": "lab",
+  "doctrine": false,
+  "effects": [
+   {
+    "key": "carry_add",
+    "value": 2,
+    "types": [
+     "worker"
+    ]
+   }
+  ]
+ },
+ "mobility": {
+  "name": "Greased Gears",
+  "cost": 100,
+  "ticks": 900,
+  "requires": "lab",
+  "doctrine": false,
+  "effects": [
+   {
+    "key": "speed_pct",
+    "value": 12,
+    "types": "army"
+   }
+  ]
+ },
+ "swarm": {
+  "name": "Swarm",
+  "faction": "hackers",
+  "cost": 200,
+  "ticks": 1200,
+  "requires": "lab",
+  "doctrine": true,
+  "effects": [
+   {
+    "key": "train_pct",
+    "value": 30,
+    "types": [
+     "infantry",
+     "antiarmor"
+    ]
+   },
+   {
+    "key": "speed_pct",
+    "value": 15,
+    "types": [
+     "infantry",
+     "antiarmor"
+    ]
+   },
+   {
+    "key": "ability_range_add",
+    "value": 2000,
+    "types": [
+     "infantry"
+    ]
+   }
+  ]
+ },
+ "overclock": {
+  "name": "Overclock",
+  "faction": "hackers",
+  "cost": 200,
+  "ticks": 1200,
+  "requires": "lab",
+  "doctrine": true,
+  "effects": [
+   {
+    "key": "dmg_pct",
+    "value": 20,
+    "types": [
+     "tank"
+    ]
+   },
+   {
+    "key": "slow_ticks_pct",
+    "value": 100,
+    "types": [
+     "tank"
+    ]
+   }
+  ],
+  "_doc": "also unlocks the tank ability jam (units.json tank.hackers.ability_requires_tech)"
+ },
+ "fortress": {
+  "name": "Fortress",
+  "faction": "suits",
+  "cost": 150,
+  "ticks": 900,
+  "requires": "lab",
+  "doctrine": true,
+  "effects": [
+   {
+    "key": "hp_pct",
+    "value": 50,
+    "types": [
+     "turret"
+    ]
+   },
+   {
+    "key": "range_add",
+    "value": 2000,
+    "types": [
+     "turret"
+    ]
+   },
+   {
+    "key": "armor_add",
+    "value": 1,
+    "types": "army"
+   },
+   {
+    "key": "hp_pct",
+    "value": 25,
+    "types": [
+     "hq",
+     "depot",
+     "barracks",
+     "factory",
+     "lab"
+    ]
+   }
+  ]
+ },
+ "drone_wing": {
+  "name": "Drone Wing",
+  "faction": "suits",
+  "cost": 150,
+  "ticks": 900,
+  "requires": "lab",
+  "doctrine": true,
+  "effects": [
+   {
+    "key": "hp_pct",
+    "value": 25,
+    "types": [
+     "drone"
+    ]
+   }
+  ],
+  "_doc": "unlocks the drone (units.json drone.suits.requires_tech) at the R&D Floor"
+ }
+}

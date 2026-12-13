@@ -1,0 +1,170 @@
+{
+ "rows": {
+  "train": 22074,
+  "val": 532
+ },
+ "games": {
+  "train": 319,
+  "val": 8
+ },
+ "variants": 177,
+ "rows_per_variant": {
+  "min": 43,
+  "median": 150,
+  "max": 150,
+  "at_cap": 97,
+  "under_50": 1
+ },
+ "factions_all": {
+  "hackers": 11303,
+  "suits": 11303
+ },
+ "opponent_elo_quartiles": [
+  1000.0,
+  1000.0,
+  1023.4
+ ],
+ "longest_row_chars": [
+  15522,
+  "g17489__hs__s77489 t13137"
+ ],
+ "checks_failed": {},
+ "examples": {},
+ "train": {
+  "archetype": {
+   "rush": 4122,
+   "tech_overclock": 3622,
+   "boom": 2941,
+   "timing": 2871,
+   "adaptive": 1910,
+   "tech_drone_wing": 1496,
+   "harass": 1275,
+   "masts": 1265,
+   "tech_swarm": 1090,
+   "wild": 736,
+   "tech_fortress": 511,
+   "turtle": 235
+  },
+  "faction": {
+   "hackers": 11199,
+   "suits": 10875
+  },
+  "map": {
+   "district_two": 9922,
+   "long_haul": 6644,
+   "canal_cross": 5508
+  },
+  "phase": {
+   "mid (2.5-7.5 min)": 9794,
+   "late (>=7.5 min)": 7258,
+   "early (<2.5 min)": 5022
+  },
+  "every": {
+   "100": 7027,
+   "60": 4954,
+   "80": 4783,
+   "150": 2657,
+   "120": 2653
+  },
+  "opponent_archetype": {
+   "anchor": 19715,
+   "tech_overclock": 520,
+   "adaptive": 505,
+   "tech_fortress": 469,
+   "tech_swarm": 439,
+   "timing": 426
+  },
+  "calls_per_row": {
+   "1": 9857,
+   "2": 5579,
+   "3": 3444,
+   "4": 1834,
+   "5": 775,
+   "6": 386,
+   "7": 126,
+   "8": 49,
+   "9": 16,
+   "11": 5,
+   "10": 3
+  },
+  "wait_only": {
+   "false": 18130,
+   "true": 3944
+  },
+  "tool": {
+   "attack_move": 14059,
+   "train": 12417,
+   "set_rally": 5550,
+   "wait": 3944,
+   "gather": 3115,
+   "attack": 2974,
+   "move": 1802,
+   "build": 1753,
+   "use_ability": 489,
+   "research": 274
+  },
+  "wait_only_share": 0.1787
+ },
+ "val": {
+  "archetype": {
+   "boom": 175,
+   "masts": 161,
+   "tech_overclock": 63,
+   "rush": 53,
+   "tech_swarm": 41,
+   "harass": 39
+  },
+  "faction": {
+   "suits": 428,
+   "hackers": 104
+  },
+  "map": {
+   "district_two": 291,
+   "long_haul": 121,
+   "canal_cross": 120
+  },
+  "phase": {
+   "late (>=7.5 min)": 217,
+   "mid (2.5-7.5 min)": 212,
+   "early (<2.5 min)": 103
+  },
+  "every": {
+   "120": 161,
+   "100": 161,
+   "150": 106,
+   "80": 63,
+   "60": 41
+  },
+  "opponent_archetype": {
+   "anchor": 465,
+   "adaptive": 67
+  },
+  "calls_per_row": {
+   "1": 194,
+   "2": 148,
+   "3": 111,
+   "4": 43,
+   "5": 26,
+   "6": 8,
+   "8": 1,
+   "9": 1
+  },
+  "wait_only": {
+   "false": 468,
+   "true": 64
+  },
+  "tool": {
+   "attack_move": 439,
+   "train": 290,
+   "set_rally": 148,
+   "gather": 77,
+   "wait": 64,
+   "move": 55,
+   "build": 54,
+   "attack": 44,
+   "use_ability": 10,
+   "research": 9
+  },
+  "wait_only_share": 0.1203
+ }
+}

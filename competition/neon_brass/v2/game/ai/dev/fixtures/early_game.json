@@ -1,0 +1,131 @@
+{
+ "tick": 200,
+ "clock": "00:10",
+ "you": 0,
+ "faction": "hackers",
+ "map": {
+  "name": "district_one",
+  "w": 64,
+  "h": 64
+ },
+ "resources": {
+  "brass": 500,
+  "pop": 4,
+  "pop_cap": 40
+ },
+ "last_decision": {
+  "cost_ticks": 0,
+  "cost_ms": 0,
+  "thinking_tokens": 0
+ },
+ "own": {
+  "hq": {
+   "id": 3,
+   "x": 8,
+   "y": 8,
+   "hp": 1500,
+   "max_hp": 1500,
+   "queue": []
+  },
+  "buildings": [],
+  "units": [
+   {
+    "id": 10,
+    "type": "worker",
+    "x": 10.0,
+    "y": 9.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   },
+   {
+    "id": 11,
+    "type": "worker",
+    "x": 10.5,
+    "y": 9.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   },
+   {
+    "id": 12,
+    "type": "worker",
+    "x": 9.0,
+    "y": 10.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   },
+   {
+    "id": 13,
+    "type": "worker",
+    "x": 9.5,
+    "y": 11.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "idle",
+    "target": -1,
+    "carrying": 0,
+    "orders": ""
+   }
+  ]
+ },
+ "visible_enemies": [],
+ "visible_resources": [
+  {
+   "id": 55,
+   "type": "brass_node",
+   "x": 12,
+   "y": 5,
+   "amount": 3000
+  },
+  {
+   "id": 56,
+   "type": "brass_node",
+   "x": 5,
+   "y": 13,
+   "amount": 3000
+  },
+  {
+   "id": 57,
+   "type": "brass_node",
+   "x": 14,
+   "y": 14,
+   "amount": 3000
+  }
+ ],
+ "known_enemy_buildings": [],
+ "summary": {
+  "own_army_supply": 0,
+  "idle_workers": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "idle_buildings": [
+   3
+  ],
+  "threats_near_hq": 0
+ },
+ "available": {
+  "train": {
+   "3": [
+    "worker"
+   ]
+  },
+  "build": [
+   "barracks"
+  ]
+ },
+ "events": []
+}

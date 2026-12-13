@@ -1,0 +1,658 @@
+{
+ "files": {
+  "eval_v2.jsonl": {
+   "sha256": "ff26cdee7f55e8636a32e61af865b2be0c4cbd87a46311abb2ef8981cb4dfc69",
+   "items": 300
+  },
+  "eval_v2_dupes_d2c40637.jsonl": {
+   "sha256": "d2c4063702aa171c0fac8420228be829e6a55dc891e581844c4bac3ba32df171",
+   "items": 300
+  },
+  "fresh_seed7.jsonl": {
+   "sha256": "32d08370f51ba9eb3cc87f6c755786ba37eac3fe2300694627468d5e4f00c815",
+   "items": 300
+  },
+  "fresh_seed7_dupes_62031f37.jsonl": {
+   "sha256": "62031f3738015a3aa816f5c0ed8cabf79fa1b6ceb28811b3278a4f2fd7f44b5f",
+   "items": 300
+  }
+ },
+ "pool_clean": {
+  "sha256": "ab95247d481400a688025250074dc51c77d60232c0db1fad09ff24563dc3e29d"
+ },
+ "eval_v2": {
+  "items": 300,
+  "distinct_ids": 300,
+  "distinct_exact_prompts": 300,
+  "distinct_near_prompts": 300,
+  "distinct_near_prompts_unicode_digits": 300,
+  "seeds_min_max": [
+   900200,
+   900223
+  ],
+  "all_seeds_in_900000_909999": true,
+  "games": 93,
+  "all_have_state_placement": true,
+  "all_ruleset_v2": true,
+  "distinct_system_prompts": 1,
+  "system_prompt_sha256": [
+   "c2e832beb180cfa4cc668cd35a9a64ccb910e33600593f4ba2cd119a9cbb001d"
+  ],
+  "min_tick": 672,
+  "median_tick": 6720,
+  "wait_only": 36,
+  "wait_only_share": 0.12,
+  "wait_cap": 45,
+  "wait_only_within_15pct": true,
+  "reference_len_max": 5,
+  "reference_len_p50": 2.0,
+  "balance": {
+   "phase": {
+    "early": 91,
+    "late": 103,
+    "mid": 106
+   },
+   "faction": {
+    "hackers": 144,
+    "suits": 156
+   },
+   "map": {
+    "canal_cross": 79,
+    "district_two": 107,
+    "long_haul": 114
+   },
+   "seat": {
+    "p0": 147,
+    "p1": 153
+   },
+   "reference_source": {
+    "scripted:teacher": 300
+   },
+   "pairing": {
+    "hard_vs_hard": 144,
+    "hard_vs_normal": 156
+   },
+   "reference_player": {
+    "hard": 224,
+    "normal": 76
+   },
+   "stratum_phase_main_intent": {
+    "early/ability": 12,
+    "early/army": 12,
+    "early/build": 12,
+    "early/gather": 12,
+    "early/set_rally": 12,
+    "early/train": 12,
+    "early/wait": 12,
+    "early/workers": 7,
+    "late/ability": 11,
+    "late/army": 11,
+    "late/build": 12,
+    "late/gather": 11,
+    "late/research": 12,
+    "late/set_rally": 12,
+    "late/train": 12,
+    "late/wait": 12,
+    "late/workers": 10,
+    "mid/ability": 12,
+    "mid/army": 12,
+    "mid/build": 12,
+    "mid/gather": 12,
+    "mid/research": 12,
+    "mid/set_rally": 11,
+    "mid/train": 12,
+    "mid/wait": 12,
+    "mid/workers": 11
+   }
+  },
+  "every_line_byte_identical_to_pool_clean": true
+ },
+ "eval_v2_dupes_d2c40637": {
+  "items": 300,
+  "distinct_ids": 300,
+  "distinct_exact_prompts": 283,
+  "distinct_near_prompts": 279,
+  "distinct_near_prompts_unicode_digits": 279,
+  "seeds_min_max": [
+   900200,
+   900223
+  ],
+  "all_seeds_in_900000_909999": true,
+  "games": 92,
+  "all_have_state_placement": true,
+  "all_ruleset_v2": true,
+  "distinct_system_prompts": 1,
+  "system_prompt_sha256": [
+   "c2e832beb180cfa4cc668cd35a9a64ccb910e33600593f4ba2cd119a9cbb001d"
+  ],
+  "min_tick": 672,
+  "median_tick": 6405,
+  "wait_only": 35,
+  "wait_only_share": 0.1167,
+  "wait_cap": 45,
+  "wait_only_within_15pct": true,
+  "reference_len_max": 5,
+  "reference_len_p50": 2.0,
+  "balance": {
+   "phase": {
+    "early": 93,
+    "late": 102,
+    "mid": 105
+   },
+   "faction": {
+    "hackers": 142,
+    "suits": 158
+   },
+   "map": {
+    "canal_cross": 86,
+    "district_two": 106,
+    "long_haul": 108
+   },
+   "seat": {
+    "p0": 148,
+    "p1": 152
+   },
+   "reference_source": {
+    "scripted:teacher": 300
+   },
+   "pairing": {
+    "hard_vs_hard": 145,
+    "hard_vs_normal": 155
+   },
+   "reference_player": {
+    "hard": 225,
+    "normal": 75
+   },
+   "stratum_phase_main_intent": {
+    "early/ability": 12,
+    "early/army": 11,
+    "early/build": 12,
+    "early/gather": 12,
+    "early/set_rally": 12,
+    "early/train": 11,
+    "early/wait": 12,
+    "early/workers": 11,
+    "late/ability": 11,
+    "late/army": 11,
+    "late/build": 12,
+    "late/gather": 11,
+    "late/research": 12,
+    "late/set_rally": 12,
+    "late/train": 12,
+    "late/wait": 11,
+    "late/workers": 10,
+    "mid/ability": 12,
+    "mid/army": 12,
+    "mid/build": 12,
+    "mid/gather": 12,
+    "mid/research": 11,
+    "mid/set_rally": 11,
+    "mid/train": 12,
+    "mid/wait": 12,
+    "mid/workers": 11
+   }
+  }
+ },
+ "fresh_seed7": {
+  "items": 300,
+  "distinct_ids": 300,
+  "distinct_exact_prompts": 300,
+  "distinct_near_prompts": 300,
+  "distinct_near_prompts_unicode_digits": 300,
+  "seeds_min_max": [
+   900200,
+   900223
+  ],
+  "all_seeds_in_900000_909999": true,
+  "games": 91,
+  "all_have_state_placement": true,
+  "all_ruleset_v2": true,
+  "distinct_system_prompts": 1,
+  "system_prompt_sha256": [
+   "c2e832beb180cfa4cc668cd35a9a64ccb910e33600593f4ba2cd119a9cbb001d"
+  ],
+  "min_tick": 630,
+  "median_tick": 7224,
+  "wait_only": 41,
+  "wait_only_share": 0.1367,
+  "wait_cap": 45,
+  "wait_only_within_15pct": true,
+  "reference_len_max": 5,
+  "reference_len_p50": 2.0,
+  "every_line_byte_identical_to_pool_clean": true
+ },
+ "vs_previous_revision": {
+  "kept_items": 279,
+  "kept_byte_identical": true,
+  "kept_in_same_relative_order": false,
+  "dropped_ids": [
+   "hard_vs_hard__hs__s900208:p1:t3780",
+   "hard_vs_hard__hs__s900211:p1:t1827",
+   "hard_vs_hard__hs__s900220:p1:t1827",
+   "hard_vs_hard__sh__s900209:p1:t1260",
+   "hard_vs_hard__sh__s900218:p1:t1995",
+   "hard_vs_hard__sh__s900222:p0:t1827",
+   "hard_vs_hard__sh__s900222:p0:t1974",
+   "hard_vs_hard__sh__s900223:p0:t3780",
+   "hard_vs_hard__sh__s900223:p1:t1911",
+   "hard_vs_normal__hs__s900204:p1:t2247",
+   "hard_vs_normal__hs__s900207:p0:t1092",
+   "hard_vs_normal__hs__s900210:p1:t2415",
+   "hard_vs_normal__sh__s900208:p0:t1827",
+   "hard_vs_normal__sh__s900208:p1:t3003",
+   "hard_vs_normal__sh__s900211:p0:t1827",
+   "hard_vs_normal__sh__s900211:p1:t5544",
+   "hard_vs_normal__sh__s900214:p0:t1827",
+   "hard_vs_normal__sh__s900215:p0:t1302",
+   "hard_vs_normal__sh__s900219:p0:t1218",
+   "hard_vs_normal__sh__s900219:p1:t2898",
+   "hard_vs_normal__sh__s900221:p1:t3003"
+  ],
+  "added": [
+   {
+    "id": "hard_vs_hard__hs__s900201:p1:t1827",
+    "tick": 1827,
+    "phase": "early",
+    "reference_intent": [
+     "workers:move:away"
+    ]
+   },
+   {
+    "id": "hard_vs_hard__hs__s900206:p1:t3843",
+    "tick": 3843,
+    "phase": "mid",
+    "reference_intent": [
+     "build:depot"
+    ]
+   },
+   {
+    "id": "hard_vs_hard__hs__s900207:p1:t1974",
+    "tick": 1974,
+    "phase": "early",
+    "reference_intent": [
+     "workers:move:home"
+    ]
+   },
+   {
+    "id": "hard_vs_hard__hs__s900209:p1:t7224",
+    "tick": 7224,
+    "phase": "mid",
+    "reference_intent": [
+     "workers:move:home"
+    ]
+   },
+   {
+    "id": "hard_vs_hard__hs__s900213:p0:t2898",
+    "tick": 2898,
+    "phase": "early",
+    "reference_intent": [
+     "ability:hijack"
+    ]
+   },
+   {
+    "id": "hard_vs_hard__sh__s900209:p0:t7224",
+    "tick": 7224,
+    "phase": "mid",
+    "reference_intent": [
+     "workers:move:home"
+    ]
+   },
+   {
+    "id": "hard_vs_hard__sh__s900210:p1:t1869",
+    "tick": 1869,
+    "phase": "early",
+    "reference_intent": [
+     "gather"
+    ]
+   },
+   {
+    "id": "hard_vs_hard__sh__s900213:p1:t2898",
+    "tick": 2898,
+    "phase": "early",
+    "reference_intent": [
+     "ability:hijack"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__hs__s900200:p0:t2457",
+    "tick": 2457,
+    "phase": "early",
+    "reference_intent": [
+     "workers:move:home"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__hs__s900206:p1:t966",
+    "tick": 966,
+    "phase": "early",
+    "reference_intent": [
+     "wait"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__hs__s900210:p0:t2982",
+    "tick": 2982,
+    "phase": "early",
+    "reference_intent": [
+     "ability:hijack",
+     "army:engage:home",
+     "train:worker"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__hs__s900215:p0:t2919",
+    "tick": 2919,
+    "phase": "early",
+    "reference_intent": [
+     "ability:hijack"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__hs__s900215:p1:t2478",
+    "tick": 2478,
+    "phase": "early",
+    "reference_intent": [
+     "ability:sweep"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__hs__s900216:p0:t882",
+    "tick": 882,
+    "phase": "early",
+    "reference_intent": [
+     "train:worker"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__hs__s900218:p1:t2415",
+    "tick": 2415,
+    "phase": "early",
+    "reference_intent": [
+     "army:move:away"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__hs__s900219:p1:t6111",
+    "tick": 6111,
+    "phase": "mid",
+    "reference_intent": [
+     "research:fortress"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__sh__s900200:p1:t1890",
+    "tick": 1890,
+    "phase": "early",
+    "reference_intent": [
+     "set_rally"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__sh__s900205:p1:t3003",
+    "tick": 3003,
+    "phase": "mid",
+    "reference_intent": [
+     "workers:move:home"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__sh__s900208:p1:t9429",
+    "tick": 9429,
+    "phase": "late",
+    "reference_intent": [
+     "wait"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__sh__s900212:p0:t6951",
+    "tick": 6951,
+    "phase": "mid",
+    "reference_intent": [
+     "workers:move:home"
+    ]
+   },
+   {
+    "id": "hard_vs_normal__sh__s900220:p0:t1302",
+    "tick": 1302,
+    "phase": "early",
+    "reference_intent": [
+     "set_rally",
+     "train:worker"
+    ]
+   }
+  ],
+  "previous_exact_repeat_groups": [
+   [
+    "hard_vs_normal__sh__s900208:p1:t1911",
+    "hard_vs_hard__sh__s900223:p1:t1911"
+   ],
+   [
+    "hard_vs_hard__hs__s900217:p1:t3780",
+    "hard_vs_hard__hs__s900208:p1:t3780"
+   ],
+   [
+    "hard_vs_normal__sh__s900222:p1:t2898",
+    "hard_vs_normal__sh__s900219:p1:t2898"
+   ],
+   [
+    "hard_vs_normal__hs__s900222:p1:t2415",
+    "hard_vs_normal__hs__s900210:p1:t2415"
+   ],
+   [
+    "hard_vs_normal__sh__s900216:p0:t1827",
+    "hard_vs_hard__sh__s900222:p0:t1827"
+   ],
+   [
+    "hard_vs_normal__sh__s900217:p1:t3003",
+    "hard_vs_normal__sh__s900208:p1:t3003"
+   ],
+   [
+    "hard_vs_normal__sh__s900218:p1:t3003",
+    "hard_vs_normal__sh__s900221:p1:t3003"
+   ],
+   [
+    "hard_vs_normal__sh__s900223:p1:t5544",
+    "hard_vs_normal__sh__s900211:p1:t5544"
+   ],
+   [
+    "hard_vs_normal__hs__s900222:p1:t2247",
+    "hard_vs_normal__hs__s900204:p1:t2247"
+   ],
+   [
+    "hard_vs_normal__sh__s900213:p0:t1974",
+    "hard_vs_hard__sh__s900222:p0:t1974"
+   ],
+   [
+    "hard_vs_hard__sh__s900218:p0:t1302",
+    "hard_vs_normal__sh__s900215:p0:t1302"
+   ],
+   [
+    "hard_vs_hard__sh__s900220:p0:t3780",
+    "hard_vs_hard__sh__s900223:p0:t3780"
+   ],
+   [
+    "hard_vs_hard__hs__s900214:p1:t1827",
+    "hard_vs_hard__hs__s900220:p1:t1827",
+    "hard_vs_hard__hs__s900211:p1:t1827"
+   ],
+   [
+    "hard_vs_hard__sh__s900220:p0:t1827",
+    "hard_vs_normal__sh__s900214:p0:t1827",
+    "hard_vs_normal__sh__s900208:p0:t1827",
+    "hard_vs_normal__sh__s900211:p0:t1827"
+   ]
+  ],
+  "previous_near_repeat_groups": 18,
+  "every_dropped_item_repeats_a_kept_prompt_near": true
+ },
+ "fresh_seed7_vs_eval_v2": {
+  "id_overlap": 0,
+  "exact_overlap": 0,
+  "near_overlap": 0,
+  "near_overlap_unicode_digits": 0
+ },
+ "previous_fresh_seed7_vs_previous_eval": {
+  "id_overlap": 0,
+  "exact_overlap_items": 33,
+  "near_overlap_items": 39
+ },
+ "training_overlap": [
+  {
+   "file": "traces/league_v2d_run/sft_v2d_cmed/train.jsonl",
+   "sha256": "8be307b7db149cc13d6a6b379a0d32f683a34090902aa4ffa7130578bf814d6b",
+   "rows": 54931,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0,
+   "system_prompt_equal_to_items": 54931,
+   "tools_equal_tools_v2": 54931,
+   "tools_same_key_order": 54931,
+   "seeds_in_eval_range": 0,
+   "seed_min": 60002,
+   "seed_max": 79999
+  },
+  {
+   "file": "traces/league_v2d_run/sft_v2d_cmed/val.jsonl",
+   "sha256": "f4e0fa5a136cbba0aed8a9a82a684b22b1f04ccdc70d06a8fb961efbee6e95b7",
+   "rows": 1411,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0,
+   "system_prompt_equal_to_items": 1411,
+   "tools_equal_tools_v2": 1411,
+   "tools_same_key_order": 1411,
+   "seeds_in_eval_range": 0,
+   "seed_min": 60059,
+   "seed_max": 79676
+  },
+  {
+   "file": "traces/league_v2d_run/sft_v2d_c1000/train.jsonl",
+   "sha256": "0da631f32f6ebcbd710b39b28bbfd1e086e7b74f92ff025b8fa1b100e2b7eb18",
+   "rows": 22074,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0,
+   "system_prompt_equal_to_items": 22074,
+   "tools_equal_tools_v2": 22074,
+   "tools_same_key_order": 22074,
+   "seeds_in_eval_range": 0,
+   "seed_min": 60527,
+   "seed_max": 79560
+  },
+  {
+   "file": "traces/league_v2d_run/sft_v2d_c1000/val.jsonl",
+   "sha256": "dc3a2b63e7e56af341043fa478b0cb9e7d8f806e8de5957624aa0443e9c1d499",
+   "rows": 532,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0,
+   "system_prompt_equal_to_items": 532,
+   "tools_equal_tools_v2": 532,
+   "tools_same_key_order": 532,
+   "seeds_in_eval_range": 0,
+   "seed_min": 63090,
+   "seed_max": 77302
+  },
+  {
+   "file": "traces/dagger_v2e_rows/sft_v2e/train.jsonl",
+   "sha256": "791e2191e86e58c096f7291656a0d4bcf58dbc4a6ecc7060b4a549ac19f66225",
+   "rows": 23000,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0,
+   "system_prompt_equal_to_items": 23000,
+   "tools_equal_tools_v2": 23000,
+   "tools_same_key_order": 23000,
+   "seeds_in_eval_range": 0,
+   "seed_min": 60002,
+   "seed_max": 940014
+  },
+  {
+   "file": "traces/dagger_v2e_rows/sft_v2e/val.jsonl",
+   "sha256": "43d72ee897bc7f8c54ed11e919948446227b0fe4047bfb85c99e1c7aad398c11",
+   "rows": 640,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0,
+   "system_prompt_equal_to_items": 640,
+   "tools_equal_tools_v2": 640,
+   "tools_same_key_order": 640,
+   "seeds_in_eval_range": 0,
+   "seed_min": 60059,
+   "seed_max": 940010
+  },
+  {
+   "file": "traces/hardbot_v2f_rows/sft_v2f/train.jsonl",
+   "sha256": "a4061811b66f852fe8fd38868c4d63ba34acd42c660c15d8c8480f91c9dc1e6b",
+   "rows": 23490,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0,
+   "system_prompt_equal_to_items": 23490,
+   "tools_equal_tools_v2": 23490,
+   "tools_same_key_order": 23490,
+   "seeds_in_eval_range": 0,
+   "seed_min": 60002,
+   "seed_max": 970049
+  },
+  {
+   "file": "traces/hardbot_v2f_rows/sft_v2f/val.jsonl",
+   "sha256": "74b9b5868ad7999f5e636618cf38e7a313d8023bd39cff0c9535a27709f27a24",
+   "rows": 586,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0,
+   "system_prompt_equal_to_items": 586,
+   "tools_equal_tools_v2": 586,
+   "tools_same_key_order": 586,
+   "seeds_in_eval_range": 0,
+   "seed_min": 60108,
+   "seed_max": 970048
+  }
+ ],
+ "dev_overlap": [
+  {
+   "file": "traces/dev_items_v2_build/items/dev_v2.jsonl",
+   "sha256": "ef6a778b8e5a73a00cf4aee17f454766d51d78da41589a52929f68ede753c6f7",
+   "rows": 300,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0
+  },
+  {
+   "file": "traces/dev_items_v2_build/items/pool_clean.jsonl",
+   "sha256": "4b8f61de54835e0bc3fca639b8a2ff925299034438230643ee514417f3ac8b9c",
+   "rows": 22428,
+   "exact": 0,
+   "near": 0,
+   "near_unicode_digits": 0
+  }
+ ],
+ "training_overlap_total": {
+  "rows": 126664,
+  "exact": 0,
+  "near": 0,
+  "near_unicode_digits": 0
+ },
+ "dev_overlap_total": {
+  "rows": 22728,
+  "exact": 0,
+  "near": 0,
+  "near_unicode_digits": 0
+ },
+ "training_rows_all_same_system_prompt_and_tools": true,
+ "reproduction": {
+  "pre_fix_sampler_seed0_equals_previous_revision_in_order": true,
+  "pre_fix_sampler_seed7_equals_previous_fresh_in_order": true,
+  "reimplementation_seed0_equals_eval_v2_in_order": true,
+  "reimplementation_seed7_exclude_equals_fresh_seed7_in_order": true
+ },
+ "reference_self_score": {
+  "agreement": 1.0,
+  "valid_call_rate": 1.0,
+  "clean_rate": 1.0,
+  "parse_rate": 1.0,
+  "plan_rate": 1.0
+ },
+ "pass": true
+}

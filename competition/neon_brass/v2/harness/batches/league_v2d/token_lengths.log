@@ -1,0 +1,2 @@
+sft_v2d_cmed/train.jsonl rows 54931; longest 40 by chars: max 7403 tokens, min 7066; random 300: median 6451, p95 6902, max 7005; over 6144: 249
+sft_v2d_cmed/val.jsonl rows 1411; longest 40 by chars: max 7212 tokens, min 6841; random 300: median 6414, p95 6894, max 7212; over 6144: 256

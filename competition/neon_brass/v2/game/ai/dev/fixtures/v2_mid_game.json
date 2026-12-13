@@ -1,0 +1,966 @@
+{
+ "ruleset": "v2",
+ "tick": 7200,
+ "clock": "06:00",
+ "you": 0,
+ "faction": "hackers",
+ "map": {
+  "name": "district_two",
+  "w": 72,
+  "h": 72,
+  "your_start": [
+   10,
+   10
+  ],
+  "enemy_start": [
+   62,
+   62
+  ]
+ },
+ "resources": {
+  "brass": 385,
+  "pop": 46,
+  "pop_cap": 45,
+  "pop_max": 60
+ },
+ "last_decision": {
+  "cost_ticks": 30,
+  "cost_ms": 1500,
+  "thinking_tokens": 0
+ },
+ "tech": {
+  "done": [
+   "weapons"
+  ],
+  "researching": [
+   {
+    "tech": "overclock",
+    "building": 61,
+    "left_ticks": 420
+   }
+  ],
+  "doctrine": "overclock"
+ },
+ "own": {
+  "hq": {
+   "id": 1,
+   "x": 10.0,
+   "y": 10.0,
+   "hp": 2000,
+   "max_hp": 2000,
+   "queue": [
+    {
+     "unit": "worker",
+     "left_ticks": 80
+    }
+   ]
+  },
+  "buildings": [
+   {
+    "id": 40,
+    "type": "barracks",
+    "x": 15.5,
+    "y": 14.5,
+    "hp": 450,
+    "max_hp": 450,
+    "done": true,
+    "queue": [
+     {
+      "unit": "infantry",
+      "left_ticks": 60
+     },
+     {
+      "unit": "antiarmor",
+      "left_ticks": 220
+     }
+    ],
+    "rally": {
+     "x": 18.0,
+     "y": 18.0
+    }
+   },
+   {
+    "id": 44,
+    "type": "barracks",
+    "x": 11.5,
+    "y": 17.5,
+    "hp": 450,
+    "max_hp": 450,
+    "done": true,
+    "queue": []
+   },
+   {
+    "id": 52,
+    "type": "factory",
+    "x": 17.5,
+    "y": 17.5,
+    "hp": 600,
+    "max_hp": 600,
+    "done": true,
+    "queue": [
+     {
+      "unit": "tank",
+      "left_ticks": 200
+     }
+    ]
+   },
+   {
+    "id": 58,
+    "type": "depot",
+    "x": 25.5,
+    "y": 13.5,
+    "hp": 450,
+    "max_hp": 450,
+    "done": true,
+    "queue": []
+   },
+   {
+    "id": 61,
+    "type": "lab",
+    "x": 7.5,
+    "y": 17.5,
+    "hp": 500,
+    "max_hp": 500,
+    "done": true,
+    "queue": [],
+    "researching": {
+     "tech": "overclock",
+     "left_ticks": 420
+    }
+   },
+   {
+    "id": 66,
+    "type": "turret",
+    "x": 14.0,
+    "y": 19.0,
+    "hp": 400,
+    "max_hp": 400,
+    "done": true,
+    "queue": []
+   },
+   {
+    "id": 70,
+    "type": "turret",
+    "x": 27.0,
+    "y": 18.0,
+    "hp": 310,
+    "max_hp": 400,
+    "done": true,
+    "queue": []
+   },
+   {
+    "id": 73,
+    "type": "depot",
+    "x": 20.5,
+    "y": 6.5,
+    "tile": [19, 5],
+    "hp": 120,
+    "max_hp": 450,
+    "done": false,
+    "progress": 40,
+    "queue": [],
+    "builder": null
+   },
+   {
+    "id": 75,
+    "type": "sensor",
+    "x": 36.5,
+    "y": 30.5,
+    "hp": 30,
+    "max_hp": 30,
+    "done": true,
+    "queue": []
+   }
+  ],
+  "units": [
+   {
+    "id": 100,
+    "type": "worker",
+    "x": 13.5,
+    "y": 7.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 11,
+    "carrying": 0
+   },
+   {
+    "id": 101,
+    "type": "worker",
+    "x": 15.5,
+    "y": 9.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 13,
+    "carrying": 4
+   },
+   {
+    "id": 102,
+    "type": "worker",
+    "x": 5.5,
+    "y": 16.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 15,
+    "carrying": 4
+   },
+   {
+    "id": 103,
+    "type": "worker",
+    "x": 7.5,
+    "y": 17.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 17,
+    "carrying": 0
+   },
+   {
+    "id": 104,
+    "type": "worker",
+    "x": 16.5,
+    "y": 12.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 19,
+    "carrying": 4
+   },
+   {
+    "id": 105,
+    "type": "worker",
+    "x": 13.5,
+    "y": 7.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 11,
+    "carrying": 4
+   },
+   {
+    "id": 106,
+    "type": "worker",
+    "x": 15.5,
+    "y": 9.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 13,
+    "carrying": 0
+   },
+   {
+    "id": 107,
+    "type": "worker",
+    "x": 5.5,
+    "y": 16.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 15,
+    "carrying": 4
+   },
+   {
+    "id": 108,
+    "type": "worker",
+    "x": 7.5,
+    "y": 17.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 17,
+    "carrying": 4
+   },
+   {
+    "id": 109,
+    "type": "worker",
+    "x": 16.5,
+    "y": 12.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 19,
+    "carrying": 0
+   },
+   {
+    "id": 110,
+    "type": "worker",
+    "x": 13.5,
+    "y": 7.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 11,
+    "carrying": 4,
+    "waiting": true
+   },
+   {
+    "id": 111,
+    "type": "worker",
+    "x": 15.5,
+    "y": 9.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 13,
+    "carrying": 4,
+    "waiting": true
+   },
+   {
+    "id": 112,
+    "type": "worker",
+    "x": 5.5,
+    "y": 16.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 15,
+    "carrying": 0,
+    "waiting": true
+   },
+   {
+    "id": 113,
+    "type": "worker",
+    "x": 7.5,
+    "y": 17.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 17,
+    "carrying": 4,
+    "waiting": true
+   },
+   {
+    "id": 114,
+    "type": "worker",
+    "x": 26.5,
+    "y": 9.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 21,
+    "carrying": 0
+   },
+   {
+    "id": 115,
+    "type": "worker",
+    "x": 28.5,
+    "y": 11.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 23,
+    "carrying": 8
+   },
+   {
+    "id": 116,
+    "type": "worker",
+    "x": 29.5,
+    "y": 14.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 25,
+    "carrying": 0
+   },
+   {
+    "id": 117,
+    "type": "worker",
+    "x": 27.5,
+    "y": 16.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 27,
+    "carrying": 8
+   },
+   {
+    "id": 118,
+    "type": "worker",
+    "x": 26.5,
+    "y": 9.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 21,
+    "carrying": 0
+   },
+   {
+    "id": 119,
+    "type": "worker",
+    "x": 28.5,
+    "y": 11.5,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "gathering",
+    "orders": "gather",
+    "target": 23,
+    "carrying": 8
+   },
+   {
+    "id": 120,
+    "type": "worker",
+    "x": 12.0,
+    "y": 12.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "idle",
+    "orders": "idle",
+    "carrying": 0
+   },
+   {
+    "id": 121,
+    "type": "worker",
+    "x": 13.0,
+    "y": 12.0,
+    "hp": 40,
+    "max_hp": 40,
+    "state": "idle",
+    "orders": "idle",
+    "carrying": 0
+   },
+   {
+    "id": 122,
+    "type": "infantry",
+    "x": 20.0,
+    "y": 20.0,
+    "hp": 50,
+    "max_hp": 50,
+    "state": "idle",
+    "orders": "idle",
+    "ability": "hijack",
+    "ability_ready_in": 0
+   },
+   {
+    "id": 123,
+    "type": "infantry",
+    "x": 20.8,
+    "y": 20.0,
+    "hp": 50,
+    "max_hp": 50,
+    "state": "idle",
+    "orders": "idle",
+    "ability": "hijack",
+    "ability_ready_in": 0
+   },
+   {
+    "id": 124,
+    "type": "infantry",
+    "x": 21.6,
+    "y": 20.0,
+    "hp": 50,
+    "max_hp": 50,
+    "state": "idle",
+    "orders": "idle",
+    "ability": "hijack",
+    "ability_ready_in": 0
+   },
+   {
+    "id": 125,
+    "type": "infantry",
+    "x": 22.4,
+    "y": 20.0,
+    "hp": 50,
+    "max_hp": 50,
+    "state": "idle",
+    "orders": "idle",
+    "ability": "hijack",
+    "ability_ready_in": 0
+   },
+   {
+    "id": 126,
+    "type": "infantry",
+    "x": 20.0,
+    "y": 20.8,
+    "hp": 50,
+    "max_hp": 50,
+    "state": "idle",
+    "orders": "idle",
+    "ability": "hijack",
+    "ability_ready_in": 0
+   },
+   {
+    "id": 127,
+    "type": "infantry",
+    "x": 20.8,
+    "y": 20.8,
+    "hp": 50,
+    "max_hp": 50,
+    "state": "idle",
+    "orders": "idle",
+    "ability": "hijack",
+    "ability_ready_in": 340
+   },
+   {
+    "id": 128,
+    "type": "infantry",
+    "x": 21.6,
+    "y": 20.8,
+    "hp": 50,
+    "max_hp": 50,
+    "state": "idle",
+    "orders": "idle",
+    "ability": "hijack",
+    "ability_ready_in": 340
+   },
+   {
+    "id": 129,
+    "type": "infantry",
+    "x": 22.4,
+    "y": 20.8,
+    "hp": 50,
+    "max_hp": 50,
+    "state": "idle",
+    "orders": "idle",
+    "ability": "hijack",
+    "ability_ready_in": 340
+   },
+   {
+    "id": 130,
+    "type": "antiarmor",
+    "x": 21.0,
+    "y": 22.5,
+    "hp": 45,
+    "max_hp": 45,
+    "state": "idle",
+    "orders": "idle"
+   },
+   {
+    "id": 131,
+    "type": "antiarmor",
+    "x": 21.8,
+    "y": 22.5,
+    "hp": 45,
+    "max_hp": 45,
+    "state": "idle",
+    "orders": "idle"
+   },
+   {
+    "id": 132,
+    "type": "antiarmor",
+    "x": 22.6,
+    "y": 22.5,
+    "hp": 45,
+    "max_hp": 45,
+    "state": "idle",
+    "orders": "idle"
+   },
+   {
+    "id": 133,
+    "type": "antiarmor",
+    "x": 23.4,
+    "y": 22.5,
+    "hp": 45,
+    "max_hp": 45,
+    "state": "idle",
+    "orders": "idle"
+   },
+   {
+    "id": 134,
+    "type": "tank",
+    "x": 23.0,
+    "y": 23.0,
+    "hp": 220,
+    "max_hp": 220,
+    "state": "moving",
+    "orders": "attack_move",
+    "ability": "jam",
+    "ability_ready_in": 0
+   },
+   {
+    "id": 135,
+    "type": "tank",
+    "x": 24.0,
+    "y": 23.0,
+    "hp": 220,
+    "max_hp": 220,
+    "state": "moving",
+    "orders": "attack_move",
+    "ability": "jam",
+    "ability_ready_in": 0
+   },
+   {
+    "id": 136,
+    "type": "tank",
+    "x": 25.0,
+    "y": 23.0,
+    "hp": 220,
+    "max_hp": 220,
+    "state": "moving",
+    "orders": "attack_move",
+    "ability": "jam",
+    "ability_ready_in": 0
+   },
+   {
+    "id": 137,
+    "type": "siege",
+    "x": 19.0,
+    "y": 24.0,
+    "hp": 110,
+    "max_hp": 110,
+    "state": "idle",
+    "orders": "idle"
+   }
+  ]
+ },
+ "bases": [
+  {
+   "id": 1,
+   "type": "hq",
+   "x": 10.0,
+   "y": 10.0,
+   "nodes": 5,
+   "brass_left": 3650,
+   "miners": 5,
+   "waiting": 4
+  },
+  {
+   "id": 58,
+   "type": "depot",
+   "x": 25.5,
+   "y": 13.5,
+   "nodes": 4,
+   "brass_left": 5420,
+   "miners": 4,
+   "waiting": 0
+  }
+ ],
+ "visible_enemies": [
+  {
+   "id": 301,
+   "type": "infantry",
+   "x": 40.0,
+   "y": 36.0,
+   "hp": 105,
+   "max_hp": 105,
+   "owner": 1
+  },
+  {
+   "id": 302,
+   "type": "infantry",
+   "x": 40.5,
+   "y": 36.5,
+   "hp": 90,
+   "max_hp": 105,
+   "owner": 1
+  },
+  {
+   "id": 305,
+   "type": "antiarmor",
+   "x": 41.0,
+   "y": 37.0,
+   "hp": 90,
+   "max_hp": 90,
+   "owner": 1
+  },
+  {
+   "id": 310,
+   "type": "drone",
+   "x": 30.0,
+   "y": 25.0,
+   "hp": 60,
+   "max_hp": 60,
+   "owner": 1,
+   "flying": true
+  }
+ ],
+ "visible_resources": [
+  {
+   "id": 11,
+   "type": "brass_node",
+   "x": 14.5,
+   "y": 6.5,
+   "amount": 700
+  },
+  {
+   "id": 13,
+   "type": "brass_node",
+   "x": 16.5,
+   "y": 8.5,
+   "amount": 730
+  },
+  {
+   "id": 15,
+   "type": "brass_node",
+   "x": 6.5,
+   "y": 15.5,
+   "amount": 760
+  },
+  {
+   "id": 17,
+   "type": "brass_node",
+   "x": 8.5,
+   "y": 16.5,
+   "amount": 790
+  },
+  {
+   "id": 19,
+   "type": "brass_node",
+   "x": 17.5,
+   "y": 11.5,
+   "amount": 820
+  },
+  {
+   "id": 21,
+   "type": "brass_node",
+   "x": 27.5,
+   "y": 9.5,
+   "amount": 1350
+  },
+  {
+   "id": 23,
+   "type": "brass_node",
+   "x": 29.5,
+   "y": 11.5,
+   "amount": 1350
+  },
+  {
+   "id": 25,
+   "type": "brass_node",
+   "x": 30.5,
+   "y": 14.5,
+   "amount": 1350
+  },
+  {
+   "id": 27,
+   "type": "brass_node",
+   "x": 28.5,
+   "y": 16.5,
+   "amount": 1350
+  },
+  {
+   "id": 31,
+   "type": "brass_node",
+   "x": 34.5,
+   "y": 35.5,
+   "amount": 2000
+  },
+  {
+   "id": 32,
+   "type": "brass_node",
+   "x": 37.5,
+   "y": 36.5,
+   "amount": 2000
+  },
+  {
+   "id": 33,
+   "type": "brass_node",
+   "x": 41.5,
+   "y": 8.5,
+   "amount": 1500
+  },
+  {
+   "id": 35,
+   "type": "brass_node",
+   "x": 43.5,
+   "y": 9.5,
+   "amount": 1500
+  }
+ ],
+ "known_enemy_buildings": [
+  {
+   "id": 2,
+   "type": "hq",
+   "x": 62.0,
+   "y": 62.0,
+   "last_seen_tick": 3100
+  },
+  {
+   "id": 210,
+   "type": "lab",
+   "x": 57.5,
+   "y": 54.5,
+   "last_seen_tick": 5200,
+   "doctrine": "drone_wing"
+  },
+  {
+   "id": 215,
+   "type": "turret",
+   "x": 46.0,
+   "y": 58.0,
+   "last_seen_tick": 5200
+  },
+  {
+   "id": 220,
+   "type": "depot",
+   "x": 46.5,
+   "y": 58.5,
+   "last_seen_tick": 5200
+  }
+ ],
+ "masts": [
+  {
+   "id": 3,
+   "x": 22.0,
+   "y": 36.0,
+   "owner": "you",
+   "progress": 0,
+   "capturing": null,
+   "contested": false
+  },
+  {
+   "id": 4,
+   "x": 50.0,
+   "y": 36.0,
+   "owner": "enemy",
+   "progress": 0,
+   "capturing": null,
+   "contested": false
+  },
+  {
+   "id": 5,
+   "x": 36.0,
+   "y": 22.0,
+   "owner": "none",
+   "progress": 40,
+   "capturing": "you",
+   "contested": false
+  },
+  {
+   "id": 6,
+   "x": 36.0,
+   "y": 50.0,
+   "owner": "enemy",
+   "progress": 10,
+   "capturing": "you",
+   "contested": true
+  }
+ ],
+ "mast_hold": {
+  "you": 0,
+  "enemy": 0,
+  "need": 3600,
+  "majority": 3
+ },
+ "summary": {
+  "own_army_supply": 25,
+  "idle_workers": [
+   120,
+   121
+  ],
+  "idle_buildings": [
+   44
+  ],
+  "threats_near_hq": 0,
+  "waiting_workers": 4
+ },
+ "available": {
+  "train": {
+   "1": [
+    "worker"
+   ],
+   "40": [
+    "infantry",
+    "antiarmor"
+   ],
+   "44": [
+    "infantry",
+    "antiarmor"
+   ],
+   "52": [
+    "tank",
+    "siege"
+   ]
+  },
+  "build": [
+   "barracks",
+   "factory",
+   "depot",
+   "turret",
+   "lab",
+   "sensor"
+  ],
+  "build_spots": {
+   "3x3": [
+    [
+     18,
+     3
+    ],
+    [
+     3,
+     21
+    ],
+    [
+     22,
+     22
+    ]
+   ],
+   "2x2": [
+    [
+     12,
+     4
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     24,
+     19
+    ]
+   ]
+  },
+  "research": {
+   "61": []
+  },
+  "expansions": [
+   {
+    "x": 24,
+    "y": 12,
+    "kind": "natural",
+    "nodes": 4,
+    "brass_left": 5420,
+    "taken": "you"
+   },
+   {
+    "x": 40,
+    "y": 10,
+    "kind": "third",
+    "nodes": 4,
+    "brass_left": 6000,
+    "taken": null
+   },
+   {
+    "x": 34,
+    "y": 33,
+    "kind": "centre",
+    "nodes": 2,
+    "brass_left": 4000,
+    "taken": null
+   },
+   {
+    "x": 45,
+    "y": 57,
+    "kind": "natural",
+    "nodes": 4,
+    "brass_left": 5800,
+    "taken": "enemy"
+   }
+  ]
+ },
+ "events": [
+  "research weapons done",
+  "turret 70 under attack",
+  "mast 3 captured"
+ ]
+}

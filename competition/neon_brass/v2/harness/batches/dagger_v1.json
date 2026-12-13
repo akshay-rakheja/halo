@@ -1,0 +1,78 @@
+{
+ "batch_id": "dagger_v1",
+ "_doc": "Free, local: SFT v1 (Gemma 4 E2B, q4_0 GGUF from HF akshayrakheja/neon-brass-gemma4-e2b-sft-v1-gguf, placed in the local models dir) plays scripted normal and hard on training seeds 3000-3009, both faction orders, 40 games. Two llama-servers so two games run at once. Its positions are relabelled by harness/relabel.py for SFT v2. Same seat settings as the SFT data (advisor shown, PLAN line, 12 calls).",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 3000,
+  "count": 10
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "llama_servers": [
+  {
+   "gguf": "local:neon-brass-e2b-sft-v1_q4_0.gguf",
+   "port": 18081,
+   "ctx": 8192,
+   "args": []
+  },
+  {
+   "gguf": "local:neon-brass-e2b-sft-v1_q4_0.gguf",
+   "port": 18082,
+   "ctx": 8192,
+   "args": []
+  }
+ ],
+ "pairings": [
+  {
+   "name": "sftv1_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18081",
+    "model": "local",
+    "max_think_ms": 20000,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "sftv1_vs_hard",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18082",
+    "model": "local",
+    "max_think_ms": 20000,
+    "advisor_pick": false,
+    "plan": true,
+    "max_commands": 12
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard"
+   }
+  }
+ ],
+ "endpoint_concurrency": {
+  "http://127.0.0.1:18081": 1,
+  "http://127.0.0.1:18082": 1
+ },
+ "timeout_s": 3600
+}

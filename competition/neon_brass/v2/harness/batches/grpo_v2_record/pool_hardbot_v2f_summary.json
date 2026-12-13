@@ -1,0 +1,38 @@
+{
+ "rows": 2400,
+ "games": 200,
+ "skipped": {
+  "before_min_tick": 8700
+ },
+ "ruleset": "v2",
+ "git_sha": {
+  "unknown": 200
+ },
+ "phases": {
+  "early": 837,
+  "mid": 836,
+  "late": 727
+ },
+ "factions": {
+  "hackers": 1252,
+  "suits": 1148
+ },
+ "maps": {
+  "canal_cross": 816,
+  "long_haul": 816,
+  "district_two": 768
+ },
+ "wait_only": 200,
+ "seeds": [
+  970000,
+  970049
+ ],
+ "out_dir": "<scratch>/pools/hb_v2f",
+ "placements": {
+  "games": 200,
+  "decisions": 2400,
+  "checkpoints_verified": 2321,
+  "games_without_checkpoints": 0,
+  "procs": 4
+ }
+}

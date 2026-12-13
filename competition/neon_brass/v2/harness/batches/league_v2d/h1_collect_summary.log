@@ -1,0 +1,8 @@
+matches 10000/10000 ok, 0 failed, draws 27, avg 14936.1 ticks (12.45 game-min), avg wall 19288.7 ms
+controller                                  n   win%    W    L    D  think_ms  cost_t
+map canal_cross      n=3321 avg 12.23 game-min
+map district_two     n=3347 avg 12.14 game-min
+map long_haul        n=3332 avg 12.97 game-min
+merged 10000 ok games into traces/league_v2d_run/h1/league_v2d
+determinism gate: PASS (48/48 identical across 8 cloud shards; not compared: 0)
+cloud cost so far: $3.817 (229 billed min)

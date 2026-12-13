@@ -1,0 +1,5026 @@
+{
+ "ruleset": "v2",
+ "games": 20000,
+ "ratings": [
+  {
+   "variant": "hard",
+   "elo": 1147.2,
+   "wins": 929,
+   "losses": 71,
+   "draws": 0,
+   "archetype": "anchor",
+   "paced": false,
+   "every": null
+  },
+  {
+   "variant": "w328-tech_overclock-p",
+   "elo": 1140.5,
+   "wins": 71,
+   "losses": 6,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w360-tech_overclock-p",
+   "elo": 1115.1,
+   "wins": 73,
+   "losses": 8,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w144-tech_fortress-p",
+   "elo": 1028.8,
+   "wins": 78,
+   "losses": 10,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w005-adaptive-p",
+   "elo": 1023.4,
+   "wins": 67,
+   "losses": 11,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w367-tech_swarm-p",
+   "elo": 1013.1,
+   "wins": 58,
+   "losses": 10,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w295-timing-p",
+   "elo": 1004.6,
+   "wins": 64,
+   "losses": 10,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "normal",
+   "elo": 1000.0,
+   "wins": 1286,
+   "losses": 214,
+   "draws": 0,
+   "archetype": "anchor",
+   "paced": false,
+   "every": null
+  },
+  {
+   "variant": "w382-tech_swarm-p",
+   "elo": 987.8,
+   "wins": 59,
+   "losses": 12,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w142-masts-p",
+   "elo": 981.5,
+   "wins": 61,
+   "losses": 12,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w374-tech_drone_wing-p",
+   "elo": 977.7,
+   "wins": 58,
+   "losses": 14,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w138-boom-p",
+   "elo": 972.2,
+   "wins": 62,
+   "losses": 14,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w391-tech_fortress-p",
+   "elo": 968.6,
+   "wins": 74,
+   "losses": 17,
+   "draws": 1,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w364-tech_overclock-p",
+   "elo": 965.1,
+   "wins": 63,
+   "losses": 13,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w208-boom-p",
+   "elo": 959.1,
+   "wins": 62,
+   "losses": 15,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w423-tech_overclock-p",
+   "elo": 955.5,
+   "wins": 62,
+   "losses": 13,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w055-tech_overclock-p",
+   "elo": 954.4,
+   "wins": 63,
+   "losses": 14,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w074-boom-p",
+   "elo": 947.1,
+   "wins": 56,
+   "losses": 13,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w194-boom-p",
+   "elo": 946.5,
+   "wins": 66,
+   "losses": 16,
+   "draws": 1,
+   "archetype": "boom",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w154-boom-p",
+   "elo": 942.5,
+   "wins": 60,
+   "losses": 16,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w173-harass-p",
+   "elo": 941.6,
+   "wins": 62,
+   "losses": 16,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w128-adaptive-p",
+   "elo": 937.8,
+   "wins": 58,
+   "losses": 15,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w467-rush-p",
+   "elo": 935.6,
+   "wins": 73,
+   "losses": 21,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w123-boom-p",
+   "elo": 931.7,
+   "wins": 54,
+   "losses": 16,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w091-boom-p",
+   "elo": 929.2,
+   "wins": 53,
+   "losses": 16,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w151-masts-p",
+   "elo": 926.5,
+   "wins": 56,
+   "losses": 17,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w180-timing-p",
+   "elo": 916.1,
+   "wins": 64,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w377-tech_overclock-p",
+   "elo": 911.6,
+   "wins": 55,
+   "losses": 14,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w384-tech_fortress-p",
+   "elo": 908.5,
+   "wins": 64,
+   "losses": 17,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w220-boom-p",
+   "elo": 906.9,
+   "wins": 61,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w175-boom-p",
+   "elo": 906.5,
+   "wins": 59,
+   "losses": 18,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w321-tech_overclock-p",
+   "elo": 901.3,
+   "wins": 56,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w346-tech_fortress-p",
+   "elo": 900.9,
+   "wins": 57,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w103-boom-p",
+   "elo": 899.7,
+   "wins": 51,
+   "losses": 14,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w436-tech_overclock-p",
+   "elo": 898.4,
+   "wins": 59,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w073-boom-p",
+   "elo": 898.3,
+   "wins": 63,
+   "losses": 18,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w437-tech_overclock-p",
+   "elo": 892.8,
+   "wins": 48,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w182-masts-p",
+   "elo": 892.4,
+   "wins": 66,
+   "losses": 22,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w246-timing-p",
+   "elo": 891.1,
+   "wins": 52,
+   "losses": 16,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w230-tech_swarm-p",
+   "elo": 890.7,
+   "wins": 52,
+   "losses": 18,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w111-boom-p",
+   "elo": 887.7,
+   "wins": 56,
+   "losses": 17,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w021-wild-p",
+   "elo": 886.9,
+   "wins": 51,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w205-boom-p",
+   "elo": 885.8,
+   "wins": 52,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w114-harass-p",
+   "elo": 885.2,
+   "wins": 57,
+   "losses": 22,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w234-masts-p",
+   "elo": 882.8,
+   "wins": 54,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w200-boom-p",
+   "elo": 882.4,
+   "wins": 58,
+   "losses": 17,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w466-rush-p",
+   "elo": 880.8,
+   "wins": 58,
+   "losses": 21,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w259-tech_overclock-p",
+   "elo": 879.0,
+   "wins": 51,
+   "losses": 17,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w083-tech_overclock-p",
+   "elo": 878.9,
+   "wins": 59,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w070-tech_fortress-p",
+   "elo": 871.3,
+   "wins": 50,
+   "losses": 18,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w339-tech_swarm-p",
+   "elo": 868.7,
+   "wins": 57,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w263-masts-p",
+   "elo": 862.6,
+   "wins": 52,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w237-tech_fortress-p",
+   "elo": 861.4,
+   "wins": 58,
+   "losses": 19,
+   "draws": 1,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w446-tech_overclock-p",
+   "elo": 857.9,
+   "wins": 56,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w078-boom-p",
+   "elo": 857.7,
+   "wins": 51,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w153-timing-p",
+   "elo": 856.6,
+   "wins": 54,
+   "losses": 21,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w219-boom-p",
+   "elo": 856.1,
+   "wins": 58,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w225-harass-p",
+   "elo": 853.8,
+   "wins": 56,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w069-tech_fortress-p",
+   "elo": 851.2,
+   "wins": 56,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w245-timing-p",
+   "elo": 848.9,
+   "wins": 46,
+   "losses": 21,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w409-tech_overclock-p",
+   "elo": 848.1,
+   "wins": 48,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w368-tech_fortress-p",
+   "elo": 846.3,
+   "wins": 51,
+   "losses": 22,
+   "draws": 1,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w036-wild-p",
+   "elo": 845.5,
+   "wins": 58,
+   "losses": 22,
+   "draws": 1,
+   "archetype": "wild",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w124-tech_overclock-p",
+   "elo": 845.2,
+   "wins": 53,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w148-masts-p",
+   "elo": 845.1,
+   "wins": 44,
+   "losses": 19,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w065-tech_swarm-p",
+   "elo": 844.6,
+   "wins": 50,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w080-timing-p",
+   "elo": 842.6,
+   "wins": 58,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w203-timing-p",
+   "elo": 839.4,
+   "wins": 54,
+   "losses": 23,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w357-tech_overclock-p",
+   "elo": 839.3,
+   "wins": 49,
+   "losses": 22,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w390-tech_fortress-p",
+   "elo": 837.8,
+   "wins": 58,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w146-tech_swarm-p",
+   "elo": 835.9,
+   "wins": 56,
+   "losses": 21,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w441-rush-p",
+   "elo": 833.8,
+   "wins": 55,
+   "losses": 25,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w344-adaptive-p",
+   "elo": 833.5,
+   "wins": 57,
+   "losses": 24,
+   "draws": 1,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w035-timing-p",
+   "elo": 832.5,
+   "wins": 47,
+   "losses": 22,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w059-masts-p",
+   "elo": 830.7,
+   "wins": 53,
+   "losses": 23,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w011-adaptive-p",
+   "elo": 829.3,
+   "wins": 55,
+   "losses": 22,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w223-adaptive-p",
+   "elo": 828.0,
+   "wins": 56,
+   "losses": 20,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w109-tech_overclock-p",
+   "elo": 821.6,
+   "wins": 51,
+   "losses": 23,
+   "draws": 1,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w310-tech_swarm-p",
+   "elo": 813.4,
+   "wins": 58,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w155-timing-p",
+   "elo": 810.5,
+   "wins": 52,
+   "losses": 21,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w470-rush-p",
+   "elo": 807.4,
+   "wins": 54,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w317-tech_overclock-p",
+   "elo": 806.3,
+   "wins": 45,
+   "losses": 23,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w424-tech_fortress-p",
+   "elo": 800.7,
+   "wins": 52,
+   "losses": 23,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w196-boom-p",
+   "elo": 800.0,
+   "wins": 56,
+   "losses": 26,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w345-adaptive-p",
+   "elo": 795.6,
+   "wins": 52,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w358-adaptive-p",
+   "elo": 794.2,
+   "wins": 46,
+   "losses": 23,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w039-rush-p",
+   "elo": 792.1,
+   "wins": 42,
+   "losses": 23,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w101-timing-p",
+   "elo": 790.6,
+   "wins": 47,
+   "losses": 23,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w348-tech_overclock-p",
+   "elo": 788.7,
+   "wins": 60,
+   "losses": 31,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w090-boom-p",
+   "elo": 787.1,
+   "wins": 49,
+   "losses": 25,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w434-tech_fortress-p",
+   "elo": 786.9,
+   "wins": 55,
+   "losses": 32,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w134-boom-p",
+   "elo": 785.5,
+   "wins": 49,
+   "losses": 26,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w119-masts-p",
+   "elo": 784.6,
+   "wins": 48,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w164-tech_fortress-p",
+   "elo": 784.6,
+   "wins": 44,
+   "losses": 26,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w221-harass-p",
+   "elo": 783.2,
+   "wins": 44,
+   "losses": 25,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w172-boom-p",
+   "elo": 781.8,
+   "wins": 50,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w207-boom-p",
+   "elo": 781.7,
+   "wins": 40,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w284-timing-p",
+   "elo": 780.6,
+   "wins": 54,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w356-adaptive-p",
+   "elo": 779.4,
+   "wins": 50,
+   "losses": 26,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w158-boom-p",
+   "elo": 779.2,
+   "wins": 48,
+   "losses": 26,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w439-tech_fortress-p",
+   "elo": 778.3,
+   "wins": 49,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w213-timing-p",
+   "elo": 777.7,
+   "wins": 47,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w258-boom-p",
+   "elo": 777.0,
+   "wins": 50,
+   "losses": 28,
+   "draws": 1,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w481-rush-p",
+   "elo": 776.7,
+   "wins": 49,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w037-wild-p",
+   "elo": 776.6,
+   "wins": 49,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w167-tech_overclock-p",
+   "elo": 775.9,
+   "wins": 47,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w242-timing-p",
+   "elo": 775.3,
+   "wins": 47,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w076-adaptive-p",
+   "elo": 774.4,
+   "wins": 45,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w102-timing-p",
+   "elo": 773.8,
+   "wins": 51,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w000-rush-p",
+   "elo": 773.6,
+   "wins": 53,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w100-tech_overclock-p",
+   "elo": 773.3,
+   "wins": 47,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w097-timing-p",
+   "elo": 771.5,
+   "wins": 40,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w419-tech_fortress-p",
+   "elo": 770.5,
+   "wins": 41,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w239-tech_drone_wing-p",
+   "elo": 770.2,
+   "wins": 42,
+   "losses": 25,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w326-tech_fortress-p",
+   "elo": 770.2,
+   "wins": 49,
+   "losses": 25,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w397-tech_fortress-p",
+   "elo": 769.9,
+   "wins": 43,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w236-boom-p",
+   "elo": 768.3,
+   "wins": 42,
+   "losses": 31,
+   "draws": 3,
+   "archetype": "boom",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w267-tech_fortress-p",
+   "elo": 767.5,
+   "wins": 45,
+   "losses": 26,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w299-timing-p",
+   "elo": 767.4,
+   "wins": 46,
+   "losses": 31,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w063-adaptive-p",
+   "elo": 767.1,
+   "wins": 54,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w067-boom-p",
+   "elo": 766.9,
+   "wins": 44,
+   "losses": 25,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w273-tech_drone_wing-p",
+   "elo": 766.6,
+   "wins": 50,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w286-timing-p",
+   "elo": 764.5,
+   "wins": 44,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w108-boom-p",
+   "elo": 763.4,
+   "wins": 43,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w290-tech_overclock-p",
+   "elo": 762.0,
+   "wins": 48,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w202-masts-p",
+   "elo": 761.5,
+   "wins": 46,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w247-boom-p",
+   "elo": 761.1,
+   "wins": 45,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w117-adaptive-p",
+   "elo": 759.2,
+   "wins": 45,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w301-tech_fortress-p",
+   "elo": 756.0,
+   "wins": 45,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w179-boom-p",
+   "elo": 755.1,
+   "wins": 52,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w285-tech_fortress-p",
+   "elo": 754.9,
+   "wins": 39,
+   "losses": 24,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w482-rush-p",
+   "elo": 754.9,
+   "wins": 43,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w371-tech_overclock-p",
+   "elo": 752.5,
+   "wins": 42,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w001-wild-p",
+   "elo": 751.6,
+   "wins": 49,
+   "losses": 32,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w420-tech_overclock-p",
+   "elo": 749.7,
+   "wins": 48,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w160-tech_fortress-p",
+   "elo": 749.6,
+   "wins": 42,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w253-timing-p",
+   "elo": 749.6,
+   "wins": 52,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w489-rush-p",
+   "elo": 748.8,
+   "wins": 46,
+   "losses": 28,
+   "draws": 1,
+   "archetype": "rush",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w449-tech_overclock-p",
+   "elo": 746.4,
+   "wins": 43,
+   "losses": 25,
+   "draws": 1,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w402-tech_fortress-p",
+   "elo": 745.9,
+   "wins": 46,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w494-rush-p",
+   "elo": 745.8,
+   "wins": 43,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w254-adaptive-p",
+   "elo": 745.6,
+   "wins": 39,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w159-timing-p",
+   "elo": 744.3,
+   "wins": 50,
+   "losses": 26,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w184-timing-p",
+   "elo": 743.1,
+   "wins": 48,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w145-masts-p",
+   "elo": 742.7,
+   "wins": 46,
+   "losses": 26,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w291-timing-p",
+   "elo": 742.7,
+   "wins": 39,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w480-rush-p",
+   "elo": 742.5,
+   "wins": 46,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w331-tech_overclock-p",
+   "elo": 740.7,
+   "wins": 42,
+   "losses": 32,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w497-rush-p",
+   "elo": 740.7,
+   "wins": 44,
+   "losses": 32,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w496-rush-p",
+   "elo": 740.3,
+   "wins": 39,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w027-tech_drone_wing-p",
+   "elo": 739.4,
+   "wins": 46,
+   "losses": 31,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w430-tech_overclock-p",
+   "elo": 738.8,
+   "wins": 52,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w017-wild-p",
+   "elo": 738.5,
+   "wins": 45,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w006-timing-p",
+   "elo": 738.0,
+   "wins": 45,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w046-wild-p",
+   "elo": 737.3,
+   "wins": 45,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w490-rush-p",
+   "elo": 735.3,
+   "wins": 46,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w262-adaptive-p",
+   "elo": 733.8,
+   "wins": 43,
+   "losses": 29,
+   "draws": 1,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w088-masts-p",
+   "elo": 733.6,
+   "wins": 43,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w452-tech_overclock-p",
+   "elo": 732.5,
+   "wins": 44,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w450-tech_drone_wing-p",
+   "elo": 732.1,
+   "wins": 40,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w478-rush-p",
+   "elo": 731.7,
+   "wins": 53,
+   "losses": 36,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w233-boom-p",
+   "elo": 730.0,
+   "wins": 44,
+   "losses": 31,
+   "draws": 1,
+   "archetype": "boom",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w140-harass-p",
+   "elo": 729.9,
+   "wins": 43,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w442-tech_fortress-p",
+   "elo": 727.3,
+   "wins": 37,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w198-harass-p",
+   "elo": 726.0,
+   "wins": 39,
+   "losses": 27,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w393-tech_overclock-p",
+   "elo": 725.4,
+   "wins": 44,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w309-tech_fortress-p",
+   "elo": 725.1,
+   "wins": 46,
+   "losses": 36,
+   "draws": 1,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w147-timing-p",
+   "elo": 724.2,
+   "wins": 37,
+   "losses": 31,
+   "draws": 2,
+   "archetype": "timing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w379-tech_swarm-p",
+   "elo": 723.8,
+   "wins": 47,
+   "losses": 36,
+   "draws": 1,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w287-harass-p",
+   "elo": 721.3,
+   "wins": 42,
+   "losses": 31,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w028-masts-p",
+   "elo": 720.8,
+   "wins": 39,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w092-tech_fortress-p",
+   "elo": 720.2,
+   "wins": 40,
+   "losses": 32,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w136-harass-p",
+   "elo": 720.1,
+   "wins": 52,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w403-tech_drone_wing-p",
+   "elo": 718.9,
+   "wins": 44,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w271-boom-p",
+   "elo": 715.3,
+   "wins": 44,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w363-rush-p",
+   "elo": 715.0,
+   "wins": 45,
+   "losses": 32,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w279-harass-p",
+   "elo": 714.9,
+   "wins": 42,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w375-rush-p",
+   "elo": 711.6,
+   "wins": 43,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w089-tech_overclock-p",
+   "elo": 710.4,
+   "wins": 42,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w135-timing-p",
+   "elo": 709.4,
+   "wins": 36,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w407-turtle-p",
+   "elo": 708.7,
+   "wins": 35,
+   "losses": 31,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w087-timing-p",
+   "elo": 708.0,
+   "wins": 45,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w162-turtle-p",
+   "elo": 707.1,
+   "wins": 34,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w413-tech_swarm-p",
+   "elo": 705.6,
+   "wins": 40,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w257-timing-p",
+   "elo": 705.5,
+   "wins": 44,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w174-tech_drone_wing-p",
+   "elo": 705.2,
+   "wins": 37,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w150-adaptive-p",
+   "elo": 704.3,
+   "wins": 42,
+   "losses": 31,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w116-adaptive-p",
+   "elo": 704.0,
+   "wins": 33,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w241-adaptive-p",
+   "elo": 702.8,
+   "wins": 41,
+   "losses": 37,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w313-adaptive-p",
+   "elo": 701.0,
+   "wins": 48,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w319-tech_drone_wing-p",
+   "elo": 699.2,
+   "wins": 41,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w054-masts-p",
+   "elo": 698.5,
+   "wins": 40,
+   "losses": 28,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w485-rush-p",
+   "elo": 696.2,
+   "wins": 43,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w278-tech_overclock-p",
+   "elo": 695.8,
+   "wins": 35,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w473-turtle-p",
+   "elo": 695.2,
+   "wins": 42,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w120-rush-p",
+   "elo": 695.0,
+   "wins": 48,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w008-wild-p",
+   "elo": 690.0,
+   "wins": 39,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w250-timing-p",
+   "elo": 689.1,
+   "wins": 42,
+   "losses": 39,
+   "draws": 2,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w170-masts-p",
+   "elo": 688.3,
+   "wins": 35,
+   "losses": 32,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w411-tech_overclock-p",
+   "elo": 687.6,
+   "wins": 43,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w318-tech_fortress-p",
+   "elo": 687.1,
+   "wins": 41,
+   "losses": 34,
+   "draws": 1,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w049-wild-p",
+   "elo": 686.8,
+   "wins": 45,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w058-timing-p",
+   "elo": 685.0,
+   "wins": 41,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w195-adaptive-p",
+   "elo": 684.7,
+   "wins": 41,
+   "losses": 29,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w458-rush-p",
+   "elo": 684.3,
+   "wins": 33,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w461-turtle-p",
+   "elo": 680.6,
+   "wins": 30,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w112-timing-p",
+   "elo": 679.7,
+   "wins": 48,
+   "losses": 36,
+   "draws": 1,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w297-timing-p",
+   "elo": 679.3,
+   "wins": 41,
+   "losses": 37,
+   "draws": 1,
+   "archetype": "timing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w222-masts-p",
+   "elo": 678.3,
+   "wins": 36,
+   "losses": 37,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w435-tech_drone_wing-p",
+   "elo": 676.2,
+   "wins": 44,
+   "losses": 36,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w365-tech_overclock-p",
+   "elo": 676.1,
+   "wins": 36,
+   "losses": 36,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w376-tech_overclock-p",
+   "elo": 672.3,
+   "wins": 38,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w488-rush-p",
+   "elo": 671.2,
+   "wins": 41,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w445-tech_overclock-p",
+   "elo": 669.4,
+   "wins": 40,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w417-tech_overclock-p",
+   "elo": 669.3,
+   "wins": 38,
+   "losses": 42,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w183-boom-p",
+   "elo": 668.2,
+   "wins": 41,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w280-tech_fortress-p",
+   "elo": 667.6,
+   "wins": 32,
+   "losses": 32,
+   "draws": 1,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w071-harass-p",
+   "elo": 664.9,
+   "wins": 39,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w062-boom-p",
+   "elo": 664.8,
+   "wins": 39,
+   "losses": 36,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w361-turtle-p",
+   "elo": 664.7,
+   "wins": 39,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w495-rush-p",
+   "elo": 664.5,
+   "wins": 37,
+   "losses": 31,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w472-turtle-p",
+   "elo": 658.0,
+   "wins": 31,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w294-timing-p",
+   "elo": 657.1,
+   "wins": 36,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w491-rush-p",
+   "elo": 656.7,
+   "wins": 38,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w215-masts-p",
+   "elo": 656.3,
+   "wins": 40,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w137-tech_fortress-p",
+   "elo": 655.2,
+   "wins": 32,
+   "losses": 37,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w288-harass-p",
+   "elo": 654.4,
+   "wins": 33,
+   "losses": 35,
+   "draws": 2,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w152-boom-p",
+   "elo": 654.1,
+   "wins": 31,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w350-turtle-p",
+   "elo": 654.1,
+   "wins": 35,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w400-tech_fortress-p",
+   "elo": 653.3,
+   "wins": 30,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w060-boom-p",
+   "elo": 652.9,
+   "wins": 35,
+   "losses": 34,
+   "draws": 1,
+   "archetype": "boom",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w325-tech_fortress-p",
+   "elo": 652.6,
+   "wins": 43,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w389-tech_overclock-p",
+   "elo": 649.7,
+   "wins": 32,
+   "losses": 42,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w499-rush-p",
+   "elo": 649.1,
+   "wins": 33,
+   "losses": 30,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w380-tech_swarm-p",
+   "elo": 648.2,
+   "wins": 43,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w293-timing-p",
+   "elo": 647.0,
+   "wins": 35,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w396-tech_swarm-p",
+   "elo": 646.3,
+   "wins": 38,
+   "losses": 36,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w132-timing-p",
+   "elo": 645.2,
+   "wins": 36,
+   "losses": 33,
+   "draws": 2,
+   "archetype": "timing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w204-boom-p",
+   "elo": 645.1,
+   "wins": 36,
+   "losses": 43,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w192-timing-p",
+   "elo": 642.4,
+   "wins": 35,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w392-tech_drone_wing-p",
+   "elo": 642.4,
+   "wins": 31,
+   "losses": 36,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w464-turtle-p",
+   "elo": 642.4,
+   "wins": 35,
+   "losses": 37,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w296-turtle-p",
+   "elo": 642.3,
+   "wins": 35,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w476-rush-p",
+   "elo": 641.6,
+   "wins": 30,
+   "losses": 32,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w022-wild-p",
+   "elo": 640.9,
+   "wins": 34,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w354-rush-p",
+   "elo": 640.8,
+   "wins": 33,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w139-adaptive-p",
+   "elo": 640.0,
+   "wins": 34,
+   "losses": 38,
+   "draws": 1,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w454-turtle-p",
+   "elo": 638.4,
+   "wins": 41,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w260-tech_fortress-p",
+   "elo": 637.2,
+   "wins": 33,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w426-tech_drone_wing-p",
+   "elo": 636.8,
+   "wins": 35,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w498-rush-p",
+   "elo": 636.1,
+   "wins": 30,
+   "losses": 36,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w370-tech_fortress-p",
+   "elo": 632.2,
+   "wins": 31,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w303-timing-p",
+   "elo": 632.0,
+   "wins": 36,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w270-tech_fortress-p",
+   "elo": 631.8,
+   "wins": 30,
+   "losses": 34,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w161-timing-p",
+   "elo": 630.4,
+   "wins": 38,
+   "losses": 44,
+   "draws": 1,
+   "archetype": "timing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w427-tech_fortress-p",
+   "elo": 630.4,
+   "wins": 38,
+   "losses": 43,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w398-turtle-p",
+   "elo": 630.3,
+   "wins": 33,
+   "losses": 35,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w018-wild-p",
+   "elo": 630.2,
+   "wins": 36,
+   "losses": 37,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w084-turtle-p",
+   "elo": 628.1,
+   "wins": 38,
+   "losses": 42,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w373-turtle-p",
+   "elo": 623.9,
+   "wins": 39,
+   "losses": 40,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w232-adaptive-p",
+   "elo": 623.4,
+   "wins": 42,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w438-turtle-p",
+   "elo": 623.2,
+   "wins": 34,
+   "losses": 43,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w261-boom-p",
+   "elo": 622.8,
+   "wins": 39,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w289-masts-p",
+   "elo": 622.1,
+   "wins": 37,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w217-boom-p",
+   "elo": 622.0,
+   "wins": 37,
+   "losses": 40,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w462-turtle-p",
+   "elo": 621.3,
+   "wins": 39,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w014-wild-p",
+   "elo": 619.2,
+   "wins": 32,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w163-rush-p",
+   "elo": 618.7,
+   "wins": 31,
+   "losses": 40,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w131-tech_swarm-p",
+   "elo": 618.1,
+   "wins": 34,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w492-rush-p",
+   "elo": 615.6,
+   "wins": 35,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w095-timing-p",
+   "elo": 615.2,
+   "wins": 34,
+   "losses": 42,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w053-harass-p",
+   "elo": 614.5,
+   "wins": 32,
+   "losses": 42,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w353-tech_fortress-p",
+   "elo": 613.6,
+   "wins": 42,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w231-timing-p",
+   "elo": 610.9,
+   "wins": 40,
+   "losses": 51,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w235-masts-p",
+   "elo": 610.7,
+   "wins": 36,
+   "losses": 40,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w315-adaptive-p",
+   "elo": 610.1,
+   "wins": 39,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w311-tech_drone_wing-p",
+   "elo": 609.8,
+   "wins": 32,
+   "losses": 33,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w347-tech_swarm-p",
+   "elo": 609.4,
+   "wins": 35,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w440-tech_fortress-p",
+   "elo": 609.2,
+   "wins": 36,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w477-rush-p",
+   "elo": 608.6,
+   "wins": 38,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w448-tech_drone_wing-p",
+   "elo": 607.0,
+   "wins": 27,
+   "losses": 29,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w401-turtle-p",
+   "elo": 606.8,
+   "wins": 33,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w456-tech_drone_wing-p",
+   "elo": 606.0,
+   "wins": 33,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w471-turtle-p",
+   "elo": 605.6,
+   "wins": 34,
+   "losses": 39,
+   "draws": 4,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w110-harass-p",
+   "elo": 605.5,
+   "wins": 33,
+   "losses": 43,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w378-turtle-p",
+   "elo": 603.3,
+   "wins": 41,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w238-harass-p",
+   "elo": 601.3,
+   "wins": 32,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w228-masts-p",
+   "elo": 601.1,
+   "wins": 30,
+   "losses": 44,
+   "draws": 2,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w410-tech_fortress-p",
+   "elo": 600.4,
+   "wins": 37,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w383-turtle-p",
+   "elo": 600.1,
+   "wins": 36,
+   "losses": 43,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w337-adaptive-p",
+   "elo": 599.3,
+   "wins": 32,
+   "losses": 37,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w186-boom-p",
+   "elo": 598.5,
+   "wins": 31,
+   "losses": 41,
+   "draws": 3,
+   "archetype": "boom",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w040-wild-p",
+   "elo": 595.7,
+   "wins": 34,
+   "losses": 42,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w342-adaptive-p",
+   "elo": 594.7,
+   "wins": 34,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w193-adaptive-p",
+   "elo": 593.9,
+   "wins": 31,
+   "losses": 40,
+   "draws": 1,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w292-adaptive-p",
+   "elo": 592.9,
+   "wins": 36,
+   "losses": 43,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w277-masts-p",
+   "elo": 592.2,
+   "wins": 31,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w433-turtle-p",
+   "elo": 591.5,
+   "wins": 36,
+   "losses": 45,
+   "draws": 1,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w169-harass-p",
+   "elo": 591.1,
+   "wins": 37,
+   "losses": 47,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w185-adaptive-p",
+   "elo": 588.3,
+   "wins": 27,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w459-turtle-p",
+   "elo": 587.8,
+   "wins": 32,
+   "losses": 56,
+   "draws": 1,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w468-turtle-p",
+   "elo": 587.8,
+   "wins": 29,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w493-rush-p",
+   "elo": 583.2,
+   "wins": 33,
+   "losses": 38,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w075-tech_drone_wing-p",
+   "elo": 583.1,
+   "wins": 33,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w298-timing-p",
+   "elo": 582.6,
+   "wins": 30,
+   "losses": 39,
+   "draws": 1,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w056-boom-p",
+   "elo": 582.1,
+   "wins": 34,
+   "losses": 51,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w428-tech_swarm-p",
+   "elo": 579.9,
+   "wins": 30,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w264-harass-p",
+   "elo": 578.6,
+   "wins": 32,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w460-turtle-p",
+   "elo": 578.3,
+   "wins": 30,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w455-tech_drone_wing-p",
+   "elo": 576.8,
+   "wins": 38,
+   "losses": 49,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w042-wild-p",
+   "elo": 576.4,
+   "wins": 31,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w336-tech_drone_wing-p",
+   "elo": 576.4,
+   "wins": 35,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w051-tech_swarm-p",
+   "elo": 575.6,
+   "wins": 32,
+   "losses": 43,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w432-tech_overclock-p",
+   "elo": 575.2,
+   "wins": 30,
+   "losses": 48,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w355-tech_drone_wing-p",
+   "elo": 575.0,
+   "wins": 32,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w033-wild-p",
+   "elo": 574.2,
+   "wins": 34,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w314-tech_fortress-p",
+   "elo": 573.6,
+   "wins": 34,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w199-timing-p",
+   "elo": 573.4,
+   "wins": 28,
+   "losses": 42,
+   "draws": 0,
+   "archetype": "timing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w386-turtle-p",
+   "elo": 573.4,
+   "wins": 30,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w414-tech_fortress-p",
+   "elo": 570.6,
+   "wins": 31,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w308-tech_swarm-p",
+   "elo": 567.7,
+   "wins": 33,
+   "losses": 53,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w068-masts-p",
+   "elo": 566.2,
+   "wins": 35,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w405-tech_overclock-p",
+   "elo": 564.2,
+   "wins": 29,
+   "losses": 36,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w268-turtle-p",
+   "elo": 560.8,
+   "wins": 26,
+   "losses": 42,
+   "draws": 1,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w463-turtle-p",
+   "elo": 560.2,
+   "wins": 30,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w206-turtle-p",
+   "elo": 560.1,
+   "wins": 29,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w469-turtle-p",
+   "elo": 558.8,
+   "wins": 33,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w212-tech_fortress-p",
+   "elo": 557.8,
+   "wins": 25,
+   "losses": 48,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w474-rush-p",
+   "elo": 557.5,
+   "wins": 27,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w323-adaptive-p",
+   "elo": 556.9,
+   "wins": 29,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w451-turtle-p",
+   "elo": 556.3,
+   "wins": 34,
+   "losses": 53,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w127-harass-p",
+   "elo": 556.2,
+   "wins": 27,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w061-masts-p",
+   "elo": 555.6,
+   "wins": 31,
+   "losses": 48,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w240-masts-p",
+   "elo": 555.6,
+   "wins": 34,
+   "losses": 46,
+   "draws": 1,
+   "archetype": "masts",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w387-tech_swarm-p",
+   "elo": 553.6,
+   "wins": 26,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w171-masts-p",
+   "elo": 551.7,
+   "wins": 29,
+   "losses": 51,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w395-tech_fortress-p",
+   "elo": 550.3,
+   "wins": 27,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w189-harass-p",
+   "elo": 549.3,
+   "wins": 31,
+   "losses": 48,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w465-turtle-p",
+   "elo": 548.6,
+   "wins": 32,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w329-adaptive-p",
+   "elo": 547.1,
+   "wins": 27,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w143-adaptive-p",
+   "elo": 547.0,
+   "wins": 23,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w038-wild-p",
+   "elo": 545.8,
+   "wins": 26,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w422-rush-p",
+   "elo": 545.7,
+   "wins": 31,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w475-rush-p",
+   "elo": 545.7,
+   "wins": 26,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w276-turtle-p",
+   "elo": 542.4,
+   "wins": 28,
+   "losses": 41,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w388-tech_swarm-p",
+   "elo": 542.0,
+   "wins": 25,
+   "losses": 47,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w113-masts-p",
+   "elo": 541.9,
+   "wins": 26,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w486-rush-p",
+   "elo": 540.2,
+   "wins": 24,
+   "losses": 39,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w431-tech_swarm-p",
+   "elo": 538.8,
+   "wins": 26,
+   "losses": 47,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w343-turtle-p",
+   "elo": 538.6,
+   "wins": 31,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w312-tech_swarm-p",
+   "elo": 538.0,
+   "wins": 29,
+   "losses": 45,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w227-tech_drone_wing-p",
+   "elo": 537.5,
+   "wins": 29,
+   "losses": 47,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w188-adaptive-p",
+   "elo": 537.4,
+   "wins": 27,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w105-masts-p",
+   "elo": 537.1,
+   "wins": 28,
+   "losses": 51,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w447-tech_drone_wing-p",
+   "elo": 536.6,
+   "wins": 27,
+   "losses": 40,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w243-turtle-p",
+   "elo": 533.9,
+   "wins": 25,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w305-tech_drone_wing-p",
+   "elo": 532.6,
+   "wins": 32,
+   "losses": 54,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w081-boom-p",
+   "elo": 532.5,
+   "wins": 27,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w415-rush-p",
+   "elo": 532.2,
+   "wins": 28,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w479-rush-p",
+   "elo": 531.6,
+   "wins": 25,
+   "losses": 47,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w385-tech_drone_wing-p",
+   "elo": 531.5,
+   "wins": 25,
+   "losses": 44,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w224-harass-p",
+   "elo": 531.4,
+   "wins": 29,
+   "losses": 42,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w281-harass-p",
+   "elo": 530.9,
+   "wins": 25,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w457-turtle-p",
+   "elo": 530.8,
+   "wins": 28,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w453-turtle-p",
+   "elo": 530.4,
+   "wins": 29,
+   "losses": 50,
+   "draws": 2,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w366-tech_fortress-p",
+   "elo": 526.9,
+   "wins": 27,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w351-tech_swarm-p",
+   "elo": 526.6,
+   "wins": 25,
+   "losses": 46,
+   "draws": 1,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w024-wild-p",
+   "elo": 524.9,
+   "wins": 26,
+   "losses": 50,
+   "draws": 1,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w066-adaptive-p",
+   "elo": 521.4,
+   "wins": 22,
+   "losses": 43,
+   "draws": 2,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w359-tech_drone_wing-p",
+   "elo": 520.1,
+   "wins": 27,
+   "losses": 58,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w064-harass-p",
+   "elo": 519.0,
+   "wins": 26,
+   "losses": 47,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w149-harass-p",
+   "elo": 517.2,
+   "wins": 23,
+   "losses": 41,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w190-tech_overclock-p",
+   "elo": 516.7,
+   "wins": 27,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w187-tech_drone_wing-p",
+   "elo": 516.6,
+   "wins": 24,
+   "losses": 47,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w168-tech_overclock-p",
+   "elo": 516.3,
+   "wins": 27,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w079-adaptive-p",
+   "elo": 516.1,
+   "wins": 25,
+   "losses": 48,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w340-turtle-p",
+   "elo": 513.7,
+   "wins": 24,
+   "losses": 54,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w316-tech_swarm-p",
+   "elo": 513.3,
+   "wins": 29,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w322-adaptive-p",
+   "elo": 512.7,
+   "wins": 27,
+   "losses": 48,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w265-timing-p",
+   "elo": 511.6,
+   "wins": 22,
+   "losses": 54,
+   "draws": 4,
+   "archetype": "timing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w086-harass-p",
+   "elo": 511.5,
+   "wins": 31,
+   "losses": 44,
+   "draws": 2,
+   "archetype": "harass",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w406-turtle-p",
+   "elo": 510.2,
+   "wins": 25,
+   "losses": 48,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w369-tech_drone_wing-p",
+   "elo": 509.8,
+   "wins": 22,
+   "losses": 45,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w425-tech_swarm-p",
+   "elo": 508.8,
+   "wins": 22,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w266-adaptive-p",
+   "elo": 507.5,
+   "wins": 23,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w122-tech_swarm-p",
+   "elo": 505.8,
+   "wins": 24,
+   "losses": 53,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w118-masts-p",
+   "elo": 504.9,
+   "wins": 27,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w099-turtle-p",
+   "elo": 504.8,
+   "wins": 29,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w096-masts-p",
+   "elo": 504.6,
+   "wins": 24,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w330-rush-p",
+   "elo": 502.9,
+   "wins": 28,
+   "losses": 55,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w381-tech_drone_wing-p",
+   "elo": 501.5,
+   "wins": 25,
+   "losses": 49,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w252-tech_drone_wing-p",
+   "elo": 500.1,
+   "wins": 26,
+   "losses": 54,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w302-harass-p",
+   "elo": 499.5,
+   "wins": 21,
+   "losses": 44,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w157-harass-p",
+   "elo": 498.1,
+   "wins": 27,
+   "losses": 56,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w047-wild-p",
+   "elo": 497.0,
+   "wins": 28,
+   "losses": 57,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w399-tech_overclock-p",
+   "elo": 496.3,
+   "wins": 24,
+   "losses": 52,
+   "draws": 1,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w444-tech_drone_wing-p",
+   "elo": 493.3,
+   "wins": 25,
+   "losses": 53,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w191-boom-p",
+   "elo": 492.9,
+   "wins": 22,
+   "losses": 42,
+   "draws": 2,
+   "archetype": "boom",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w032-turtle-p",
+   "elo": 492.3,
+   "wins": 24,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w256-adaptive-p",
+   "elo": 487.3,
+   "wins": 24,
+   "losses": 54,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w484-rush-p",
+   "elo": 482.9,
+   "wins": 27,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w324-adaptive-p",
+   "elo": 482.4,
+   "wins": 23,
+   "losses": 46,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w394-tech_drone_wing-p",
+   "elo": 481.3,
+   "wins": 22,
+   "losses": 51,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w327-tech_fortress-p",
+   "elo": 480.6,
+   "wins": 22,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "tech_fortress",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w487-rush-p",
+   "elo": 478.0,
+   "wins": 21,
+   "losses": 47,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w443-tech_drone_wing-p",
+   "elo": 475.9,
+   "wins": 19,
+   "losses": 54,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w341-tech_drone_wing-p",
+   "elo": 475.6,
+   "wins": 19,
+   "losses": 48,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w126-harass-p",
+   "elo": 473.8,
+   "wins": 22,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w015-wild-p",
+   "elo": 473.5,
+   "wins": 20,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w249-masts-p",
+   "elo": 472.2,
+   "wins": 23,
+   "losses": 53,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w201-masts-p",
+   "elo": 471.4,
+   "wins": 24,
+   "losses": 61,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w004-wild-p",
+   "elo": 470.0,
+   "wins": 20,
+   "losses": 57,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w229-harass-p",
+   "elo": 470.0,
+   "wins": 23,
+   "losses": 51,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w416-turtle-p",
+   "elo": 467.5,
+   "wins": 20,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w352-adaptive-p",
+   "elo": 465.9,
+   "wins": 18,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w304-harass-p",
+   "elo": 465.2,
+   "wins": 18,
+   "losses": 54,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w176-harass-p",
+   "elo": 464.0,
+   "wins": 21,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w244-tech_drone_wing-p",
+   "elo": 455.9,
+   "wins": 26,
+   "losses": 61,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w332-tech_swarm-p",
+   "elo": 454.3,
+   "wins": 21,
+   "losses": 51,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w282-adaptive-p",
+   "elo": 452.3,
+   "wins": 21,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w121-adaptive-p",
+   "elo": 451.0,
+   "wins": 26,
+   "losses": 63,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w275-rush-p",
+   "elo": 450.5,
+   "wins": 22,
+   "losses": 49,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w418-tech_drone_wing-p",
+   "elo": 448.0,
+   "wins": 20,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w274-masts-p",
+   "elo": 442.7,
+   "wins": 21,
+   "losses": 51,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w306-tech_swarm-p",
+   "elo": 439.0,
+   "wins": 20,
+   "losses": 54,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w072-harass-p",
+   "elo": 437.7,
+   "wins": 20,
+   "losses": 56,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w483-rush-p",
+   "elo": 436.0,
+   "wins": 16,
+   "losses": 50,
+   "draws": 0,
+   "archetype": "rush",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w009-wild-p",
+   "elo": 434.7,
+   "wins": 20,
+   "losses": 57,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w098-tech_drone_wing-p",
+   "elo": 431.2,
+   "wins": 19,
+   "losses": 52,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w019-wild-p",
+   "elo": 421.9,
+   "wins": 20,
+   "losses": 49,
+   "draws": 1,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w214-masts-p",
+   "elo": 420.7,
+   "wins": 16,
+   "losses": 58,
+   "draws": 1,
+   "archetype": "masts",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w165-harass-p",
+   "elo": 418.2,
+   "wins": 18,
+   "losses": 54,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w052-turtle-p",
+   "elo": 414.1,
+   "wins": 25,
+   "losses": 62,
+   "draws": 0,
+   "archetype": "turtle",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w178-masts-p",
+   "elo": 412.5,
+   "wins": 13,
+   "losses": 51,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w333-adaptive-p",
+   "elo": 412.5,
+   "wins": 19,
+   "losses": 57,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w050-wild-p",
+   "elo": 411.0,
+   "wins": 21,
+   "losses": 64,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w020-wild-p",
+   "elo": 409.4,
+   "wins": 15,
+   "losses": 52,
+   "draws": 1,
+   "archetype": "wild",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w041-tech_drone_wing-p",
+   "elo": 408.9,
+   "wins": 20,
+   "losses": 67,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w412-tech_swarm-p",
+   "elo": 405.5,
+   "wins": 20,
+   "losses": 57,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w300-harass-p",
+   "elo": 404.9,
+   "wins": 19,
+   "losses": 58,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w307-tech_swarm-p",
+   "elo": 404.5,
+   "wins": 21,
+   "losses": 63,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w082-harass-p",
+   "elo": 402.5,
+   "wins": 18,
+   "losses": 57,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w031-wild-p",
+   "elo": 398.1,
+   "wins": 19,
+   "losses": 56,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w248-boom-p",
+   "elo": 390.4,
+   "wins": 19,
+   "losses": 61,
+   "draws": 0,
+   "archetype": "boom",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w115-tech_overclock-p",
+   "elo": 390.1,
+   "wins": 15,
+   "losses": 53,
+   "draws": 0,
+   "archetype": "tech_overclock",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w003-wild-p",
+   "elo": 387.8,
+   "wins": 17,
+   "losses": 60,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w338-adaptive-p",
+   "elo": 387.3,
+   "wins": 19,
+   "losses": 63,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w002-wild-p",
+   "elo": 386.7,
+   "wins": 17,
+   "losses": 60,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w372-tech_drone_wing-p",
+   "elo": 380.5,
+   "wins": 13,
+   "losses": 57,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w129-masts-p",
+   "elo": 379.4,
+   "wins": 18,
+   "losses": 57,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w012-wild-p",
+   "elo": 377.7,
+   "wins": 15,
+   "losses": 62,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w094-harass-p",
+   "elo": 373.1,
+   "wins": 16,
+   "losses": 63,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w141-masts-p",
+   "elo": 373.1,
+   "wins": 19,
+   "losses": 65,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w029-wild-p",
+   "elo": 366.3,
+   "wins": 13,
+   "losses": 53,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w048-wild-p",
+   "elo": 365.2,
+   "wins": 15,
+   "losses": 57,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w226-masts-p",
+   "elo": 362.3,
+   "wins": 16,
+   "losses": 59,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w106-harass-p",
+   "elo": 358.4,
+   "wins": 19,
+   "losses": 58,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w057-tech_swarm-p",
+   "elo": 356.6,
+   "wins": 16,
+   "losses": 59,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w404-tech_drone_wing-p",
+   "elo": 352.4,
+   "wins": 14,
+   "losses": 60,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w216-harass-p",
+   "elo": 345.6,
+   "wins": 16,
+   "losses": 63,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w044-wild-p",
+   "elo": 344.7,
+   "wins": 13,
+   "losses": 53,
+   "draws": 1,
+   "archetype": "wild",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w133-tech_drone_wing-p",
+   "elo": 342.0,
+   "wins": 16,
+   "losses": 66,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w166-harass-p",
+   "elo": 340.9,
+   "wins": 13,
+   "losses": 55,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w181-tech_swarm-p",
+   "elo": 340.3,
+   "wins": 15,
+   "losses": 69,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w429-tech_drone_wing-p",
+   "elo": 325.5,
+   "wins": 14,
+   "losses": 63,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w421-tech_swarm-p",
+   "elo": 324.0,
+   "wins": 13,
+   "losses": 56,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w093-harass-p",
+   "elo": 322.5,
+   "wins": 12,
+   "losses": 58,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w320-tech_drone_wing-p",
+   "elo": 318.5,
+   "wins": 13,
+   "losses": 59,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w218-tech_swarm-p",
+   "elo": 295.5,
+   "wins": 11,
+   "losses": 57,
+   "draws": 1,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w408-tech_swarm-p",
+   "elo": 285.6,
+   "wins": 13,
+   "losses": 62,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w334-tech_swarm-p",
+   "elo": 284.8,
+   "wins": 14,
+   "losses": 60,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w043-wild-p",
+   "elo": 280.3,
+   "wins": 11,
+   "losses": 71,
+   "draws": 1,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w251-tech_swarm-p",
+   "elo": 276.8,
+   "wins": 11,
+   "losses": 60,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w210-masts-p",
+   "elo": 276.2,
+   "wins": 11,
+   "losses": 71,
+   "draws": 1,
+   "archetype": "masts",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w156-masts-p",
+   "elo": 273.5,
+   "wins": 12,
+   "losses": 67,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w085-masts-p",
+   "elo": 263.8,
+   "wins": 10,
+   "losses": 67,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w349-tech_drone_wing-p",
+   "elo": 262.3,
+   "wins": 9,
+   "losses": 61,
+   "draws": 0,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w197-tech_swarm-p",
+   "elo": 254.9,
+   "wins": 8,
+   "losses": 62,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w269-adaptive-p",
+   "elo": 247.8,
+   "wins": 11,
+   "losses": 64,
+   "draws": 0,
+   "archetype": "adaptive",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w104-harass-p",
+   "elo": 241.2,
+   "wins": 11,
+   "losses": 68,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w013-wild-p",
+   "elo": 240.0,
+   "wins": 8,
+   "losses": 63,
+   "draws": 1,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w335-tech_swarm-p",
+   "elo": 233.1,
+   "wins": 8,
+   "losses": 68,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w255-harass-p",
+   "elo": 219.1,
+   "wins": 8,
+   "losses": 65,
+   "draws": 1,
+   "archetype": "harass",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w272-tech_swarm-p",
+   "elo": 210.3,
+   "wins": 8,
+   "losses": 69,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w025-wild-p",
+   "elo": 204.6,
+   "wins": 6,
+   "losses": 58,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w283-harass-p",
+   "elo": 198.1,
+   "wins": 6,
+   "losses": 67,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w107-masts-p",
+   "elo": 197.0,
+   "wins": 5,
+   "losses": 63,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w362-tech_drone_wing-p",
+   "elo": 188.8,
+   "wins": 5,
+   "losses": 67,
+   "draws": 1,
+   "archetype": "tech_drone_wing",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w010-wild-p",
+   "elo": 183.7,
+   "wins": 6,
+   "losses": 70,
+   "draws": 2,
+   "archetype": "wild",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w026-wild-p",
+   "elo": 156.8,
+   "wins": 5,
+   "losses": 64,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w177-masts-p",
+   "elo": 139.1,
+   "wins": 6,
+   "losses": 67,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w045-wild-p",
+   "elo": 132.9,
+   "wins": 8,
+   "losses": 87,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 150
+  },
+  {
+   "variant": "w125-tech_swarm-p",
+   "elo": 126.2,
+   "wins": 7,
+   "losses": 74,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w034-wild-p",
+   "elo": 123.7,
+   "wins": 6,
+   "losses": 73,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w130-masts-p",
+   "elo": 123.5,
+   "wins": 6,
+   "losses": 71,
+   "draws": 0,
+   "archetype": "masts",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w030-wild-p",
+   "elo": 122.4,
+   "wins": 6,
+   "losses": 69,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w023-wild-p",
+   "elo": 47.6,
+   "wins": 4,
+   "losses": 77,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 80
+  },
+  {
+   "variant": "w077-harass-p",
+   "elo": 28.8,
+   "wins": 2,
+   "losses": 64,
+   "draws": 0,
+   "archetype": "harass",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w016-wild-p",
+   "elo": 20.8,
+   "wins": 4,
+   "losses": 70,
+   "draws": 0,
+   "archetype": "wild",
+   "paced": true,
+   "every": 60
+  },
+  {
+   "variant": "w209-tech_swarm-p",
+   "elo": -9.7,
+   "wins": 3,
+   "losses": 83,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 100
+  },
+  {
+   "variant": "w211-tech_swarm-p",
+   "elo": -35.2,
+   "wins": 2,
+   "losses": 74,
+   "draws": 0,
+   "archetype": "tech_swarm",
+   "paced": true,
+   "every": 120
+  },
+  {
+   "variant": "w007-wild-p",
+   "elo": -41.2,
+   "wins": 1,
+   "losses": 77,
+   "draws": 1,
+   "archetype": "wild",
+   "paced": true,
+   "every": 120
+  }
+ ]
+}

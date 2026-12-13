@@ -1,0 +1,6 @@
+== sft_v2d_cmed/train.jsonl
+{'rows_checked': 21, 'prompt_identical': True, 'full_identical': True} diffs 0
+== sft_v2d_cmed/val.jsonl
+{'rows_checked': 21, 'prompt_identical': True, 'full_identical': True} diffs 0
+== sft_v2d_c1000/train.jsonl
+{'rows_checked': 21, 'prompt_identical': True, 'full_identical': True} diffs 0

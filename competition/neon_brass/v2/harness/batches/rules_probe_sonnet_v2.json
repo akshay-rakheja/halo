@@ -1,0 +1,69 @@
+{
+ "batch_id": "rules_probe_sonnet_v2",
+ "_doc": "PAID (~$3.5-4): rules-only probe rerun after the flat-call parser fix and full worker ids (9cfe1c8). Sonnet 5.5 via OpenRouter, prompt=rules (no strategy, no advisor), vs scripted normal and hard, seeds 4000-4001, both faction orders, 8 games. Puts a strong rules-only LLM on the league leaderboard.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 4000,
+  "count": 2
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "endpoint_concurrency": {
+  "https://openrouter.ai/api/v1": 4
+ },
+ "timeout_s": 5400,
+ "pairings": [
+  {
+   "name": "sonnet_rules_vs_normal",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "anthropic/claude-sonnet-5.5",
+    "max_tokens": 16000,
+    "max_think_ms": 30000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "sonnet_rules_vs_hard",
+   "p0": {
+    "type": "remote_api",
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "anthropic/claude-sonnet-5.5",
+    "max_tokens": 16000,
+    "max_think_ms": 30000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard"
+   }
+  }
+ ]
+}

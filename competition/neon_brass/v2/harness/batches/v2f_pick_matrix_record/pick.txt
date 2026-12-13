@@ -1,0 +1,9 @@
+cand     agree  valid  parse  games ok wins     ret  gate1 gate2
+c540    0.2130  0.986  0.999     20/20    0   0.770   True  True
+f180    0.2293  0.979  1.000       -/-    -     nan   True  None
+f360    0.2841  0.984  1.000     20/20    0   0.697   True  True
+f540    0.2757  0.989  1.000       -/-    -     nan   True  None
+f720    0.2785  0.988  1.000       -/-    -     nan   True  None
+f735    0.2650  0.985  1.000       -/-    -     nan   True  None
+games missing for some gate-1 candidates; pick not final
+pick: f360

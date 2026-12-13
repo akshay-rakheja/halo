@@ -1,0 +1,89 @@
+{
+  "ruleset": "v2",
+  "model": "google/gemma-4-E2B-it",
+  "backend": "hf",
+  "advisor": true,
+  "items": 300,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "agreement": 0.0645,
+  "mean": {
+    "agreement": 0.0645,
+    "valid_call_rate": 0.6474,
+    "clean_rate": 0.2467,
+    "parse_rate": 0.7544,
+    "plan_rate": 0.95
+  },
+  "std": {
+    "agreement": 0.004,
+    "valid_call_rate": 0.0121,
+    "clean_rate": 0.0223,
+    "parse_rate": 0.0193,
+    "plan_rate": 0.0
+  },
+  "per_seed": {
+    "0": {
+      "items": 300,
+      "agreement": 0.0701,
+      "valid_call_rate": 0.6641,
+      "clean_rate": 0.2233,
+      "parse_rate": 0.7333,
+      "plan_rate": 0.95,
+      "errors": {
+        "unknown_node": 176,
+        "unparsable": 16,
+        "unknown_unit": 12,
+        "site_busy": 6,
+        "bad_spot": 6,
+        "cannot_train_here": 3,
+        "not_ready": 2,
+        "missing": 1
+      },
+      "seconds": 291.8
+    },
+    "1": {
+      "items": 300,
+      "agreement": 0.0613,
+      "valid_call_rate": 0.636,
+      "clean_rate": 0.24,
+      "parse_rate": 0.75,
+      "plan_rate": 0.95,
+      "errors": {
+        "unknown_node": 199,
+        "unparsable": 28,
+        "unknown_unit": 15,
+        "site_busy": 8,
+        "bad_spot": 7,
+        "busy": 3,
+        "cannot_train_here": 2,
+        "missing": 1,
+        "doctrine_taken": 1,
+        "not_ready": 1
+      },
+      "seconds": 317.9
+    },
+    "2": {
+      "items": 300,
+      "agreement": 0.062,
+      "valid_call_rate": 0.6421,
+      "clean_rate": 0.2767,
+      "parse_rate": 0.78,
+      "plan_rate": 0.95,
+      "errors": {
+        "unknown_node": 183,
+        "unparsable": 34,
+        "unknown_unit": 17,
+        "site_busy": 9,
+        "bad_spot": 6,
+        "cannot_train_here": 1,
+        "busy": 1,
+        "missing": 1,
+        "not_ready": 1
+      },
+      "seconds": 310.9
+    }
+  }
+}

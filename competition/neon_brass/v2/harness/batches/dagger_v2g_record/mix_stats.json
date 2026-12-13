@@ -1,0 +1,38 @@
+{
+ "hard_rows_in": 33539,
+ "hard_train_cut": 14558,
+ "hard_train_cut_from_dt": 183,
+ "hard_train_wait_only_dropped": 1149,
+ "hard_val_unused": 4045,
+ "hard_val_wait_only_dropped": 387,
+ "val_dropped_prompt_in_train": 2,
+ "train": 19500,
+ "val": 598,
+ "hard_train": 13000,
+ "hard_val": 400,
+ "replay_train": 6500,
+ "replay_val": 200,
+ "val_seeds": [
+  941006,
+  941011
+ ],
+ "hard_train_wait_only": 1918,
+ "hard_val_wait_only": 72,
+ "train_wait_only": 2881,
+ "system_sha256": "c2e832beb180cfa4cc668cd35a9a64ccb910e33600593f4ba2cd119a9cbb001d",
+ "tools_sha256": "dc641c28cdfa3f4332b81be0e6bba4e950a951b84b4f3d11b6d3a22612171200",
+ "args": {
+  "hard": "traces/dagger_v2g_rows/clean_eval_dev/rows.jsonl",
+  "replay": "traces/hardbot_v2f_rows/sft_v2f",
+  "out_dir": "traces/dagger_v2g_rows/sft_v2g",
+  "replay_ratio": 0.5,
+  "val_seeds": 2,
+  "max_hard_val": 400,
+  "replay_val": 200,
+  "wait_share": 0.15,
+  "seed": 0,
+  "primary_tag": "dagger_v2g",
+  "replay_tag": "v2f_replay",
+  "max_hard_train": 13000
+ }
+}

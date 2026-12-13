@@ -1,0 +1,185 @@
+{
+ "_doc": "harness/v1_lock.py record; final state per v1 match",
+ "matches": {
+  "hard-hard-hs-11": {
+   "hash": "00000000535863be",
+   "ticks": 7404,
+   "winner": 1
+  },
+  "hard-hard-hs-23": {
+   "hash": "00000000843e9ce4",
+   "ticks": 10290,
+   "winner": 0
+  },
+  "hard-hard-hs-47": {
+   "hash": "00000000d4ff3b2b",
+   "ticks": 9500,
+   "winner": 0
+  },
+  "hard-hard-sh-11": {
+   "hash": "000000002cde999f",
+   "ticks": 7404,
+   "winner": 0
+  },
+  "hard-hard-sh-23": {
+   "hash": "00000000a64e08a1",
+   "ticks": 10375,
+   "winner": 1
+  },
+  "hard-hard-sh-47": {
+   "hash": "0000000028ffc217",
+   "ticks": 9500,
+   "winner": 1
+  },
+  "hard-normal-hs-11": {
+   "hash": "0000000045e325c7",
+   "ticks": 7370,
+   "winner": 0
+  },
+  "hard-normal-hs-23": {
+   "hash": "00000000eb3910f4",
+   "ticks": 7700,
+   "winner": 0
+  },
+  "hard-normal-hs-47": {
+   "hash": "000000002c6fd764",
+   "ticks": 6000,
+   "winner": 0
+  },
+  "hard-normal-sh-11": {
+   "hash": "0000000025aed9e4",
+   "ticks": 8089,
+   "winner": 0
+  },
+  "hard-normal-sh-23": {
+   "hash": "0000000037b95640",
+   "ticks": 8800,
+   "winner": 0
+  },
+  "hard-normal-sh-47": {
+   "hash": "0000000017b6deeb",
+   "ticks": 9592,
+   "winner": 0
+  },
+  "normal-easy-hs-11": {
+   "hash": "00000000d4f0fb99",
+   "ticks": 8791,
+   "winner": 0
+  },
+  "normal-easy-hs-23": {
+   "hash": "00000000c6d0a94c",
+   "ticks": 7502,
+   "winner": 0
+  },
+  "normal-easy-hs-47": {
+   "hash": "000000005398df72",
+   "ticks": 7640,
+   "winner": 0
+  },
+  "normal-easy-sh-11": {
+   "hash": "00000000c6060874",
+   "ticks": 6660,
+   "winner": 0
+  },
+  "normal-easy-sh-23": {
+   "hash": "00000000508b572e",
+   "ticks": 6843,
+   "winner": 0
+  },
+  "normal-easy-sh-47": {
+   "hash": "00000000a4ee3624",
+   "ticks": 7187,
+   "winner": 0
+  },
+  "normal-normal-hs-11": {
+   "hash": "000000001e9c8be4",
+   "ticks": 13756,
+   "winner": 0
+  },
+  "normal-normal-hs-23": {
+   "hash": "0000000088ab91bb",
+   "ticks": 9238,
+   "winner": 1
+  },
+  "normal-normal-hs-47": {
+   "hash": "000000008af30327",
+   "ticks": 9700,
+   "winner": 0
+  },
+  "normal-normal-sh-11": {
+   "hash": "000000003fbef3b3",
+   "ticks": 13727,
+   "winner": 1
+  },
+  "normal-normal-sh-23": {
+   "hash": "0000000059a49010",
+   "ticks": 9529,
+   "winner": 0
+  },
+  "normal-normal-sh-47": {
+   "hash": "000000007305d5cd",
+   "ticks": 9890,
+   "winner": 1
+  },
+  "z000-boom-p-normal-hs-23": {
+   "hash": "0000000093d89e75",
+   "ticks": 9707,
+   "winner": 1
+  },
+  "z000-boom-p-normal-sh-23": {
+   "hash": "00000000059307f9",
+   "ticks": 20300,
+   "winner": 0
+  },
+  "z001-allin-p-normal-hs-47": {
+   "hash": "000000006de59cb1",
+   "ticks": 7096,
+   "winner": 1
+  },
+  "z001-allin-p-normal-sh-47": {
+   "hash": "00000000079af3fc",
+   "ticks": 7000,
+   "winner": 1
+  },
+  "z003-turtle-p-normal-hs-11": {
+   "hash": "000000006af7fbd3",
+   "ticks": 9487,
+   "winner": 1
+  },
+  "z003-turtle-p-normal-sh-11": {
+   "hash": "000000003a3dc34d",
+   "ticks": 11106,
+   "winner": 1
+  },
+  "z005-tank-p-normal-hs-47": {
+   "hash": "0000000003e171ef",
+   "ticks": 11080,
+   "winner": 1
+  },
+  "z005-tank-p-normal-sh-47": {
+   "hash": "00000000b4b04e4c",
+   "ticks": 8834,
+   "winner": 0
+  },
+  "z006-rush-p-normal-hs-11": {
+   "hash": "00000000f25eda80",
+   "ticks": 3800,
+   "winner": 0
+  },
+  "z006-rush-p-normal-sh-11": {
+   "hash": "00000000a571b17a",
+   "ticks": 7500,
+   "winner": 1
+  },
+  "z031-raider-p-normal-hs-23": {
+   "hash": "000000008a9a7343",
+   "ticks": 6290,
+   "winner": 1
+  },
+  "z031-raider-p-normal-sh-23": {
+   "hash": "00000000976ba14c",
+   "ticks": 8190,
+   "winner": 1
+  }
+ }
+}

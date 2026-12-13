@@ -1,0 +1,4401 @@
+{
+ "batch_id": "cloud_det_v2",
+ "base_config": {
+  "ruleset": "v2",
+  "max_ticks": 36000,
+  "time_mode": "fast",
+  "trace_lean": true
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "timeout_s": 900,
+ "_doc": "Cross-platform determinism probe for the HF Jobs cloud runner (harness/cloud/): 30 pairings copied verbatim from league_v2r_g1 (8 league games per map, 3 omniscient and 3 adaptive VOI games; mixed archetypes; most games have a record_prompt seat). Played on the Mac and on an HF Jobs Linux x86_64 CPU; harness/cloud/hf_batch.py compare checks winner, ticks, final hash, decision stream and prompts.",
+ "pairings": [
+  {
+   "name": "g00059",
+   "v": [
+    "v005-tech_drone_wing-p",
+    "v057-timing-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v005-tech_drone_wing-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.22,
+     "all_in": true,
+     "attack_after": 5618,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 4,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 2
+     },
+     "counter": 0.69,
+     "counter_attack": false,
+     "defend_radius": 17.54,
+     "depot_slack": 4,
+     "doctrine_at": 2559,
+     "expand_at": 7200,
+     "expand_sat": 0.6,
+     "factory_at": 3587,
+     "first_wave": 14,
+     "focus_fire": true,
+     "focus_hq": false,
+     "harass": 6,
+     "harass_at": 4681,
+     "hijack": true,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 2342,
+     "mast_at": 4781,
+     "mast_squad": 4,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 146,
+     "rescout": 3673,
+     "retreat_frac": 0.2,
+     "safe_expand": true,
+     "scout_at": 900,
+     "sensors": 0,
+     "stage_fwd": 5.35,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 5926,
+     "turrets": 2,
+     "upgrades": [
+      "weapons"
+     ],
+     "value_compare": false,
+     "wave_growth": 1,
+     "workers": 22,
+     "workers_per_node": 1.71,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v057-timing-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.65,
+     "all_in": false,
+     "attack_after": 6335,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 1,
+      "infantry": 1,
+      "siege": 1,
+      "tank": 2
+     },
+     "counter": 0.47,
+     "counter_attack": true,
+     "defend_radius": 15.67,
+     "depot_slack": 3,
+     "doctrine_at": 3633,
+     "expand_at": 7200,
+     "expand_sat": 0.63,
+     "factory_at": 1830,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 3,
+     "harass_at": 2162,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": false,
+     "lab_at": 2256,
+     "mast_at": 4819,
+     "mast_squad": 0,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": false,
+     "reissue": 174,
+     "rescout": 5880,
+     "retreat_frac": 0.3,
+     "safe_expand": true,
+     "scout_at": 3600,
+     "sensors": 2,
+     "stage_fwd": 6.04,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 6134,
+     "turrets": 1,
+     "upgrades": [
+      "armor",
+      "weapons"
+     ],
+     "value_compare": false,
+     "wave_growth": 4,
+     "workers": 19,
+     "workers_per_node": 2.05,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    40059
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "district_two"
+   }
+  },
+  {
+   "name": "g00153",
+   "v": [
+    "v106-turtle",
+    "v004-rush-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v106-turtle",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.58,
+     "all_in": false,
+     "attack_after": 10960,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 0,
+      "infantry": 2,
+      "siege": 4,
+      "tank": 3
+     },
+     "counter": 0.03,
+     "counter_attack": true,
+     "defend_radius": 21.65,
+     "depot_slack": 4,
+     "doctrine_at": 3290,
+     "expand_at": 9000,
+     "expand_sat": 0.76,
+     "factory_at": 4043,
+     "first_wave": 24,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 2086,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": false,
+     "lab_at": 3323,
+     "mast_at": 3881,
+     "mast_squad": 0,
+     "max_barracks": 3,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 2,
+     "regroup": true,
+     "reissue": 95,
+     "rescout": 3196,
+     "retreat_frac": 0.26,
+     "safe_expand": true,
+     "scout_at": 3600,
+     "sensors": 1,
+     "stage_fwd": 3.61,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 2772,
+     "turrets": 4,
+     "upgrades": [
+      "armor",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 4,
+     "workers": 25,
+     "workers_per_node": 1.87,
+     "every": 40
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v004-rush-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.17,
+     "all_in": true,
+     "attack_after": 2297,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 0,
+      "infantry": 3,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.72,
+     "counter_attack": true,
+     "defend_radius": 10.24,
+     "depot_slack": 2,
+     "doctrine_at": 4315,
+     "expand_at": -1,
+     "expand_sat": 0.67,
+     "factory_at": -1,
+     "first_wave": 5,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 0,
+     "harass_at": 2292,
+     "hijack": false,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 4732,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 2,
+     "regroup": true,
+     "reissue": 74,
+     "rescout": 2822,
+     "retreat_frac": 0.19,
+     "safe_expand": true,
+     "scout_at": 3600,
+     "sensors": 0,
+     "stage_fwd": 8.12,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "economy",
+     "turret_at": 2752,
+     "turrets": 0,
+     "upgrades": [],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 12,
+     "workers_per_node": 1.92,
+     "every": 60
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    40153
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "g00230",
+   "v": [
+    "v089-tech_drone_wing",
+    "v015-masts-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v089-tech_drone_wing",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.26,
+     "all_in": false,
+     "attack_after": 4328,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 4,
+      "infantry": 3,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.74,
+     "counter_attack": true,
+     "defend_radius": 12.31,
+     "depot_slack": 5,
+     "doctrine_at": 2992,
+     "expand_at": 3000,
+     "expand_sat": 0.75,
+     "factory_at": 4510,
+     "first_wave": 15,
+     "focus_fire": false,
+     "focus_hq": false,
+     "harass": 5,
+     "harass_at": 3877,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": false,
+     "lab_at": 2326,
+     "mast_at": 4220,
+     "mast_squad": 2,
+     "max_barracks": 3,
+     "max_bases": 1,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 95,
+     "rescout": 4416,
+     "retreat_frac": 0.4,
+     "safe_expand": false,
+     "scout_at": 1200,
+     "sensors": 1,
+     "stage_fwd": 8.94,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": false,
+     "target": "economy",
+     "turret_at": 6486,
+     "turrets": 1,
+     "upgrades": [
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 4,
+     "workers": 22,
+     "workers_per_node": 1.67,
+     "every": 20
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v015-masts-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.24,
+     "all_in": false,
+     "attack_after": 10399,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 0,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.11,
+     "counter_attack": false,
+     "defend_radius": 13.37,
+     "depot_slack": 6,
+     "doctrine_at": 4230,
+     "expand_at": 6000,
+     "expand_sat": 0.82,
+     "factory_at": 5336,
+     "first_wave": 12,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 3240,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": true,
+     "lab_at": 7200,
+     "mast_at": 2061,
+     "mast_squad": 8,
+     "max_barracks": 1,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 144,
+     "rescout": 3882,
+     "retreat_frac": 0.24,
+     "safe_expand": true,
+     "scout_at": 1200,
+     "sensors": 3,
+     "stage_fwd": 8.89,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": true,
+     "target": "hq",
+     "turret_at": 6946,
+     "turrets": 1,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 4,
+     "workers": 19,
+     "workers_per_node": 1.93,
+     "every": 60
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    40230
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "district_two"
+   }
+  },
+  {
+   "name": "g00234",
+   "v": [
+    "v058-turtle-p",
+    "v020-tech_swarm-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v058-turtle-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.55,
+     "all_in": false,
+     "attack_after": 13159,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 0,
+      "infantry": 2,
+      "siege": 3,
+      "tank": 2
+     },
+     "counter": 0.44,
+     "counter_attack": true,
+     "defend_radius": 19.13,
+     "depot_slack": 3,
+     "doctrine_at": 3032,
+     "expand_at": 6000,
+     "expand_sat": 0.67,
+     "factory_at": 3954,
+     "first_wave": 24,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 2887,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 1,
+     "jam": false,
+     "lab_at": 2462,
+     "mast_at": 4185,
+     "mast_squad": 2,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 2,
+     "regroup": false,
+     "reissue": 88,
+     "rescout": 5990,
+     "retreat_frac": 0.18,
+     "safe_expand": false,
+     "scout_at": -1,
+     "sensors": 1,
+     "stage_fwd": 3.77,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": true,
+     "target": "masts",
+     "turret_at": 2079,
+     "turrets": 3,
+     "upgrades": [
+      "armor",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 21,
+     "workers_per_node": 2.41,
+     "every": 100
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v020-tech_swarm-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.43,
+     "all_in": true,
+     "attack_after": 4589,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 0,
+      "infantry": 3,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.74,
+     "counter_attack": true,
+     "defend_radius": 10.4,
+     "depot_slack": 4,
+     "doctrine_at": 2499,
+     "expand_at": 2400,
+     "expand_sat": 0.86,
+     "factory_at": 5522,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 0,
+     "harass_at": 3301,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": false,
+     "lab_at": 2149,
+     "mast_at": 3556,
+     "mast_squad": 0,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 192,
+     "rescout": 4552,
+     "retreat_frac": 0.12,
+     "safe_expand": true,
+     "scout_at": 1200,
+     "sensors": 2,
+     "stage_fwd": 9.1,
+     "sweeps": true,
+     "target": "masts",
+     "turret_at": 5750,
+     "turrets": 0,
+     "upgrades": [
+      "weapons",
+      "armor"
+     ],
+     "value_compare": false,
+     "wave_growth": 3,
+     "workers": 21,
+     "workers_per_node": 2.41,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    40234
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "g00352",
+   "v": [
+    "v001-boom-p",
+    "v016-rush-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v001-boom-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.3,
+     "all_in": false,
+     "attack_after": 11119,
+     "barracks_at": 9,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 1,
+      "infantry": 5,
+      "siege": 2,
+      "tank": 2
+     },
+     "counter": 0.07,
+     "counter_attack": true,
+     "defend_radius": 16.07,
+     "depot_slack": 6,
+     "doctrine_at": 3655,
+     "expand_at": 1933,
+     "expand_sat": 0.5,
+     "factory_at": 5283,
+     "first_wave": 21,
+     "focus_fire": true,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 0,
+     "harass_at": 4772,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 4006,
+     "mast_at": 5752,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 195,
+     "rescout": 4125,
+     "retreat_frac": 0.24,
+     "safe_expand": true,
+     "scout_at": 3600,
+     "sensors": 1,
+     "stage_fwd": 5.45,
+     "suits": {
+      "doctrine": "auto"
+     },
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 3987,
+     "turrets": 0,
+     "upgrades": [
+      "logistics",
+      "weapons",
+      "armor"
+     ],
+     "value_compare": true,
+     "wave_growth": 1,
+     "workers": 28,
+     "workers_per_node": 1.82,
+     "every": 100
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v016-rush-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.3,
+     "all_in": true,
+     "attack_after": 1783,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 0,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.18,
+     "counter_attack": false,
+     "defend_radius": 17.91,
+     "depot_slack": 3,
+     "doctrine_at": 8414,
+     "expand_at": -1,
+     "expand_sat": 0.73,
+     "factory_at": -1,
+     "first_wave": 5,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 0,
+     "harass_at": 3523,
+     "hijack": false,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 3486,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": false,
+     "reissue": 77,
+     "rescout": 5054,
+     "retreat_frac": 0.12,
+     "safe_expand": false,
+     "scout_at": -1,
+     "sensors": 0,
+     "stage_fwd": 7.9,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "economy",
+     "turret_at": 3199,
+     "turrets": 0,
+     "upgrades": [],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 10,
+     "workers_per_node": 2.27,
+     "every": 80
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    40352
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "g00451",
+   "v": [
+    "v001-boom-p",
+    "v037-boom-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v001-boom-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.3,
+     "all_in": false,
+     "attack_after": 11119,
+     "barracks_at": 9,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 1,
+      "infantry": 5,
+      "siege": 2,
+      "tank": 2
+     },
+     "counter": 0.07,
+     "counter_attack": true,
+     "defend_radius": 16.07,
+     "depot_slack": 6,
+     "doctrine_at": 3655,
+     "expand_at": 1933,
+     "expand_sat": 0.5,
+     "factory_at": 5283,
+     "first_wave": 21,
+     "focus_fire": true,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 0,
+     "harass_at": 4772,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 4006,
+     "mast_at": 5752,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 195,
+     "rescout": 4125,
+     "retreat_frac": 0.24,
+     "safe_expand": true,
+     "scout_at": 3600,
+     "sensors": 1,
+     "stage_fwd": 5.45,
+     "suits": {
+      "doctrine": "auto"
+     },
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 3987,
+     "turrets": 0,
+     "upgrades": [
+      "logistics",
+      "weapons",
+      "armor"
+     ],
+     "value_compare": true,
+     "wave_growth": 1,
+     "workers": 28,
+     "workers_per_node": 1.82,
+     "every": 100
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v037-boom-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.39,
+     "all_in": false,
+     "attack_after": 9305,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 1,
+      "infantry": 3,
+      "siege": 1,
+      "tank": 2
+     },
+     "counter": 0.23,
+     "counter_attack": true,
+     "defend_radius": 14.1,
+     "depot_slack": 7,
+     "doctrine_at": 5797,
+     "expand_at": 1457,
+     "expand_sat": 0.65,
+     "factory_at": 4013,
+     "first_wave": 19,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "auto"
+     },
+     "harass": 0,
+     "harass_at": 2172,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": false,
+     "lab_at": 5570,
+     "mast_at": 6264,
+     "mast_squad": 2,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 2,
+     "regroup": true,
+     "reissue": 87,
+     "rescout": 5574,
+     "retreat_frac": 0.13,
+     "safe_expand": false,
+     "scout_at": 3600,
+     "sensors": 2,
+     "stage_fwd": 9.03,
+     "suits": {
+      "doctrine": "auto"
+     },
+     "sweeps": true,
+     "target": "hq",
+     "turret_at": 3491,
+     "turrets": 0,
+     "upgrades": [
+      "logistics",
+      "weapons",
+      "armor"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 27,
+     "workers_per_node": 1.93,
+     "every": 100
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    40451
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "g00640",
+   "v": [
+    "v028-rush-p",
+    "normal"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v028-rush-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.38,
+     "all_in": true,
+     "attack_after": 1832,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 0,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.25,
+     "counter_attack": true,
+     "defend_radius": 15.18,
+     "depot_slack": 4,
+     "doctrine_at": 8220,
+     "expand_at": -1,
+     "expand_sat": 0.73,
+     "factory_at": -1,
+     "first_wave": 8,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 0,
+     "harass_at": 1840,
+     "hijack": false,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 3621,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 159,
+     "rescout": 4372,
+     "retreat_frac": 0.07,
+     "safe_expand": false,
+     "scout_at": -1,
+     "sensors": 0,
+     "stage_fwd": 5.8,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "economy",
+     "turret_at": 6271,
+     "turrets": 0,
+     "upgrades": [],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 14,
+     "workers_per_node": 1.84,
+     "every": 100
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "normal"
+   },
+   "seeds": [
+    40640
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "g00690",
+   "v": [
+    "v056-tech_swarm-p",
+    "hard"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v056-tech_swarm-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.05,
+     "all_in": false,
+     "attack_after": 4899,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 0,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.18,
+     "counter_attack": false,
+     "defend_radius": 11.37,
+     "depot_slack": 4,
+     "doctrine_at": 2500,
+     "expand_at": 7200,
+     "expand_sat": 0.69,
+     "factory_at": 3728,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 0,
+     "harass_at": 3983,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 1950,
+     "mast_at": 3229,
+     "mast_squad": 2,
+     "max_barracks": 4,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 120,
+     "rescout": 4219,
+     "retreat_frac": 0.4,
+     "safe_expand": true,
+     "scout_at": 1200,
+     "sensors": 1,
+     "stage_fwd": 7.04,
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 3804,
+     "turrets": 0,
+     "upgrades": [
+      "weapons",
+      "armor"
+     ],
+     "value_compare": false,
+     "wave_growth": 1,
+     "workers": 22,
+     "workers_per_node": 2.37,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "variant": "hard"
+   },
+   "seeds": [
+    40690
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "g00774",
+   "v": [
+    "v086-harass",
+    "v038-harass-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v086-harass",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.4,
+     "all_in": true,
+     "attack_after": 5759,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 2,
+      "infantry": 3,
+      "siege": 0,
+      "tank": 2
+     },
+     "counter": 0.73,
+     "counter_attack": true,
+     "defend_radius": 17.14,
+     "depot_slack": 6,
+     "doctrine_at": 5174,
+     "expand_at": 3000,
+     "expand_sat": 0.67,
+     "factory_at": 2996,
+     "first_wave": 18,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 5,
+     "harass_at": 1933,
+     "hijack": true,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": false,
+     "lab_at": 4800,
+     "mast_at": 5627,
+     "mast_squad": 4,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 2,
+     "regroup": true,
+     "reissue": 179,
+     "rescout": 2426,
+     "retreat_frac": 0.34,
+     "safe_expand": true,
+     "scout_at": 900,
+     "sensors": 1,
+     "stage_fwd": 5.54,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "economy",
+     "turret_at": 5501,
+     "turrets": 2,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 17,
+     "workers_per_node": 1.9,
+     "every": 40
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v038-harass-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.86,
+     "all_in": false,
+     "attack_after": 3951,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 3,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.26,
+     "counter_attack": false,
+     "defend_radius": 10.18,
+     "depot_slack": 3,
+     "doctrine_at": 5188,
+     "expand_at": -1,
+     "expand_sat": 0.61,
+     "factory_at": 5761,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 7,
+     "harass_at": 1802,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": false,
+     "lab_at": 4800,
+     "mast_at": 4409,
+     "mast_squad": 4,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": false,
+     "reissue": 193,
+     "rescout": 3647,
+     "retreat_frac": 0.23,
+     "safe_expand": false,
+     "scout_at": 900,
+     "sensors": 1,
+     "stage_fwd": 6.06,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 6397,
+     "turrets": 2,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 25,
+     "workers_per_node": 2.17,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    40774
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "g00835",
+   "v": [
+    "easy",
+    "v024-adaptive-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "easy",
+    "variant": "easy"
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v024-adaptive-p",
+    "tune": {
+     "adaptive": true,
+     "advantage": 1.03,
+     "all_in": false,
+     "attack_after": 4497,
+     "barracks_at": 9,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 1,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 4
+     },
+     "counter": 0.79,
+     "counter_attack": false,
+     "defend_radius": 11.02,
+     "depot_slack": 3,
+     "doctrine_at": 6602,
+     "expand_at": 3000,
+     "expand_sat": 0.85,
+     "factory_at": 2885,
+     "first_wave": 15,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {},
+     "harass": 3,
+     "harass_at": 3821,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": false,
+     "lab_at": -1,
+     "mast_at": 5178,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 1,
+     "max_factory": 2,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 195,
+     "rescout": 1784,
+     "retreat_frac": 0.27,
+     "safe_expand": false,
+     "scout_at": 1500,
+     "sensors": 3,
+     "stage_fwd": 9.49,
+     "suits": {},
+     "sweeps": true,
+     "target": "economy",
+     "turret_at": 2416,
+     "turrets": 2,
+     "upgrades": [
+      "armor"
+     ],
+     "value_compare": true,
+     "wave_growth": 4,
+     "workers": 25,
+     "workers_per_node": 2.38,
+     "every": 100
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    40835
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "g01572",
+   "v": [
+    "v046-turtle-p",
+    "v000-adaptive-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v046-turtle-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.73,
+     "all_in": false,
+     "attack_after": 13162,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 3,
+      "drone": 0,
+      "infantry": 2,
+      "siege": 4,
+      "tank": 3
+     },
+     "counter": 0.65,
+     "counter_attack": true,
+     "defend_radius": 21.55,
+     "depot_slack": 3,
+     "doctrine_at": 3664,
+     "expand_at": 9000,
+     "expand_sat": 0.71,
+     "factory_at": 4545,
+     "first_wave": 23,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 0,
+     "harass_at": 3051,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": false,
+     "lab_at": 3272,
+     "mast_at": 4107,
+     "mast_squad": 0,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 68,
+     "rescout": 3635,
+     "retreat_frac": 0.37,
+     "safe_expand": false,
+     "scout_at": -1,
+     "sensors": 2,
+     "stage_fwd": 5.48,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": true,
+     "target": "hq",
+     "turret_at": 1981,
+     "turrets": 3,
+     "upgrades": [
+      "armor",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 1,
+     "workers": 18,
+     "workers_per_node": 1.56,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v000-adaptive-p",
+    "tune": {
+     "adaptive": true,
+     "advantage": 1.2,
+     "all_in": false,
+     "attack_after": 6582,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 3,
+      "drone": 1,
+      "infantry": 1,
+      "siege": 2,
+      "tank": 2
+     },
+     "counter": 0.59,
+     "counter_attack": false,
+     "defend_radius": 10.68,
+     "depot_slack": 4,
+     "doctrine_at": 6444,
+     "expand_at": -1,
+     "expand_sat": 0.89,
+     "factory_at": 3708,
+     "first_wave": 13,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {},
+     "harass": 0,
+     "harass_at": 4273,
+     "hijack": false,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 4800,
+     "mast_at": 6524,
+     "mast_squad": 0,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 2,
+     "regroup": false,
+     "reissue": 87,
+     "rescout": 1705,
+     "retreat_frac": 0.37,
+     "safe_expand": true,
+     "scout_at": 1500,
+     "sensors": 3,
+     "stage_fwd": 7.3,
+     "suits": {},
+     "sweeps": true,
+     "target": "economy",
+     "turret_at": 4114,
+     "turrets": 0,
+     "upgrades": [
+      "weapons",
+      "armor"
+     ],
+     "value_compare": false,
+     "wave_growth": 1,
+     "workers": 26,
+     "workers_per_node": 2.29,
+     "every": 120
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    41572
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "g01642",
+   "v": [
+    "v024-adaptive-p",
+    "easy"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v024-adaptive-p",
+    "tune": {
+     "adaptive": true,
+     "advantage": 1.03,
+     "all_in": false,
+     "attack_after": 4497,
+     "barracks_at": 9,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 1,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 4
+     },
+     "counter": 0.79,
+     "counter_attack": false,
+     "defend_radius": 11.02,
+     "depot_slack": 3,
+     "doctrine_at": 6602,
+     "expand_at": 3000,
+     "expand_sat": 0.85,
+     "factory_at": 2885,
+     "first_wave": 15,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {},
+     "harass": 3,
+     "harass_at": 3821,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": false,
+     "lab_at": -1,
+     "mast_at": 5178,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 1,
+     "max_factory": 2,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 195,
+     "rescout": 1784,
+     "retreat_frac": 0.27,
+     "safe_expand": false,
+     "scout_at": 1500,
+     "sensors": 3,
+     "stage_fwd": 9.49,
+     "suits": {},
+     "sweeps": true,
+     "target": "economy",
+     "turret_at": 2416,
+     "turrets": 2,
+     "upgrades": [
+      "armor"
+     ],
+     "value_compare": true,
+     "wave_growth": 4,
+     "workers": 25,
+     "workers_per_node": 2.38,
+     "every": 100
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "easy",
+    "variant": "easy"
+   },
+   "seeds": [
+    41642
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "g01702",
+   "v": [
+    "v013-boom-p",
+    "v112-rush"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v013-boom-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.05,
+     "all_in": false,
+     "attack_after": 10162,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 1,
+      "infantry": 3,
+      "siege": 2,
+      "tank": 4
+     },
+     "counter": 0.03,
+     "counter_attack": false,
+     "defend_radius": 10.39,
+     "depot_slack": 6,
+     "doctrine_at": 5046,
+     "expand_at": 2311,
+     "expand_sat": 0.58,
+     "factory_at": 3753,
+     "first_wave": 24,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 2734,
+     "hijack": true,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 5382,
+     "mast_at": 6506,
+     "mast_squad": 2,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": false,
+     "reissue": 191,
+     "rescout": 2951,
+     "retreat_frac": 0.24,
+     "safe_expand": true,
+     "scout_at": 2400,
+     "sensors": 2,
+     "stage_fwd": 6.87,
+     "suits": {
+      "doctrine": "auto"
+     },
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 2881,
+     "turrets": 1,
+     "upgrades": [
+      "logistics"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 33,
+     "workers_per_node": 2.15,
+     "every": 60
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v112-rush",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.02,
+     "all_in": false,
+     "attack_after": 1968,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 0,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.25,
+     "counter_attack": false,
+     "defend_radius": 12.63,
+     "depot_slack": 3,
+     "doctrine_at": 6521,
+     "expand_at": -1,
+     "expand_sat": 0.64,
+     "factory_at": -1,
+     "first_wave": 5,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 0,
+     "harass_at": 4178,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 3048,
+     "mast_squad": 0,
+     "max_barracks": 3,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 177,
+     "rescout": 3393,
+     "retreat_frac": 0.02,
+     "safe_expand": false,
+     "scout_at": -1,
+     "sensors": 0,
+     "stage_fwd": 8.92,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 5944,
+     "turrets": 0,
+     "upgrades": [],
+     "value_compare": true,
+     "wave_growth": 1,
+     "workers": 14,
+     "workers_per_node": 1.7,
+     "every": 40
+    }
+   },
+   "seeds": [
+    41702
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "g01768",
+   "v": [
+    "v040-rush-p",
+    "easy"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v040-rush-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.28,
+     "all_in": false,
+     "attack_after": 1414,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 0,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.18,
+     "counter_attack": true,
+     "defend_radius": 15.04,
+     "depot_slack": 2,
+     "doctrine_at": 7471,
+     "expand_at": -1,
+     "expand_sat": 0.76,
+     "factory_at": -1,
+     "first_wave": 5,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 0,
+     "harass_at": 4397,
+     "hijack": true,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 3041,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 61,
+     "rescout": 3479,
+     "retreat_frac": 0.06,
+     "safe_expand": false,
+     "scout_at": 2400,
+     "sensors": 0,
+     "stage_fwd": 6.44,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 5973,
+     "turrets": 0,
+     "upgrades": [],
+     "value_compare": false,
+     "wave_growth": 1,
+     "workers": 10,
+     "workers_per_node": 1.88,
+     "every": 60
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "easy",
+    "variant": "easy"
+   },
+   "seeds": [
+    41768
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "g01901",
+   "v": [
+    "v035-wild-p",
+    "v051-masts-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v035-wild-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.51,
+     "all_in": false,
+     "attack_after": 6277,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 2,
+      "infantry": 5,
+      "siege": 3,
+      "tank": 2
+     },
+     "counter": 0.2,
+     "counter_attack": true,
+     "defend_radius": 11.6,
+     "depot_slack": 8,
+     "doctrine_at": 11573,
+     "expand_at": 6000,
+     "expand_sat": 0.81,
+     "factory_at": 6000,
+     "first_wave": 8,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 2,
+     "harass_at": 4719,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 3,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 6060,
+     "mast_squad": 4,
+     "max_barracks": 1,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 108,
+     "rescout": 4552,
+     "retreat_frac": 0.39,
+     "safe_expand": false,
+     "scout_at": 1200,
+     "sensors": 1,
+     "stage_fwd": 12.29,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": false,
+     "target": "masts",
+     "turret_at": 6234,
+     "turrets": 2,
+     "upgrades": [
+      "armor"
+     ],
+     "value_compare": false,
+     "wave_growth": 2,
+     "workers": 8,
+     "workers_per_node": 2.14,
+     "every": 100
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v051-masts-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.48,
+     "all_in": false,
+     "attack_after": 8955,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 2,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.33,
+     "counter_attack": true,
+     "defend_radius": 13.41,
+     "depot_slack": 5,
+     "doctrine_at": 5808,
+     "expand_at": 6000,
+     "expand_sat": 0.78,
+     "factory_at": 2497,
+     "first_wave": 13,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 2,
+     "harass_at": 2913,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": true,
+     "lab_at": 7200,
+     "mast_at": 2935,
+     "mast_squad": 6,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 179,
+     "rescout": 4008,
+     "retreat_frac": 0.35,
+     "safe_expand": true,
+     "scout_at": 2400,
+     "sensors": 3,
+     "stage_fwd": 5.79,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "masts",
+     "turret_at": 3652,
+     "turrets": 1,
+     "upgrades": [
+      "mobility"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 24,
+     "workers_per_node": 2.07,
+     "every": 80
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    41901
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "district_two"
+   }
+  },
+  {
+   "name": "g02237",
+   "v": [
+    "v017-tech_drone_wing-p",
+    "v013-boom-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v017-tech_drone_wing-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.1,
+     "all_in": false,
+     "attack_after": 8139,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 4,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 2
+     },
+     "counter": 0.2,
+     "counter_attack": false,
+     "defend_radius": 15.6,
+     "depot_slack": 4,
+     "doctrine_at": 2712,
+     "expand_at": 7200,
+     "expand_sat": 0.8,
+     "factory_at": 2603,
+     "first_wave": 10,
+     "focus_fire": false,
+     "focus_hq": false,
+     "harass": 3,
+     "harass_at": 4679,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": false,
+     "lab_at": 2094,
+     "mast_at": 3996,
+     "mast_squad": 2,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": false,
+     "reissue": 112,
+     "rescout": 3634,
+     "retreat_frac": 0.12,
+     "safe_expand": true,
+     "scout_at": 1200,
+     "sensors": 1,
+     "stage_fwd": 8.46,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": false,
+     "target": "economy",
+     "turret_at": 4608,
+     "turrets": 1,
+     "upgrades": [
+      "weapons"
+     ],
+     "value_compare": false,
+     "wave_growth": 1,
+     "workers": 24,
+     "workers_per_node": 1.98,
+     "every": 80
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v013-boom-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.05,
+     "all_in": false,
+     "attack_after": 10162,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 1,
+      "infantry": 3,
+      "siege": 2,
+      "tank": 4
+     },
+     "counter": 0.03,
+     "counter_attack": false,
+     "defend_radius": 10.39,
+     "depot_slack": 6,
+     "doctrine_at": 5046,
+     "expand_at": 2311,
+     "expand_sat": 0.58,
+     "factory_at": 3753,
+     "first_wave": 24,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 2734,
+     "hijack": true,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 5382,
+     "mast_at": 6506,
+     "mast_squad": 2,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": false,
+     "reissue": 191,
+     "rescout": 2951,
+     "retreat_frac": 0.24,
+     "safe_expand": true,
+     "scout_at": 2400,
+     "sensors": 2,
+     "stage_fwd": 6.87,
+     "suits": {
+      "doctrine": "auto"
+     },
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 2881,
+     "turrets": 1,
+     "upgrades": [
+      "logistics"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 33,
+     "workers_per_node": 2.15,
+     "every": 60
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    42237
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "district_two"
+   }
+  },
+  {
+   "name": "g02476",
+   "v": [
+    "v006-tech_fortress-p",
+    "normal"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v006-tech_fortress-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.26,
+     "all_in": false,
+     "attack_after": 7861,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 0,
+      "infantry": 4,
+      "siege": 1,
+      "tank": 0
+     },
+     "counter": 0.8,
+     "counter_attack": true,
+     "defend_radius": 10.02,
+     "depot_slack": 5,
+     "doctrine_at": 2907,
+     "expand_at": 3600,
+     "expand_sat": 0.87,
+     "factory_at": 4449,
+     "first_wave": 17,
+     "focus_fire": true,
+     "focus_hq": false,
+     "harass": 0,
+     "harass_at": 3958,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 2947,
+     "mast_at": 4594,
+     "mast_squad": 2,
+     "max_barracks": 3,
+     "max_bases": 3,
+     "max_factory": 2,
+     "queue_depth": 2,
+     "regroup": false,
+     "reissue": 144,
+     "rescout": 3540,
+     "retreat_frac": 0.21,
+     "safe_expand": true,
+     "scout_at": -1,
+     "sensors": 1,
+     "stage_fwd": 6.72,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": true,
+     "target": "hq",
+     "turret_at": 2087,
+     "turrets": 3,
+     "upgrades": [
+      "armor"
+     ],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 26,
+     "workers_per_node": 2.04,
+     "every": 80
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "normal"
+   },
+   "seeds": [
+    42476
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "g02690",
+   "v": [
+    "v069-timing",
+    "v015-masts-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v069-timing",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.67,
+     "all_in": false,
+     "attack_after": 5791,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 1,
+      "infantry": 1,
+      "siege": 2,
+      "tank": 4
+     },
+     "counter": 0.71,
+     "counter_attack": false,
+     "defend_radius": 11.79,
+     "depot_slack": 6,
+     "doctrine_at": 3313,
+     "expand_at": -1,
+     "expand_sat": 0.81,
+     "factory_at": 1833,
+     "first_wave": 16,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 3,
+     "harass_at": 2872,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": true,
+     "lab_at": 2697,
+     "mast_at": 4819,
+     "mast_squad": 0,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 2,
+     "regroup": true,
+     "reissue": 99,
+     "rescout": 2754,
+     "retreat_frac": 0.35,
+     "safe_expand": false,
+     "scout_at": 3600,
+     "sensors": 0,
+     "stage_fwd": 6.19,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 5657,
+     "turrets": 1,
+     "upgrades": [
+      "armor",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 20,
+     "workers_per_node": 1.55,
+     "every": 10
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v015-masts-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.24,
+     "all_in": false,
+     "attack_after": 10399,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 0,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.11,
+     "counter_attack": false,
+     "defend_radius": 13.37,
+     "depot_slack": 6,
+     "doctrine_at": 4230,
+     "expand_at": 6000,
+     "expand_sat": 0.82,
+     "factory_at": 5336,
+     "first_wave": 12,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 3240,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": true,
+     "lab_at": 7200,
+     "mast_at": 2061,
+     "mast_squad": 8,
+     "max_barracks": 1,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 144,
+     "rescout": 3882,
+     "retreat_frac": 0.24,
+     "safe_expand": true,
+     "scout_at": 1200,
+     "sensors": 3,
+     "stage_fwd": 8.89,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": true,
+     "target": "hq",
+     "turret_at": 6946,
+     "turrets": 1,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 4,
+     "workers": 19,
+     "workers_per_node": 1.93,
+     "every": 60
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    42690
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "district_two"
+   }
+  },
+  {
+   "name": "g02769",
+   "v": [
+    "v020-tech_swarm-p",
+    "v074-harass"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v020-tech_swarm-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.43,
+     "all_in": true,
+     "attack_after": 4589,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 0,
+      "infantry": 3,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.74,
+     "counter_attack": true,
+     "defend_radius": 10.4,
+     "depot_slack": 4,
+     "doctrine_at": 2499,
+     "expand_at": 2400,
+     "expand_sat": 0.86,
+     "factory_at": 5522,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 0,
+     "harass_at": 3301,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": false,
+     "lab_at": 2149,
+     "mast_at": 3556,
+     "mast_squad": 0,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 192,
+     "rescout": 4552,
+     "retreat_frac": 0.12,
+     "safe_expand": true,
+     "scout_at": 1200,
+     "sensors": 2,
+     "stage_fwd": 9.1,
+     "sweeps": true,
+     "target": "masts",
+     "turret_at": 5750,
+     "turrets": 0,
+     "upgrades": [
+      "weapons",
+      "armor"
+     ],
+     "value_compare": false,
+     "wave_growth": 3,
+     "workers": 21,
+     "workers_per_node": 2.41,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v074-harass",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.38,
+     "all_in": false,
+     "attack_after": 8139,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 1,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.37,
+     "counter_attack": false,
+     "defend_radius": 10.44,
+     "depot_slack": 5,
+     "doctrine_at": 4799,
+     "expand_at": 3000,
+     "expand_sat": 0.6,
+     "factory_at": 4245,
+     "first_wave": 14,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "none"
+     },
+     "harass": 4,
+     "harass_at": 2081,
+     "hijack": true,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 6911,
+     "mast_squad": 2,
+     "max_barracks": 1,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 145,
+     "rescout": 3067,
+     "retreat_frac": 0.34,
+     "safe_expand": false,
+     "scout_at": 900,
+     "sensors": 1,
+     "stage_fwd": 8.34,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": true,
+     "target": "army",
+     "turret_at": 6805,
+     "turrets": 1,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": false,
+     "wave_growth": 1,
+     "workers": 24,
+     "workers_per_node": 2.02,
+     "every": 10
+    }
+   },
+   "seeds": [
+    42769
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "g02795",
+   "v": [
+    "v030-tech_fortress-p",
+    "v083-wild"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v030-tech_fortress-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.13,
+     "all_in": false,
+     "attack_after": 8200,
+     "barracks_at": 9,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 0,
+      "infantry": 3,
+      "siege": 2,
+      "tank": 2
+     },
+     "counter": 0.38,
+     "counter_attack": true,
+     "defend_radius": 16.02,
+     "depot_slack": 5,
+     "doctrine_at": 3066,
+     "expand_at": 6000,
+     "expand_sat": 0.84,
+     "factory_at": 5398,
+     "first_wave": 18,
+     "focus_fire": false,
+     "focus_hq": false,
+     "harass": 0,
+     "harass_at": 2028,
+     "hijack": false,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": false,
+     "lab_at": 2784,
+     "mast_at": 3871,
+     "mast_squad": 3,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 83,
+     "rescout": 5411,
+     "retreat_frac": 0.32,
+     "safe_expand": false,
+     "scout_at": -1,
+     "sensors": 2,
+     "stage_fwd": 8.25,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": true,
+     "target": "army",
+     "turret_at": 2564,
+     "turrets": 2,
+     "upgrades": [
+      "armor"
+     ],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 17,
+     "workers_per_node": 2.27,
+     "every": 60
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v083-wild",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.56,
+     "all_in": true,
+     "attack_after": 1376,
+     "barracks_at": 9,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 0,
+      "infantry": 3,
+      "siege": 4,
+      "tank": 1
+     },
+     "counter": 0.6,
+     "counter_attack": false,
+     "defend_radius": 10.53,
+     "depot_slack": 2,
+     "doctrine_at": 8436,
+     "expand_at": -1,
+     "expand_sat": 0.7,
+     "factory_at": 9000,
+     "first_wave": 13,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 2,
+     "harass_at": 2279,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 1,
+     "jam": false,
+     "lab_at": 9000,
+     "mast_at": 11192,
+     "mast_squad": 8,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 3,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 170,
+     "rescout": 5328,
+     "retreat_frac": 0.3,
+     "safe_expand": false,
+     "scout_at": 3600,
+     "sensors": 4,
+     "stage_fwd": 3.77,
+     "suits": {
+      "doctrine": "auto"
+     },
+     "sweeps": true,
+     "target": "army",
+     "turret_at": 3389,
+     "turrets": 2,
+     "upgrades": [
+      "armor"
+     ],
+     "value_compare": true,
+     "wave_growth": 5,
+     "workers": 19,
+     "workers_per_node": 2.85,
+     "every": 40
+    }
+   },
+   "seeds": [
+    42795
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "district_two"
+   }
+  },
+  {
+   "name": "g02817",
+   "v": [
+    "v038-harass-p",
+    "hard"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v038-harass-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.86,
+     "all_in": false,
+     "attack_after": 3951,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 3,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.26,
+     "counter_attack": false,
+     "defend_radius": 10.18,
+     "depot_slack": 3,
+     "doctrine_at": 5188,
+     "expand_at": -1,
+     "expand_sat": 0.61,
+     "factory_at": 5761,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 7,
+     "harass_at": 1802,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": false,
+     "lab_at": 4800,
+     "mast_at": 4409,
+     "mast_squad": 4,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": false,
+     "reissue": 193,
+     "rescout": 3647,
+     "retreat_frac": 0.23,
+     "safe_expand": false,
+     "scout_at": 900,
+     "sensors": 1,
+     "stage_fwd": 6.06,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 6397,
+     "turrets": 2,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 25,
+     "workers_per_node": 2.17,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard",
+    "variant": "hard"
+   },
+   "seeds": [
+    42817
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "g02879",
+   "v": [
+    "v043-tech_overclock-p",
+    "v029-tech_drone_wing-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v043-tech_overclock-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.31,
+     "all_in": true,
+     "attack_after": 5655,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 0,
+      "infantry": 3,
+      "siege": 0,
+      "tank": 4
+     },
+     "counter": 0.73,
+     "counter_attack": false,
+     "defend_radius": 17.57,
+     "depot_slack": 4,
+     "doctrine_at": 2708,
+     "expand_at": 7200,
+     "expand_sat": 0.82,
+     "factory_at": 1706,
+     "first_wave": 12,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 2953,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": true,
+     "lab_at": 2341,
+     "mast_at": 3179,
+     "mast_squad": 3,
+     "max_barracks": 1,
+     "max_bases": 1,
+     "max_factory": 2,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 167,
+     "rescout": 4715,
+     "retreat_frac": 0.19,
+     "safe_expand": false,
+     "scout_at": 2400,
+     "sensors": 2,
+     "stage_fwd": 6.68,
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 4551,
+     "turrets": 0,
+     "upgrades": [
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 17,
+     "workers_per_node": 1.52,
+     "every": 120
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v029-tech_drone_wing-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.36,
+     "all_in": false,
+     "attack_after": 5162,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 4,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.42,
+     "counter_attack": false,
+     "defend_radius": 13.81,
+     "depot_slack": 6,
+     "doctrine_at": 2925,
+     "expand_at": -1,
+     "expand_sat": 0.78,
+     "factory_at": 4910,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": true,
+     "harass": 5,
+     "harass_at": 4312,
+     "hijack": true,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": false,
+     "lab_at": 2166,
+     "mast_at": 6537,
+     "mast_squad": 4,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 188,
+     "rescout": 3051,
+     "retreat_frac": 0.19,
+     "safe_expand": false,
+     "scout_at": 1200,
+     "sensors": 0,
+     "stage_fwd": 7.24,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 4838,
+     "turrets": 1,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 4,
+     "workers": 25,
+     "workers_per_node": 1.7,
+     "every": 80
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    42879
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "config": {
+    "map": "district_two"
+   }
+  },
+  {
+   "name": "g02927",
+   "v": [
+    "v009-timing-p",
+    "normal"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v009-timing-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.26,
+     "all_in": false,
+     "attack_after": 7018,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 1,
+      "infantry": 3,
+      "siege": 2,
+      "tank": 3
+     },
+     "counter": 0.58,
+     "counter_attack": false,
+     "defend_radius": 15.73,
+     "depot_slack": 6,
+     "doctrine_at": 3887,
+     "expand_at": 7200,
+     "expand_sat": 0.8,
+     "factory_at": 2029,
+     "first_wave": 14,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 2,
+     "harass_at": 4744,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": true,
+     "lab_at": 2460,
+     "mast_at": 5761,
+     "mast_squad": 0,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 146,
+     "rescout": 4634,
+     "retreat_frac": 0.26,
+     "safe_expand": true,
+     "scout_at": -1,
+     "sensors": 2,
+     "stage_fwd": 5.95,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": true,
+     "target": "masts",
+     "turret_at": 6086,
+     "turrets": 0,
+     "upgrades": [
+      "armor",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 24,
+     "workers_per_node": 1.64,
+     "every": 120
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "normal"
+   },
+   "seeds": [
+    42927
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "district_two"
+   }
+  },
+  {
+   "name": "g02967",
+   "v": [
+    "v118-turtle",
+    "v056-tech_swarm-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v118-turtle",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.98,
+     "all_in": false,
+     "attack_after": 13682,
+     "barracks_at": 9,
+     "comp": {
+      "antiarmor": 3,
+      "drone": 0,
+      "infantry": 1,
+      "siege": 3,
+      "tank": 3
+     },
+     "counter": 0.74,
+     "counter_attack": true,
+     "defend_radius": 18.96,
+     "depot_slack": 4,
+     "doctrine_at": 4095,
+     "expand_at": -1,
+     "expand_sat": 0.75,
+     "factory_at": 5432,
+     "first_wave": 23,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 4041,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 1,
+     "jam": true,
+     "lab_at": 2583,
+     "mast_at": 3366,
+     "mast_squad": 0,
+     "max_barracks": 3,
+     "max_bases": 1,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": false,
+     "reissue": 118,
+     "rescout": 5502,
+     "retreat_frac": 0.32,
+     "safe_expand": false,
+     "scout_at": 3600,
+     "sensors": 2,
+     "stage_fwd": 5.33,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 2588,
+     "turrets": 2,
+     "upgrades": [
+      "armor",
+      "weapons"
+     ],
+     "value_compare": false,
+     "wave_growth": 2,
+     "workers": 19,
+     "workers_per_node": 1.64,
+     "every": 10
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v056-tech_swarm-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.05,
+     "all_in": false,
+     "attack_after": 4899,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 0,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.18,
+     "counter_attack": false,
+     "defend_radius": 11.37,
+     "depot_slack": 4,
+     "doctrine_at": 2500,
+     "expand_at": 7200,
+     "expand_sat": 0.69,
+     "factory_at": 3728,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 0,
+     "harass_at": 3983,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 1950,
+     "mast_at": 3229,
+     "mast_squad": 2,
+     "max_barracks": 4,
+     "max_bases": 1,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 120,
+     "rescout": 4219,
+     "retreat_frac": 0.4,
+     "safe_expand": true,
+     "scout_at": 1200,
+     "sensors": 1,
+     "stage_fwd": 7.04,
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 3804,
+     "turrets": 0,
+     "upgrades": [
+      "weapons",
+      "armor"
+     ],
+     "value_compare": false,
+     "wave_growth": 1,
+     "workers": 22,
+     "workers_per_node": 2.37,
+     "every": 150
+    },
+    "record_prompt": {
+     "rules": true,
+     "native_tools": true,
+     "plan": true,
+     "max_commands": 12,
+     "advisor": false,
+     "ruleset": "v2"
+    }
+   },
+   "seeds": [
+    42967
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "voi_a00031",
+   "v": [
+    "v072-adaptive",
+    "v110-harass"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v072-adaptive",
+    "tune": {
+     "adaptive": true,
+     "advantage": 1.45,
+     "all_in": true,
+     "attack_after": 7490,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 2,
+      "infantry": 5,
+      "siege": 2,
+      "tank": 3
+     },
+     "counter": 0.74,
+     "counter_attack": false,
+     "defend_radius": 15.59,
+     "depot_slack": 4,
+     "doctrine_at": 6940,
+     "expand_at": 4800,
+     "expand_sat": 0.77,
+     "factory_at": 5875,
+     "first_wave": 18,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {},
+     "harass": 0,
+     "harass_at": 3785,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": false,
+     "lab_at": 3600,
+     "mast_at": 3078,
+     "mast_squad": 2,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 2,
+     "regroup": false,
+     "reissue": 91,
+     "rescout": 1554,
+     "retreat_frac": 0.17,
+     "safe_expand": false,
+     "scout_at": 900,
+     "sensors": 3,
+     "stage_fwd": 9.01,
+     "suits": {},
+     "sweeps": true,
+     "target": "economy",
+     "turret_at": 5073,
+     "turrets": 1,
+     "upgrades": [
+      "logistics",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 26,
+     "workers_per_node": 1.66,
+     "every": 20
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v110-harass",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.05,
+     "all_in": false,
+     "attack_after": 8305,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 3,
+      "infantry": 5,
+      "siege": 0,
+      "tank": 2
+     },
+     "counter": 0.77,
+     "counter_attack": false,
+     "defend_radius": 16.83,
+     "depot_slack": 5,
+     "doctrine_at": 4842,
+     "expand_at": -1,
+     "expand_sat": 0.85,
+     "factory_at": 4242,
+     "first_wave": 18,
+     "focus_fire": false,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "auto"
+     },
+     "harass": 7,
+     "harass_at": 2009,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 4800,
+     "mast_at": 4170,
+     "mast_squad": 0,
+     "max_barracks": 1,
+     "max_bases": 3,
+     "max_factory": 2,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 116,
+     "rescout": 3080,
+     "retreat_frac": 0.25,
+     "safe_expand": true,
+     "scout_at": 1500,
+     "sensors": 2,
+     "stage_fwd": 9.51,
+     "suits": {
+      "doctrine": "drone_wing"
+     },
+     "sweeps": false,
+     "target": "army",
+     "turret_at": 6761,
+     "turrets": 2,
+     "upgrades": [
+      "mobility"
+     ],
+     "value_compare": true,
+     "wave_growth": 1,
+     "workers": 21,
+     "workers_per_node": 1.96,
+     "every": 10
+    }
+   },
+   "seeds": [
+    43229
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "long_haul"
+   },
+   "voi": {
+    "kind": "adaptive",
+    "vs": "harass"
+   }
+  },
+  {
+   "name": "voi_a00039",
+   "v": [
+    "v086-harass",
+    "v048-adaptive-p"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v086-harass",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.4,
+     "all_in": true,
+     "attack_after": 5759,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 2,
+      "infantry": 3,
+      "siege": 0,
+      "tank": 2
+     },
+     "counter": 0.73,
+     "counter_attack": true,
+     "defend_radius": 17.14,
+     "depot_slack": 6,
+     "doctrine_at": 5174,
+     "expand_at": 3000,
+     "expand_sat": 0.67,
+     "factory_at": 2996,
+     "first_wave": 18,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 5,
+     "harass_at": 1933,
+     "hijack": true,
+     "hold_home": false,
+     "home_guard": 0,
+     "jam": false,
+     "lab_at": 4800,
+     "mast_at": 5627,
+     "mast_squad": 4,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 2,
+     "regroup": true,
+     "reissue": 179,
+     "rescout": 2426,
+     "retreat_frac": 0.34,
+     "safe_expand": true,
+     "scout_at": 900,
+     "sensors": 1,
+     "stage_fwd": 5.54,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "economy",
+     "turret_at": 5501,
+     "turrets": 2,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 17,
+     "workers_per_node": 1.9,
+     "every": 40
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v048-adaptive-p",
+    "tune": {
+     "adaptive": true,
+     "advantage": 1.2,
+     "all_in": false,
+     "attack_after": 4325,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 1,
+      "infantry": 2,
+      "siege": 2,
+      "tank": 3
+     },
+     "counter": 0.53,
+     "counter_attack": true,
+     "defend_radius": 11.18,
+     "depot_slack": 4,
+     "doctrine_at": 5301,
+     "expand_at": 2400,
+     "expand_sat": 0.7,
+     "factory_at": 4613,
+     "first_wave": 11,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {},
+     "harass": 2,
+     "harass_at": 4353,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": false,
+     "lab_at": 7200,
+     "mast_at": 5246,
+     "mast_squad": 0,
+     "max_barracks": 1,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 161,
+     "rescout": 2061,
+     "retreat_frac": 0.4,
+     "safe_expand": false,
+     "scout_at": 1500,
+     "sensors": 2,
+     "stage_fwd": 7.5,
+     "suits": {},
+     "sweeps": true,
+     "target": "masts",
+     "turret_at": 2680,
+     "turrets": 1,
+     "upgrades": [
+      "weapons",
+      "armor"
+     ],
+     "value_compare": false,
+     "wave_growth": 4,
+     "workers": 20,
+     "workers_per_node": 2.38,
+     "every": 100
+    }
+   },
+   "seeds": [
+    43237
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   },
+   "voi": {
+    "kind": "adaptive",
+    "vs": "harass"
+   }
+  },
+  {
+   "name": "voi_a00111",
+   "v": [
+    "v018-tech_fortress-p",
+    "v060-adaptive"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v018-tech_fortress-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.54,
+     "all_in": false,
+     "attack_after": 6166,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 0,
+      "infantry": 5,
+      "siege": 1,
+      "tank": 2
+     },
+     "counter": 0.42,
+     "counter_attack": true,
+     "defend_radius": 12.58,
+     "depot_slack": 4,
+     "doctrine_at": 2772,
+     "expand_at": 3600,
+     "expand_sat": 0.84,
+     "factory_at": 3707,
+     "first_wave": 17,
+     "focus_fire": false,
+     "focus_hq": true,
+     "harass": 3,
+     "harass_at": 3727,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": true,
+     "lab_at": 2719,
+     "mast_at": 5333,
+     "mast_squad": 3,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 3,
+     "regroup": false,
+     "reissue": 161,
+     "rescout": 2591,
+     "retreat_frac": 0.31,
+     "safe_expand": false,
+     "scout_at": 1200,
+     "sensors": 0,
+     "stage_fwd": 5.58,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": true,
+     "target": "hq",
+     "turret_at": 3163,
+     "turrets": 3,
+     "upgrades": [
+      "armor",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 1,
+     "workers": 24,
+     "workers_per_node": 1.65,
+     "every": 80
+    }
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v060-adaptive",
+    "tune": {
+     "adaptive": true,
+     "advantage": 0.89,
+     "all_in": false,
+     "attack_after": 4096,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 2,
+      "infantry": 1,
+      "siege": 2,
+      "tank": 0
+     },
+     "counter": 0.5,
+     "counter_attack": true,
+     "defend_radius": 10.19,
+     "depot_slack": 3,
+     "doctrine_at": 4164,
+     "expand_at": 7200,
+     "expand_sat": 0.63,
+     "factory_at": 4471,
+     "first_wave": 18,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {},
+     "harass": 2,
+     "harass_at": 2174,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 4800,
+     "mast_at": 4894,
+     "mast_squad": 2,
+     "max_barracks": 3,
+     "max_bases": 3,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 145,
+     "rescout": 2345,
+     "retreat_frac": 0.19,
+     "safe_expand": true,
+     "scout_at": 900,
+     "sensors": 3,
+     "stage_fwd": 6.59,
+     "suits": {},
+     "sweeps": true,
+     "target": "hq",
+     "turret_at": 2991,
+     "turrets": 2,
+     "upgrades": [],
+     "value_compare": true,
+     "wave_growth": 3,
+     "workers": 16,
+     "workers_per_node": 2.36,
+     "every": 40
+    }
+   },
+   "seeds": [
+    43309
+   ],
+   "factions": [
+    [
+     "suits",
+     "hackers"
+    ]
+   ],
+   "config": {
+    "map": "canal_cross"
+   },
+   "voi": {
+    "kind": "adaptive",
+    "vs": "tech_fortress"
+   }
+  },
+  {
+   "name": "voi_o00030",
+   "v": [
+    "v014-harass-p+omni",
+    "v063-masts"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v014-harass-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.2,
+     "all_in": false,
+     "attack_after": 5164,
+     "barracks_at": 7,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 1,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 2
+     },
+     "counter": 0.49,
+     "counter_attack": true,
+     "defend_radius": 13.45,
+     "depot_slack": 5,
+     "doctrine_at": 6799,
+     "expand_at": 3000,
+     "expand_sat": 0.76,
+     "factory_at": 4254,
+     "first_wave": 15,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 6,
+     "harass_at": 2162,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": 7200,
+     "mast_at": 5567,
+     "mast_squad": 4,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 76,
+     "rescout": 2702,
+     "retreat_frac": 0.39,
+     "safe_expand": false,
+     "scout_at": 1200,
+     "sensors": 0,
+     "stage_fwd": 9.17,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": false,
+     "target": "economy",
+     "turret_at": 6399,
+     "turrets": 0,
+     "upgrades": [
+      "mobility"
+     ],
+     "value_compare": true,
+     "wave_growth": 4,
+     "workers": 23,
+     "workers_per_node": 1.93,
+     "every": 60
+    },
+    "omniscient": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v063-masts",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.14,
+     "all_in": false,
+     "attack_after": 9347,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 0,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.09,
+     "counter_attack": false,
+     "defend_radius": 14.39,
+     "depot_slack": 5,
+     "doctrine_at": 7272,
+     "expand_at": 3600,
+     "expand_sat": 0.81,
+     "factory_at": 4265,
+     "first_wave": 15,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 0,
+     "harass_at": 4422,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 2219,
+     "mast_squad": 4,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 1,
+     "regroup": false,
+     "reissue": 105,
+     "rescout": 4036,
+     "retreat_frac": 0.29,
+     "safe_expand": false,
+     "scout_at": 2400,
+     "sensors": 2,
+     "stage_fwd": 5.74,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "masts",
+     "turret_at": 2606,
+     "turrets": 1,
+     "upgrades": [
+      "mobility"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 25,
+     "workers_per_node": 2.09,
+     "every": 40
+    }
+   },
+   "seeds": [
+    43030
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "voi": {
+    "kind": "omni",
+    "twin": "v014-harass-p",
+    "opp": "v063-masts",
+    "pair": 30
+   },
+   "config": {
+    "map": "canal_cross"
+   }
+  },
+  {
+   "name": "voi_o00037",
+   "v": [
+    "normal",
+    "v027-masts-p+omni"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "normal"
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v027-masts-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 0.83,
+     "all_in": true,
+     "attack_after": 9350,
+     "barracks_at": 6,
+     "comp": {
+      "antiarmor": 2,
+      "drone": 1,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 0
+     },
+     "counter": 0.16,
+     "counter_attack": false,
+     "defend_radius": 10.49,
+     "depot_slack": 4,
+     "doctrine_at": 5258,
+     "expand_at": 6000,
+     "expand_sat": 0.68,
+     "factory_at": 4260,
+     "first_wave": 10,
+     "focus_fire": false,
+     "focus_hq": false,
+     "hackers": {
+      "doctrine": "auto"
+     },
+     "harass": 0,
+     "harass_at": 3364,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 2,
+     "jam": true,
+     "lab_at": 4800,
+     "mast_at": 2627,
+     "mast_squad": 7,
+     "max_barracks": 2,
+     "max_bases": 2,
+     "max_factory": 1,
+     "queue_depth": 2,
+     "regroup": true,
+     "reissue": 83,
+     "rescout": 4219,
+     "retreat_frac": 0.18,
+     "safe_expand": true,
+     "scout_at": 2400,
+     "sensors": 3,
+     "stage_fwd": 9.72,
+     "suits": {
+      "doctrine": "fortress"
+     },
+     "sweeps": true,
+     "target": "masts",
+     "turret_at": 3117,
+     "turrets": 1,
+     "upgrades": [
+      "mobility",
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 18,
+     "workers_per_node": 2.21,
+     "every": 100
+    },
+    "omniscient": true
+   },
+   "seeds": [
+    43037
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "voi": {
+    "kind": "omni",
+    "twin": "v027-masts-p",
+    "opp": "normal",
+    "pair": 37
+   },
+   "config": {
+    "map": "long_haul"
+   }
+  },
+  {
+   "name": "voi_o00122",
+   "v": [
+    "v043-tech_overclock-p+omni",
+    "v063-masts"
+   ],
+   "p0": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v043-tech_overclock-p",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.31,
+     "all_in": true,
+     "attack_after": 5655,
+     "barracks_at": 5,
+     "comp": {
+      "antiarmor": 0,
+      "drone": 0,
+      "infantry": 3,
+      "siege": 0,
+      "tank": 4
+     },
+     "counter": 0.73,
+     "counter_attack": false,
+     "defend_radius": 17.57,
+     "depot_slack": 4,
+     "doctrine_at": 2708,
+     "expand_at": 7200,
+     "expand_sat": 0.82,
+     "factory_at": 1706,
+     "first_wave": 12,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "overclock"
+     },
+     "harass": 0,
+     "harass_at": 2953,
+     "hijack": true,
+     "hold_home": true,
+     "home_guard": 4,
+     "jam": true,
+     "lab_at": 2341,
+     "mast_at": 3179,
+     "mast_squad": 3,
+     "max_barracks": 1,
+     "max_bases": 1,
+     "max_factory": 2,
+     "queue_depth": 1,
+     "regroup": true,
+     "reissue": 167,
+     "rescout": 4715,
+     "retreat_frac": 0.19,
+     "safe_expand": false,
+     "scout_at": 2400,
+     "sensors": 2,
+     "stage_fwd": 6.68,
+     "sweeps": false,
+     "target": "hq",
+     "turret_at": 4551,
+     "turrets": 0,
+     "upgrades": [
+      "weapons"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 17,
+     "workers_per_node": 1.52,
+     "every": 120
+    },
+    "omniscient": true
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "v063-masts",
+    "tune": {
+     "adaptive": false,
+     "advantage": 1.14,
+     "all_in": false,
+     "attack_after": 9347,
+     "barracks_at": 8,
+     "comp": {
+      "antiarmor": 1,
+      "drone": 0,
+      "infantry": 4,
+      "siege": 0,
+      "tank": 1
+     },
+     "counter": 0.09,
+     "counter_attack": false,
+     "defend_radius": 14.39,
+     "depot_slack": 5,
+     "doctrine_at": 7272,
+     "expand_at": 3600,
+     "expand_sat": 0.81,
+     "factory_at": 4265,
+     "first_wave": 15,
+     "focus_fire": true,
+     "focus_hq": true,
+     "hackers": {
+      "doctrine": "swarm"
+     },
+     "harass": 0,
+     "harass_at": 4422,
+     "hijack": false,
+     "hold_home": true,
+     "home_guard": 0,
+     "jam": true,
+     "lab_at": -1,
+     "mast_at": 2219,
+     "mast_squad": 4,
+     "max_barracks": 3,
+     "max_bases": 2,
+     "max_factory": 2,
+     "queue_depth": 1,
+     "regroup": false,
+     "reissue": 105,
+     "rescout": 4036,
+     "retreat_frac": 0.29,
+     "safe_expand": false,
+     "scout_at": 2400,
+     "sensors": 2,
+     "stage_fwd": 5.74,
+     "suits": {
+      "doctrine": "none"
+     },
+     "sweeps": false,
+     "target": "masts",
+     "turret_at": 2606,
+     "turrets": 1,
+     "upgrades": [
+      "mobility"
+     ],
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 25,
+     "workers_per_node": 2.09,
+     "every": 40
+    }
+   },
+   "seeds": [
+    43122
+   ],
+   "factions": [
+    [
+     "hackers",
+     "suits"
+    ]
+   ],
+   "voi": {
+    "kind": "omni",
+    "twin": "v043-tech_overclock-p",
+    "opp": "v063-masts",
+    "pair": 122
+   },
+   "config": {
+    "map": "district_two"
+   }
+  }
+ ]
+}

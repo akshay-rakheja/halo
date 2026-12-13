@@ -1,0 +1,159 @@
+{
+ "dev_items": 300,
+ "distinct_ids": 300,
+ "vs_eval_v2": {
+  "eval_items": 300,
+  "id_overlap": 0,
+  "match_id_overlap": 0,
+  "prompt_exact_overlap": 0,
+  "prompt_near_overlap": 0,
+  "eval_seeds_in_dev": [],
+  "system_prompt_identical": true
+ },
+ "vs_eval_pool": {
+  "eval_pool_items": 114104,
+  "prompt_exact_overlap": 0,
+  "prompt_near_overlap": 0
+ },
+ "distinct_prompts_exact": 300,
+ "distinct_prompts_near": 300,
+ "pool_clean": {
+  "items": 22428,
+  "distinct_exact": 22428,
+  "distinct_near": 22428,
+  "exact_overlap_with_eval_v2_or_eval_pool": 0,
+  "near_overlap_with_eval_v2_or_eval_pool": 0,
+  "seeds": [
+   950100,
+   950101,
+   950102,
+   950103,
+   950104,
+   950105,
+   950106,
+   950107,
+   950108
+  ]
+ },
+ "vs_training": [
+  {
+   "file": "traces/league_v2d_run/sft_v2d_cmed/train.jsonl",
+   "rows": 54931,
+   "exact_hits": 0,
+   "near_hits": 0,
+   "seed_classes": {
+    "other": 54931
+   },
+   "system_prompts": 1,
+   "system_prompt_same_as_dev": true
+  },
+  {
+   "file": "traces/league_v2d_run/sft_v2d_cmed/val.jsonl",
+   "rows": 1411,
+   "exact_hits": 0,
+   "near_hits": 0,
+   "seed_classes": {
+    "other": 1411
+   },
+   "system_prompts": 1,
+   "system_prompt_same_as_dev": true
+  },
+  {
+   "file": "traces/league_v2d_run/sft_v2d_c1000/train.jsonl",
+   "rows": 22074,
+   "exact_hits": 0,
+   "near_hits": 0,
+   "seed_classes": {
+    "other": 22074
+   },
+   "system_prompts": 1,
+   "system_prompt_same_as_dev": true
+  },
+  {
+   "file": "traces/league_v2d_run/sft_v2d_c1000/val.jsonl",
+   "rows": 532,
+   "exact_hits": 0,
+   "near_hits": 0,
+   "seed_classes": {
+    "other": 532
+   },
+   "system_prompts": 1,
+   "system_prompt_same_as_dev": true
+  },
+  {
+   "file": "traces/dagger_v2e_rows/sft_v2e/train.jsonl",
+   "rows": 23000,
+   "exact_hits": 0,
+   "near_hits": 0,
+   "seed_classes": {
+    "other": 23000
+   },
+   "system_prompts": 1,
+   "system_prompt_same_as_dev": true
+  },
+  {
+   "file": "traces/dagger_v2e_rows/sft_v2e/val.jsonl",
+   "rows": 640,
+   "exact_hits": 0,
+   "near_hits": 0,
+   "seed_classes": {
+    "other": 640
+   },
+   "system_prompts": 1,
+   "system_prompt_same_as_dev": true
+  }
+ ],
+ "seeds": [
+  950100,
+  950101,
+  950102,
+  950103,
+  950104,
+  950105,
+  950106,
+  950107,
+  950108
+ ],
+ "seeds_ok": true,
+ "games": 36,
+ "all_have_placement": true,
+ "all_v2": true,
+ "min_tick": 4956,
+ "faction": {
+  "suits": 156,
+  "hackers": 144
+ },
+ "map": {
+  "long_haul": 140,
+  "canal_cross": 70,
+  "district_two": 90
+ },
+ "phase": {
+  "late": 151,
+  "mid": 149
+ },
+ "seat": {
+  "1": 146,
+  "0": 154
+ },
+ "seed_counts": {
+  "950100": 25,
+  "950101": 24,
+  "950102": 47,
+  "950103": 25,
+  "950104": 23,
+  "950105": 59,
+  "950106": 40,
+  "950107": 23,
+  "950108": 34
+ },
+ "reference_player": {
+  "normal": 64,
+  "hard": 236
+ },
+ "wait_only_refs": 36,
+ "reference_len": {
+  "max": 8,
+  "p50": 2
+ }
+}

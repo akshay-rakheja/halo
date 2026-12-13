@@ -1,0 +1,41 @@
+{
+ "file": "traces/dagger_v2g_rows/sft_v2g/train.jsonl",
+ "ruleset": "v2",
+ "rows": 19500,
+ "ok": 19500,
+ "error_rows": 0,
+ "distinct_system_prompts": 1,
+ "wait_only_rows": 2881,
+ "duplicate_rows": 0,
+ "sides": {
+  "suits": 9839,
+  "hackers": 9661
+ },
+ "calls_per_row": {
+  "1": 9166,
+  "2": 4322,
+  "3": 2164,
+  "4": 1288,
+  "5": 1034,
+  "6": 861,
+  "7": 432,
+  "8": 150,
+  "9": 56,
+  "10": 21,
+  "11": 6
+ },
+ "tools": {
+  "attack_move": 11355,
+  "train": 8611,
+  "build": 7706,
+  "move": 5725,
+  "wait": 2881,
+  "attack": 2669,
+  "gather": 2399,
+  "use_ability": 1291,
+  "set_rally": 1106,
+  "research": 1051
+ },
+ "max_row_chars": 15119,
+ "errors": []
+}

@@ -1,0 +1,521 @@
+{
+ "batch_id": "eval_rules_sftv3",
+ "purpose": "eval",
+ "_doc": "SFT v3 (q4_0 GGUF from private HF akshayrakheja/neon-brass-gemma4-e2b-sft-v3-gguf, local models dir) with the rules-only prompt vs a frozen pool: scripted easy/normal/hard and five league variants rated (9,000 games, traces/league_v2c/ratings_abc.json) z088-harasser-p 605, z157-turtle-p 802, z285-hunter-p 996, z095-allin-p 1186, z006-rush-p 1472. Eval seeds 900000-900001, both faction orders, 32 games; two llama-servers, one game each at a time.",
+ "base_config": {
+  "map": "res://data/maps/district_one.json",
+  "max_ticks": 36000,
+  "time_mode": "fast"
+ },
+ "seeds": {
+  "start": 900000,
+  "count": 2
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ],
+ "llama_servers": [
+  {
+   "gguf": "local:neon-brass-e2b-sft-v3_q4_0.gguf",
+   "port": 18083,
+   "ctx": 8192,
+   "args": []
+  },
+  {
+   "gguf": "local:neon-brass-e2b-sft-v3_q4_0.gguf",
+   "port": 18084,
+   "ctx": 8192,
+   "args": []
+  }
+ ],
+ "endpoint_concurrency": {
+  "http://127.0.0.1:18083": 1,
+  "http://127.0.0.1:18084": 1
+ },
+ "variants": [
+  {
+   "name": "z088-harasser-p",
+   "archetype": "harasser",
+   "paced": true,
+   "tune": {
+    "advantage": 1.38,
+    "all_in": true,
+    "attack_after": 7310,
+    "barracks_at": 4,
+    "carry_scaled_workers": false,
+    "defend_radius": 10.86,
+    "factory_at": 8481,
+    "first_wave": 8,
+    "focus_hq": false,
+    "harass": 2,
+    "harass_at": 2685,
+    "hijack": true,
+    "max_barracks": 2,
+    "max_factory": 1,
+    "pull_workers": false,
+    "queue_depth": 1,
+    "regroup": false,
+    "reissue": 284,
+    "retreat_frac": 0.16,
+    "scout_at": 4000,
+    "stage_fwd": 6.77,
+    "tank_pref": false,
+    "tank_ratio": 0.2,
+    "target": "army",
+    "value_compare": true,
+    "wave_growth": 2,
+    "workers": 16,
+    "every": 20
+   }
+  },
+  {
+   "name": "z157-turtle-p",
+   "archetype": "turtle",
+   "paced": true,
+   "tune": {
+    "advantage": 1.67,
+    "all_in": false,
+    "attack_after": 10032,
+    "barracks_at": 8,
+    "carry_scaled_workers": true,
+    "defend_radius": 18.23,
+    "factory_at": 5006,
+    "first_wave": 14,
+    "focus_hq": true,
+    "harass": 0,
+    "harass_at": 4064,
+    "hijack": true,
+    "max_barracks": 2,
+    "max_factory": 1,
+    "pull_workers": true,
+    "queue_depth": 3,
+    "regroup": false,
+    "reissue": 291,
+    "retreat_frac": 0.11,
+    "scout_at": 2400,
+    "stage_fwd": 4.38,
+    "tank_pref": true,
+    "tank_ratio": 0.4,
+    "target": "army",
+    "value_compare": true,
+    "wave_growth": 5,
+    "workers": 12,
+    "every": 40
+   }
+  },
+  {
+   "name": "z285-hunter-p",
+   "archetype": "hunter",
+   "paced": true,
+   "tune": {
+    "advantage": 1.52,
+    "all_in": true,
+    "attack_after": 5055,
+    "barracks_at": 5,
+    "carry_scaled_workers": false,
+    "defend_radius": 8.15,
+    "factory_at": 4196,
+    "first_wave": 8,
+    "focus_hq": true,
+    "harass": 0,
+    "harass_at": 2108,
+    "hijack": false,
+    "max_barracks": 2,
+    "max_factory": 2,
+    "pull_workers": false,
+    "queue_depth": 3,
+    "regroup": true,
+    "reissue": 69,
+    "retreat_frac": 0.35,
+    "scout_at": 900,
+    "stage_fwd": 8.78,
+    "tank_pref": false,
+    "tank_ratio": 0.4,
+    "target": "army",
+    "value_compare": false,
+    "wave_growth": 4,
+    "workers": 11,
+    "every": 100
+   }
+  },
+  {
+   "name": "z095-allin-p",
+   "archetype": "allin",
+   "paced": true,
+   "tune": {
+    "advantage": 0.52,
+    "all_in": true,
+    "attack_after": 3259,
+    "barracks_at": 4,
+    "carry_scaled_workers": true,
+    "defend_radius": 9.42,
+    "factory_at": 99999,
+    "first_wave": 12,
+    "focus_hq": true,
+    "harass": 0,
+    "harass_at": 4504,
+    "hijack": true,
+    "max_barracks": 2,
+    "max_factory": 1,
+    "pull_workers": false,
+    "queue_depth": 1,
+    "regroup": false,
+    "reissue": 296,
+    "retreat_frac": 0.0,
+    "scout_at": 900,
+    "stage_fwd": 16.62,
+    "tank_pref": true,
+    "tank_ratio": 0.2,
+    "target": "economy",
+    "value_compare": false,
+    "wave_growth": 2,
+    "workers": 8,
+    "every": 60
+   }
+  },
+  {
+   "name": "z006-rush-p",
+   "archetype": "rush",
+   "paced": true,
+   "tune": {
+    "advantage": 0.12,
+    "all_in": false,
+    "attack_after": 1349,
+    "barracks_at": 4,
+    "carry_scaled_workers": false,
+    "defend_radius": 19.56,
+    "factory_at": 9000,
+    "first_wave": 4,
+    "focus_hq": true,
+    "harass": 0,
+    "harass_at": 3137,
+    "hijack": true,
+    "max_barracks": 2,
+    "max_factory": 1,
+    "pull_workers": true,
+    "queue_depth": 1,
+    "regroup": false,
+    "reissue": 46,
+    "retreat_frac": 0.11,
+    "scout_at": -1,
+    "stage_fwd": 10.6,
+    "tank_pref": true,
+    "tank_ratio": -1.0,
+    "target": "hq",
+    "value_compare": true,
+    "wave_growth": 1,
+    "workers": 7,
+    "every": 20
+   }
+  }
+ ],
+ "timeout_s": 7200,
+ "pairings": [
+  {
+   "name": "sftv3_rules_vs_easy",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18083",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "easy"
+   }
+  },
+  {
+   "name": "sftv3_rules_vs_normal",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18084",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "sftv3_rules_vs_hard",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18083",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard"
+   }
+  },
+  {
+   "name": "sftv3_rules_vs_z088-harasser-p",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18084",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "z088-harasser-p",
+    "tune": {
+     "advantage": 1.38,
+     "all_in": true,
+     "attack_after": 7310,
+     "barracks_at": 4,
+     "carry_scaled_workers": false,
+     "defend_radius": 10.86,
+     "factory_at": 8481,
+     "first_wave": 8,
+     "focus_hq": false,
+     "harass": 2,
+     "harass_at": 2685,
+     "hijack": true,
+     "max_barracks": 2,
+     "max_factory": 1,
+     "pull_workers": false,
+     "queue_depth": 1,
+     "regroup": false,
+     "reissue": 284,
+     "retreat_frac": 0.16,
+     "scout_at": 4000,
+     "stage_fwd": 6.77,
+     "tank_pref": false,
+     "tank_ratio": 0.2,
+     "target": "army",
+     "value_compare": true,
+     "wave_growth": 2,
+     "workers": 16,
+     "every": 20
+    }
+   }
+  },
+  {
+   "name": "sftv3_rules_vs_z157-turtle-p",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18083",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "z157-turtle-p",
+    "tune": {
+     "advantage": 1.67,
+     "all_in": false,
+     "attack_after": 10032,
+     "barracks_at": 8,
+     "carry_scaled_workers": true,
+     "defend_radius": 18.23,
+     "factory_at": 5006,
+     "first_wave": 14,
+     "focus_hq": true,
+     "harass": 0,
+     "harass_at": 4064,
+     "hijack": true,
+     "max_barracks": 2,
+     "max_factory": 1,
+     "pull_workers": true,
+     "queue_depth": 3,
+     "regroup": false,
+     "reissue": 291,
+     "retreat_frac": 0.11,
+     "scout_at": 2400,
+     "stage_fwd": 4.38,
+     "tank_pref": true,
+     "tank_ratio": 0.4,
+     "target": "army",
+     "value_compare": true,
+     "wave_growth": 5,
+     "workers": 12,
+     "every": 40
+    }
+   }
+  },
+  {
+   "name": "sftv3_rules_vs_z285-hunter-p",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18084",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "z285-hunter-p",
+    "tune": {
+     "advantage": 1.52,
+     "all_in": true,
+     "attack_after": 5055,
+     "barracks_at": 5,
+     "carry_scaled_workers": false,
+     "defend_radius": 8.15,
+     "factory_at": 4196,
+     "first_wave": 8,
+     "focus_hq": true,
+     "harass": 0,
+     "harass_at": 2108,
+     "hijack": false,
+     "max_barracks": 2,
+     "max_factory": 2,
+     "pull_workers": false,
+     "queue_depth": 3,
+     "regroup": true,
+     "reissue": 69,
+     "retreat_frac": 0.35,
+     "scout_at": 900,
+     "stage_fwd": 8.78,
+     "tank_pref": false,
+     "tank_ratio": 0.4,
+     "target": "army",
+     "value_compare": false,
+     "wave_growth": 4,
+     "workers": 11,
+     "every": 100
+    }
+   }
+  },
+  {
+   "name": "sftv3_rules_vs_z095-allin-p",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18083",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "z095-allin-p",
+    "tune": {
+     "advantage": 0.52,
+     "all_in": true,
+     "attack_after": 3259,
+     "barracks_at": 4,
+     "carry_scaled_workers": true,
+     "defend_radius": 9.42,
+     "factory_at": 99999,
+     "first_wave": 12,
+     "focus_hq": true,
+     "harass": 0,
+     "harass_at": 4504,
+     "hijack": true,
+     "max_barracks": 2,
+     "max_factory": 1,
+     "pull_workers": false,
+     "queue_depth": 1,
+     "regroup": false,
+     "reissue": 296,
+     "retreat_frac": 0.0,
+     "scout_at": 900,
+     "stage_fwd": 16.62,
+     "tank_pref": true,
+     "tank_ratio": 0.2,
+     "target": "economy",
+     "value_compare": false,
+     "wave_growth": 2,
+     "workers": 8,
+     "every": 60
+    }
+   }
+  },
+  {
+   "name": "sftv3_rules_vs_z006-rush-p",
+   "p0": {
+    "type": "llm",
+    "backend": "llama_server",
+    "base_url": "http://127.0.0.1:18084",
+    "model": "local",
+    "max_think_ms": 20000,
+    "prompt": "rules",
+    "plan": true,
+    "max_commands": 12,
+    "advisor_pick": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal",
+    "variant": "z006-rush-p",
+    "tune": {
+     "advantage": 0.12,
+     "all_in": false,
+     "attack_after": 1349,
+     "barracks_at": 4,
+     "carry_scaled_workers": false,
+     "defend_radius": 19.56,
+     "factory_at": 9000,
+     "first_wave": 4,
+     "focus_hq": true,
+     "harass": 0,
+     "harass_at": 3137,
+     "hijack": true,
+     "max_barracks": 2,
+     "max_factory": 1,
+     "pull_workers": true,
+     "queue_depth": 1,
+     "regroup": false,
+     "reissue": 46,
+     "retreat_frac": 0.11,
+     "scout_at": -1,
+     "stage_fwd": 10.6,
+     "tank_pref": true,
+     "tank_ratio": -1.0,
+     "target": "hq",
+     "value_compare": true,
+     "wave_growth": 1,
+     "workers": 7,
+     "every": 20
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "ledger_v": 1,
+ "runs": {
+  "cloud_smoke_v2-1211-0337": {
+   "run_id": "cloud_smoke_v2-1211-0337",
+   "created": "2026-12-11T08:37:08Z",
+   "batch_sha256": "dc16f3915b3f5efe4246ec4a1d901592191f470b70be13724c0ff5be80f07293",
+   "git_sha": "d6037eb6c22d70380ad92f1e3b0e6f6350253fa9",
+   "game_tree": "a6d5f481a99861e0033da53f18c9ae5a3e197c23",
+   "repo": "akshayrakheja/neon-brass-cloud-runs",
+   "split": {
+    "cloud_shards": 2,
+    "local_rate": 0.0,
+    "cloud_rate": 10.0,
+    "overhead_min": 4.0,
+    "canaries": 6,
+    "run_id": "cloud_smoke_v2-1211-0337"
+   },
+   "games_total": 100,
+   "eta_min": 9.0,
+   "canary_ids": [
+    "g00290__sh__s40290",
+    "g00906__sh__s40906",
+    "g01480__sh__s41480",
+    "g02094__sh__s42094",
+    "g02707__sh__s42707",
+    "voi_f00145__hs__s43145"
+   ],
+   "shards": [
+    {
+     "name": "local",
+     "kind": "local",
+     "games": 6,
+     "canaries": 6,
+     "file": "traces/cloud/cloud_smoke_v2-1211-0337/shards/local.json",
+     "sha256": "1b80b764e073065c232caf097b42800f3c8f29171751f0034b59547837648639",
+     "eta_min": 0.6
+    },
+    {
+     "name": "c000",
+     "kind": "cloud",
+     "games": 50,
+     "canaries": 3,
+     "file": "traces/cloud/cloud_smoke_v2-1211-0337/shards/c000.json",
+     "sha256": "2118195a39a0fc8b9d184ffc21f4bfe31a451570b76b0d94cdddf1feb31d1ee0",
+     "eta_min": 9.0
+    },
+    {
+     "name": "c001",
+     "kind": "cloud",
+     "games": 50,
+     "canaries": 3,
+     "file": "traces/cloud/cloud_smoke_v2-1211-0337/shards/c001.json",
+     "sha256": "3de5aacf003aaf21de46519d2bc01de75bf54e12eaa0aeb88d6ec6d5118ef9cc",
+     "eta_min": 9.0
+    }
+   ],
+   "jobs": {
+    "c000": {
+     "job_id": "6b1bb7b71d2c2e31c0b5da20",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1bb7b71d2c2e31c0b5da20",
+     "flavor": "cpu-upgrade",
+     "price_per_hour": 0.03,
+     "timeout_s": 1740,
+     "soft_deadline_s": 1080,
+     "eta_min": 9.0,
+     "launched_at": "2026-12-11T08:43:36Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T08:43:35Z",
+     "started_at": "2026-12-11T08:43:53Z",
+     "finished_at": "2026-12-11T08:52:01Z",
+     "billed_min": 9,
+     "cost_usd": 0.0045
+    },
+    "c001": {
+     "job_id": "6b1bb7b87e960a4a6337f04e",
+     "url": "https://huggingface.co/jobs/akshayrakheja/6b1bb7b87e960a4a6337f04e",
+     "flavor": "cpu-xl",
+     "price_per_hour": 1.0000200000000001,
+     "timeout_s": 1500,
+     "soft_deadline_s": 840,
+     "eta_min": 6.5,
+     "launched_at": "2026-12-11T08:43:36Z",
+     "stage": "COMPLETED",
+     "message": null,
+     "created_at": "2026-12-11T08:43:36Z",
+     "started_at": "2026-12-11T08:44:03Z",
+     "finished_at": "2026-12-11T08:46:13Z",
+     "billed_min": 3,
+     "cost_usd": 0.05
+    }
+   },
+   "events": [
+    {
+     "t": "2026-12-11T08:37:08Z",
+     "what": "split",
+     "shards": 3
+    },
+    {
+     "t": "2026-12-11T08:43:36Z",
+     "what": "launch",
+     "shard": "c000",
+     "job_id": "6b1bb7b71d2c2e31c0b5da20",
+     "flavor": "cpu-upgrade"
+    },
+    {
+     "t": "2026-12-11T08:43:36Z",
+     "what": "launch",
+     "shard": "c001",
+     "job_id": "6b1bb7b87e960a4a6337f04e",
+     "flavor": "cpu-xl"
+    },
+    {
+     "t": "2026-12-11T08:43:39Z",
+     "what": "local_start",
+     "shard": "local",
+     "parallel": 2,
+     "host": {
+      "node": "Akshays-Mac-mini.local",
+      "system": "Darwin",
+      "machine": "arm64",
+      "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+      "cpus": 10,
+      "godot": "4.7.2.stable.official.ed1daf0bf"
+     }
+    },
+    {
+     "t": "2026-12-11T08:44:19Z",
+     "what": "local_end",
+     "shard": "local",
+     "exit": 0,
+     "wall_s": 40.1
+    },
+    {
+     "t": "2026-12-11T08:52:26Z",
+     "what": "all_jobs_ended",
+     "cost_usd": 0.0545
+    },
+    {
+     "t": "2026-12-11T08:52:38Z",
+     "what": "collect",
+     "gate": "pass",
+     "ok": 100,
+     "missing": 0,
+     "failed": 0
+    },
+    {
+     "t": "2026-12-11T08:53:44Z",
+     "what": "cancel_all",
+     "cancelled": []
+    }
+   ],
+   "code": {
+    "path": "code/d6037eb6c22d70380ad92f1e3b0e6f6350253fa9.tar.gz",
+    "sha256": "0d57e93e8a302324de89daa0b1157f1ed5078caef0c0e91bc0ec4053a5ce54a1",
+    "bytes": 56787363
+   },
+   "runner": {
+    "path": "runner/job_entry-6f742acb367e79bb.py",
+    "sha256": "6f742acb367e79bbc3129f0f9b835dcc6bfd910051899c0616dfbf013f7bc616"
+   },
+   "launch": {
+    "t": "2026-12-11T08:43:35Z",
+    "image": "python:3.12-slim",
+    "verify": false,
+    "checkpoint_min": 15.0,
+    "scheduling_timeout": "30m",
+    "max_cost_usd": 1.0,
+    "expected_cost_usd": 0.113,
+    "worst_cost_usd": 0.431
+   },
+   "totals": {
+    "jobs": 2,
+    "running": 0,
+    "terminal": 2,
+    "cost_usd": 0.0545,
+    "billed_min": 12
+   },
+   "collect": {
+    "t": "2026-12-11T08:52:38Z",
+    "out": "/Users/akshayrakheja/Documents/neon-brass/.claude/worktrees/agent-a415734d6063f288b/traces/cloud/cloud_smoke_v2-1211-0337/merged/cloud_smoke_v2",
+    "ok": 100,
+    "failed": 0,
+    "missing": 0,
+    "unexpected": 0,
+    "quarantined": 0,
+    "gate": "pass",
+    "gate_compared": 6,
+    "gate_different": [],
+    "problems": {},
+    "rerun": null
+   }
+  }
+ },
+ "batch": "harness/batches/cloud_smoke_v2.json",
+ "batch_id": "cloud_smoke_v2"
+}

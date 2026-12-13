@@ -1,0 +1,31 @@
+{
+ "_doc": "Ruleset v2 global rules (docs/spec-v2.md). Times in ticks (20/s); distances in milli-tiles unless named *_tiles; pct values are integer percent.",
+ "ruleset": "v2",
+ "start_brass": 500,
+ "start_workers": 4,
+ "pop_max": 60,
+ "max_queue": 5,
+ "max_ticks": 72000,
+ "fog_interval": 10,
+ "scan_interval": 5,
+ "damage_jitter_pct": 25,
+ "event_keep_ticks": 600,
+ "deposit_range": 900,
+ "gather_range": 1300,
+ "build_range": 900,
+ "node_search_tiles": 16,
+ "node_miners": 1,
+ "miner_wait_switch_ticks": 20,
+ "base_radius_tiles": 10,
+ "damage_table": {
+  "_doc": "weapon -> armour class -> percent of damage dealt",
+  "rifle":  {"light": 100, "armoured": 50,  "structure": 50},
+  "cannon": {"light": 100, "armoured": 100, "structure": 150},
+  "charge": {"light": 40,  "armoured": 200, "structure": 150},
+  "blast":  {"light": 100, "armoured": 50,  "structure": 250},
+  "bolt":   {"light": 100, "armoured": 75,  "structure": 50}
+ },
+ "mast": {"capture_radius": 3000, "capture_ticks": 300, "income": 5, "income_ticks": 100, "vision": 6000, "victory_ticks": 4800},
+ "default_map": "district_two",
+ "map_pool": ["district_two", "canal_cross", "long_haul"]
+}

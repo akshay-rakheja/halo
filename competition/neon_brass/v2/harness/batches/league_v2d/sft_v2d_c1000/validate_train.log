@@ -1,0 +1,41 @@
+{
+ "file": "traces/league_v2d_run/sft_v2d_c1000/train.jsonl",
+ "ruleset": "v2",
+ "rows": 22074,
+ "ok": 22074,
+ "error_rows": 0,
+ "distinct_system_prompts": 1,
+ "wait_only_rows": 3944,
+ "duplicate_rows": 0,
+ "sides": {
+  "hackers": 11199,
+  "suits": 10875
+ },
+ "calls_per_row": {
+  "1": 9857,
+  "2": 5579,
+  "3": 3444,
+  "4": 1834,
+  "5": 775,
+  "6": 386,
+  "7": 126,
+  "8": 49,
+  "9": 16,
+  "10": 3,
+  "11": 5
+ },
+ "tools": {
+  "attack_move": 14059,
+  "train": 12417,
+  "set_rally": 5550,
+  "wait": 3944,
+  "gather": 3115,
+  "attack": 2974,
+  "move": 1802,
+  "build": 1753,
+  "use_ability": 489,
+  "research": 274
+ },
+ "max_row_chars": 15516,
+ "errors": []
+}

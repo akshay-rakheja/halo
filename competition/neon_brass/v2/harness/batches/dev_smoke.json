@@ -1,0 +1,12 @@
+{
+  "batch_id": "dev_smoke",
+  "base_config": {"max_ticks": 3000, "time_mode": "fast"},
+  "dev_fakes": true,
+  "pairings": [
+    {"name": "bot_vs_bot", "p0": {"type": "scripted"}, "p1": {"type": "scripted", "level": "hard"}},
+    {"name": "fakellm_vs_bot", "p0": {"type": "dev_llm", "latency_ms": 40}, "p1": {"type": "scripted"}}
+  ],
+  "seeds": {"start": 1, "count": 2},
+  "factions": [["hackers", "suits"], ["suits", "hackers"]],
+  "verify_replays": true
+}
