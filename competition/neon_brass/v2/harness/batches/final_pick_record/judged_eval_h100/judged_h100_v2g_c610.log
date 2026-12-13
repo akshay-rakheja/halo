@@ -1,0 +1,32 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rhdeck/main/ap-myQvnJDmJdREEFUhPMH04a
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/cloud/m
+│   odal_eval.py
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/eval_sp
+│   lit.json
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/tool_sc
+│   hema.py
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/common.
+│   py
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/validat
+│   e_sft.py
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/halo_ta
+│   sk
+├── ✓ Created Function eval_l40s.
+├── ✓ Created Function eval_l4.
+└── ✓ Created Function eval_h100.
++ python3 /nb/halo_task/eval.py --model /mnt/nb/merged/neon-brass-e2b-sft-v2g-c610 --items hf://akshayrakheja/neon-brass-decision-eval:eval_v2.jsonl --seeds 0 1 2 --out /mnt/nb/evals/judged_h100/neon-brass-e2b-sft-v2g-c610.replies.jsonl
+== /mnt/nb/merged/neon-brass-e2b-sft-v2g-c610 rc=0
+{"ruleset": "v2", "items": 300, "agreement": 0.2906, "mean": {"agreement": 0.2906, "valid_call_rate": 0.9897, "clean_rate": 0.9856, "parse_rate": 1.0, "plan_rate": 0.9544}}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/rhdeck/main/ap-myQvnJDmJdREEFUhPMH04a
+exit 0 wall_s 458

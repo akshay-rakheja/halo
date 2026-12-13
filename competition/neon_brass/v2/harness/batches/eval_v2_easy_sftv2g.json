@@ -1,0 +1,58 @@
+{
+  "batch_id": "eval_v2_easy_sftv2g",
+  "purpose": "eval",
+  "_doc": "SFT v2g checkpoint c610 (DAgger round 2 on the v2f c360 student: a fresh LoRA on merged v2f c360, split v2g, Modal; step 610 of 610; picked by the final-day rule in dev_grpo_v2_ckpt.json: dev items + 30 dev games at real latency on L4). q4_0 GGUF neon-brass-e2b-sft-v2g-c610_q4_0.gguf (sha256 82c8dd64..., nb-runs /gguf). Otherwise eval_v2_sftv2f's setup exactly (LLM seat: rules-only prompt, PLAN line, 12 commands, no advisor; ruleset v2, map pool, eval seeds 900000-900004, both faction orders), so the rows compare directly. Opponent: scripted easy.",
+  "base_config": {
+    "ruleset": "v2",
+    "map": "pool",
+    "max_ticks": 36000,
+    "time_mode": "fast"
+  },
+  "seeds": {
+    "start": 900000,
+    "count": 5
+  },
+  "factions": [
+    [
+      "hackers",
+      "suits"
+    ],
+    [
+      "suits",
+      "hackers"
+    ]
+  ],
+  "pairings": [
+    {
+      "name": "sftv2g_rules_vs_easy",
+      "p0": {
+        "type": "llm",
+        "backend": "llama_server",
+        "base_url": "http://127.0.0.1:18083",
+        "model": "local",
+        "max_think_ms": 20000,
+        "prompt": "rules",
+        "plan": true,
+        "max_commands": 12,
+        "advisor": false,
+        "advisor_pick": false
+      },
+      "p1": {
+        "type": "scripted",
+        "level": "easy"
+      }
+    }
+  ],
+  "endpoint_concurrency": {
+    "http://127.0.0.1:18083": 1
+  },
+  "llama_servers": [
+    {
+      "gguf": "local:neon-brass-e2b-sft-v2g-c610_q4_0.gguf",
+      "port": 18083,
+      "ctx": 8192,
+      "args": []
+    }
+  ],
+  "timeout_s": 7200
+}

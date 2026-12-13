@@ -1,0 +1,2157 @@
+{
+ "real_L4/v2f_c360": {
+  "dirs": [
+   "traces/dev_real/v2f_c360_nh",
+   "traces/dev_real/v2f_c360_easy"
+  ],
+  "games": 30,
+  "wins": 2,
+  "mean_return": 1.8881,
+  "matches": [
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9282,
+    "reason": null,
+    "returns": [
+     1.8752,
+     7.78839999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7404,
+    "reason": null,
+    "returns": [
+     1.1434,
+     5.7174
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10437,
+    "reason": null,
+    "returns": [
+     2.9233,
+     7.53889999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10065,
+    "reason": null,
+    "returns": [
+     1.8192,
+     7.32799999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8125,
+    "reason": null,
+    "returns": [
+     0.788399999999999,
+     6.72239999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 6739,
+    "reason": null,
+    "returns": [
+     0.428199999999998,
+     5.04979999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9205,
+    "reason": null,
+    "returns": [
+     0.927900000000001,
+     6.65089999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8153,
+    "reason": null,
+    "returns": [
+     0.882599999999999,
+     5.26579999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9373,
+    "reason": null,
+    "returns": [
+     2.12,
+     8.53119999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7032,
+    "reason": null,
+    "returns": [
+     1.6221,
+     6.07669999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9245,
+    "reason": null,
+    "returns": [
+     2.1253,
+     6.78509999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7948,
+    "reason": null,
+    "returns": [
+     0.929199999999998,
+     5.75219999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9741,
+    "reason": null,
+    "returns": [
+     2.0138,
+     8.38019999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7736,
+    "reason": null,
+    "returns": [
+     -0.000600000000000378,
+     6.33539999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 7500,
+    "reason": null,
+    "returns": [
+     3.6566,
+     2.01839999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9482,
+    "reason": null,
+    "returns": [
+     1.3525,
+     7.00109999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8385,
+    "reason": null,
+    "returns": [
+     0.584899999999999,
+     6.82389999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7791,
+    "reason": null,
+    "returns": [
+     0.979399999999997,
+     6.13459999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10420,
+    "reason": null,
+    "returns": [
+     0.7981,
+     7.34309999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7586,
+    "reason": null,
+    "returns": [
+     -0.415299999999999,
+     4.88909999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8828,
+    "reason": null,
+    "returns": [
+     2.1866,
+     5.112
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10807,
+    "reason": null,
+    "returns": [
+     2.3005,
+     5.82769999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8427,
+    "reason": null,
+    "returns": [
+     0.885400000000001,
+     4.3502
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9400,
+    "reason": null,
+    "returns": [
+     1.1922,
+     4.50799999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8990,
+    "reason": null,
+    "returns": [
+     2.4529,
+     5.79509999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 36000,
+    "reason": null,
+    "returns": [
+     15.0972,
+     11.7788000000001
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8666,
+    "reason": null,
+    "returns": [
+     2.4709,
+     5.1989
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9800,
+    "reason": null,
+    "returns": [
+     1.6507,
+     5.1609
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8530,
+    "reason": null,
+    "returns": [
+     0.5659,
+     4.4929
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9228,
+    "reason": null,
+    "returns": [
+     1.28720000000001,
+     4.40679999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   }
+  ]
+ },
+ "real_L4/v2g_c610": {
+  "dirs": [
+   "traces/dev_real/v2g_c610_nh",
+   "traces/dev_real/v2g_c610_easy"
+  ],
+  "games": 30,
+  "wins": 5,
+  "mean_return": 2.8174,
+  "matches": [
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8936,
+    "reason": null,
+    "returns": [
+     1.4158,
+     7.66719999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7180,
+    "reason": null,
+    "returns": [
+     0.8498,
+     5.5618
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 11114,
+    "reason": null,
+    "returns": [
+     1.8119,
+     8.30269999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9055,
+    "reason": null,
+    "returns": [
+     0.615600000000002,
+     6.52199999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9119,
+    "reason": null,
+    "returns": [
+     0.807,
+     7.75899999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8598,
+    "reason": null,
+    "returns": [
+     0.723599999999998,
+     7.13079999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9474,
+    "reason": null,
+    "returns": [
+     0.8195,
+     6.99089999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8792,
+    "reason": null,
+    "returns": [
+     0.815800000000001,
+     6.16459999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8037,
+    "reason": null,
+    "returns": [
+     1.5585,
+     7.08249999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8084,
+    "reason": null,
+    "returns": [
+     1.7228,
+     7.196
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9982,
+    "reason": null,
+    "returns": [
+     2.1904,
+     7.50539999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10277,
+    "reason": null,
+    "returns": [
+     3.3794,
+     7.3352
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9910,
+    "reason": null,
+    "returns": [
+     1.32,
+     8.31319999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9281,
+    "reason": null,
+    "returns": [
+     0.912899999999997,
+     7.41129999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10268,
+    "reason": null,
+    "returns": [
+     1.9363,
+     7.63369999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9593,
+    "reason": null,
+    "returns": [
+     1.8226,
+     6.77139999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8925,
+    "reason": null,
+    "returns": [
+     0.604799999999999,
+     7.54939999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8193,
+    "reason": null,
+    "returns": [
+     0.8052,
+     6.93439999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 17301,
+    "reason": null,
+    "returns": [
+     5.1752,
+     5.82619999999995
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7681,
+    "reason": null,
+    "returns": [
+     0.548600000000003,
+     5.03919999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 16636,
+    "reason": null,
+    "returns": [
+     9.9488,
+     7.35059999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10512,
+    "reason": null,
+    "returns": [
+     1.94579999999999,
+     5.52979999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9433,
+    "reason": null,
+    "returns": [
+     1.0791,
+     4.84609999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 14352,
+    "reason": null,
+    "returns": [
+     7.6406,
+     3.997
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 15730,
+    "reason": null,
+    "returns": [
+     6.1747,
+     10.5525
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 22060,
+    "reason": null,
+    "returns": [
+     12.6467,
+     9.17130000000003
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 15544,
+    "reason": null,
+    "returns": [
+     4.62019999999998,
+     9.35079999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 14639,
+    "reason": null,
+    "returns": [
+     7.5983,
+     4.6169
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 12487,
+    "reason": null,
+    "returns": [
+     1.6542,
+     6.23459999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10941,
+    "reason": null,
+    "returns": [
+     1.3768,
+     5.00019999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   }
+  ]
+ },
+ "real_L4/grpo_s50": {
+  "dirs": [
+   "traces/dev_real/grpo_s50_nh",
+   "traces/dev_real/grpo_s50_easy"
+  ],
+  "games": 30,
+  "wins": 4,
+  "mean_return": 2.5193,
+  "matches": [
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10154,
+    "reason": null,
+    "returns": [
+     2.1858,
+     9.01579999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7494,
+    "reason": null,
+    "returns": [
+     0.918399999999999,
+     6.10859999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9520,
+    "reason": null,
+    "returns": [
+     2.6391,
+     6.57189999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10459,
+    "reason": null,
+    "returns": [
+     2.6246,
+     7.69859999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8220,
+    "reason": null,
+    "returns": [
+     0.729400000000002,
+     6.72119999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8831,
+    "reason": null,
+    "returns": [
+     0.971499999999998,
+     7.22169999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9578,
+    "reason": null,
+    "returns": [
+     0.990799999999999,
+     6.56499999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7408,
+    "reason": null,
+    "returns": [
+     0.5203,
+     4.93789999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8575,
+    "reason": null,
+    "returns": [
+     2.5742,
+     7.50139999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 6444,
+    "reason": null,
+    "returns": [
+     0.912499999999998,
+     5.5101
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9399,
+    "reason": null,
+    "returns": [
+     1.5002,
+     7.03119999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 12187,
+    "reason": null,
+    "returns": [
+     3.59709999999999,
+     8.4711
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9443,
+    "reason": null,
+    "returns": [
+     2.0175,
+     7.97049999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8066,
+    "reason": null,
+    "returns": [
+     0.404799999999998,
+     6.69059999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10378,
+    "reason": null,
+    "returns": [
+     2.906,
+     6.94939999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 11635,
+    "reason": null,
+    "returns": [
+     6.39519999999999,
+     3.03779999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__hs__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8475,
+    "reason": null,
+    "returns": [
+     0.679600000000001,
+     7.03359999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_hard__sh__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7239,
+    "reason": null,
+    "returns": [
+     0.252200000000001,
+     5.72199999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__hs__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9073,
+    "reason": null,
+    "returns": [
+     1.1958,
+     6.23339999999998
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_grpo_v2_vs_normal__sh__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8275,
+    "reason": null,
+    "returns": [
+     0.6837,
+     5.63989999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9679,
+    "reason": null,
+    "returns": [
+     1.9453,
+     5.8085
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 20846,
+    "reason": null,
+    "returns": [
+     3.16710000000001,
+     9.6797
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8817,
+    "reason": null,
+    "returns": [
+     0.997300000000002,
+     4.28469999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 16100,
+    "reason": null,
+    "returns": [
+     2.4582,
+     7.03999999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 24873,
+    "reason": null,
+    "returns": [
+     10.3127,
+     11.3490999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10060,
+    "reason": null,
+    "returns": [
+     2.5914,
+     6.2798
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 15215,
+    "reason": null,
+    "returns": [
+     8.1017,
+     6.4833
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 22870,
+    "reason": null,
+    "returns": [
+     9.60470000000002,
+     8.93590000000001
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8759,
+    "reason": null,
+    "returns": [
+     0.513400000000002,
+     4.5216
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9954,
+    "reason": null,
+    "returns": [
+     1.1897,
+     4.71929999999999
+    ],
+    "git_sha": "0c691d810882a6d527ab99c597a463c03896d745"
+   }
+  ]
+ },
+ "mac_latency_secondary/v2f_c360": {
+  "dirs": [
+   "traces/dev_ckpt_v2f/c360",
+   "traces/dev_easy/v2f_c360"
+  ],
+  "games": 30,
+  "wins": 1,
+  "mean_return": 0.93,
+  "matches": [
+   {
+    "match_id": "dev_v2f_vs_hard__hs__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8174,
+    "reason": null,
+    "returns": [
+     0.9207,
+     6.61389999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__sh__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8949,
+    "reason": null,
+    "returns": [
+     1.3013,
+     7.58249999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__hs__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9521,
+    "reason": null,
+    "returns": [
+     1.4997,
+     6.53629999999998
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__sh__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7669,
+    "reason": null,
+    "returns": [
+     1.3879,
+     4.86129999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__hs__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8149,
+    "reason": null,
+    "returns": [
+     0.4415,
+     6.56349999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__sh__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 6717,
+    "reason": null,
+    "returns": [
+     0.0510999999999999,
+     5.04329999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__hs__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9931,
+    "reason": null,
+    "returns": [
+     0.4485,
+     7.23849999999997
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__sh__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7528,
+    "reason": null,
+    "returns": [
+     0.3293,
+     4.64189999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__hs__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8154,
+    "reason": null,
+    "returns": [
+     1.1543,
+     7.24169999999998
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__sh__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8664,
+    "reason": null,
+    "returns": [
+     0.2421,
+     7.86109999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__hs__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9399,
+    "reason": null,
+    "returns": [
+     1.5243,
+     7.03889999999998
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__sh__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7120,
+    "reason": null,
+    "returns": [
+     1.1138,
+     4.84119999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__hs__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9086,
+    "reason": null,
+    "returns": [
+     0.8696,
+     7.56759999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__sh__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7544,
+    "reason": null,
+    "returns": [
+     0.476299999999999,
+     5.97049999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__hs__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10018,
+    "reason": null,
+    "returns": [
+     0.8813,
+     7.23389999999998
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__sh__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9963,
+    "reason": null,
+    "returns": [
+     0.4314,
+     6.81439999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__hs__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9179,
+    "reason": null,
+    "returns": [
+     -0.3038,
+     7.64479999999998
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_hard__sh__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8314,
+    "reason": null,
+    "returns": [
+     0.6176,
+     6.73679999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__hs__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8955,
+    "reason": null,
+    "returns": [
+     0.274399999999999,
+     6.42819999999998
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_v2f_vs_normal__sh__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7966,
+    "reason": null,
+    "returns": [
+     0.2764,
+     5.19239999999999
+    ],
+    "git_sha": "fbffff1bbbe80b9ebbcd494aea62cc4b87ba015f"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10778,
+    "reason": null,
+    "returns": [
+     1.2161,
+     6.2899
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10051,
+    "reason": null,
+    "returns": [
+     1.049,
+     5.33479999999999
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8389,
+    "reason": null,
+    "returns": [
+     0.0850000000000002,
+     4.245
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8789,
+    "reason": null,
+    "returns": [
+     0.502500000000001,
+     4.11389999999999
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8694,
+    "reason": null,
+    "returns": [
+     1.4552,
+     5.68559999999999
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10524,
+    "reason": null,
+    "returns": [
+     1.658,
+     6.5708
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9107,
+    "reason": null,
+    "returns": [
+     0.7071,
+     5.27769999999999
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 18480,
+    "reason": null,
+    "returns": [
+     6.7285,
+     6.9857
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9299,
+    "reason": null,
+    "returns": [
+     -0.3255,
+     4.76529999999999
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 11520,
+    "reason": null,
+    "returns": [
+     0.887499999999999,
+     5.20569999999999
+    ],
+    "git_sha": "13997838570cc359ff611bc6458211aec8d1fe39"
+   }
+  ]
+ },
+ "mac_latency_secondary/v2g_c610": {
+  "dirs": [
+   "traces/dev_ckpt_v2g/c610_mac",
+   "traces/dev_easy/v2g_c610_mac"
+  ],
+  "games": 30,
+  "wins": 2,
+  "mean_return": 1.2414,
+  "matches": [
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8803,
+    "reason": null,
+    "returns": [
+     1.1401,
+     7.22689999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950010",
+    "opponent": "scripted:hard",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7437,
+    "reason": null,
+    "returns": [
+     0.4863,
+     5.78889999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10501,
+    "reason": null,
+    "returns": [
+     2.197,
+     7.27499999999997
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950010",
+    "opponent": "scripted:normal",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7461,
+    "reason": null,
+    "returns": [
+     0.7306,
+     4.64899999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7826,
+    "reason": null,
+    "returns": [
+     -0.0444000000000001,
+     6.05299999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950011",
+    "opponent": "scripted:hard",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8034,
+    "reason": null,
+    "returns": [
+     0.0892999999999999,
+     6.36169999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9106,
+    "reason": null,
+    "returns": [
+     0.1698,
+     6.66899999999998
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950011",
+    "opponent": "scripted:normal",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8016,
+    "reason": null,
+    "returns": [
+     0.2646,
+     5.31059999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8895,
+    "reason": null,
+    "returns": [
+     1.273,
+     8.12979999999998
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950012",
+    "opponent": "scripted:hard",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 6738,
+    "reason": null,
+    "returns": [
+     1.0125,
+     5.53109999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9142,
+    "reason": null,
+    "returns": [
+     1.699,
+     6.91599999999998
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950012",
+    "opponent": "scripted:normal",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 11691,
+    "reason": null,
+    "returns": [
+     2.2373,
+     8.5873
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8565,
+    "reason": null,
+    "returns": [
+     0.9747,
+     7.21209999999998
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950013",
+    "opponent": "scripted:hard",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 6940,
+    "reason": null,
+    "returns": [
+     0.0623999999999998,
+     5.5166
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10937,
+    "reason": null,
+    "returns": [
+     1.0384,
+     7.57959999999997
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950013",
+    "opponent": "scripted:normal",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8400,
+    "reason": null,
+    "returns": [
+     1.3508,
+     5.67979999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__hs__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 8578,
+    "reason": null,
+    "returns": [
+     0.2142,
+     7.15379999999998
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_hard__sh__s950014",
+    "opponent": "scripted:hard",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 7784,
+    "reason": null,
+    "returns": [
+     0.3351,
+     6.23169999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__hs__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9331,
+    "reason": null,
+    "returns": [
+     0.3248,
+     6.84239999999998
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_v2g_vs_normal__sh__s950014",
+    "opponent": "scripted:normal",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9378,
+    "reason": null,
+    "returns": [
+     0.4208,
+     6.60259999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9964,
+    "reason": null,
+    "returns": [
+     0.839300000000001,
+     6.0899
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950010",
+    "opponent": "scripted:easy",
+    "seed": 950010,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 18493,
+    "reason": null,
+    "returns": [
+     5.6497,
+     7.09729999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9747,
+    "reason": null,
+    "returns": [
+     0.188,
+     5.1418
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950011",
+    "opponent": "scripted:easy",
+    "seed": 950011,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 9876,
+    "reason": null,
+    "returns": [
+     0.267,
+     4.57239999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 10403,
+    "reason": null,
+    "returns": [
+     2.072,
+     6.46739999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950012",
+    "opponent": "scripted:easy",
+    "seed": 950012,
+    "status": "ok",
+    "winner": 0,
+    "ticks": 23292,
+    "reason": null,
+    "returns": [
+     6.7544,
+     9.211
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 11627,
+    "reason": null,
+    "returns": [
+     1.4506,
+     6.98399999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950013",
+    "opponent": "scripted:easy",
+    "seed": 950013,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 19987,
+    "reason": null,
+    "returns": [
+     2.7427,
+     10.0215
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__hs__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 12522,
+    "reason": null,
+    "returns": [
+     0.740799999999999,
+     6.15839999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   },
+   {
+    "match_id": "dev_easy_vs_easy__sh__s950014",
+    "opponent": "scripted:easy",
+    "seed": 950014,
+    "status": "ok",
+    "winner": 1,
+    "ticks": 11657,
+    "reason": null,
+    "returns": [
+     0.5622,
+     5.28539999999999
+    ],
+    "git_sha": "132406bfec428189305c05f6cfeea47965b45aed"
+   }
+  ]
+ }
+}

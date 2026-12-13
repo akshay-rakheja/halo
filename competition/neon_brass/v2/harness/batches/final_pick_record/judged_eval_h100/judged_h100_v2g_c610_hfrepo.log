@@ -1,0 +1,32 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rhdeck/main/ap-JQc1zI9AYNz8AxmYBOW2LZ
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/cloud/m
+│   odal_eval.py
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/eval_sp
+│   lit.json
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/tool_sc
+│   hema.py
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/validat
+│   e_sft.py
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/common.
+│   py
+├── ✓ Uploaded 
+│   /Users/akshayrakheja/orca/workspaces/neon-brass/snaggletooth/harness/halo_ta
+│   sk
+├── ✓ Created Function eval_l40s.
+├── ✓ Created Function eval_l4.
+└── ✓ Created Function eval_h100.
++ python3 /nb/halo_task/eval.py --model akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610-merged --items hf://akshayrakheja/neon-brass-decision-eval:eval_v2.jsonl --seeds 0 1 2 --out /mnt/nb/evals/judged_h100/neon-brass-gemma4-e2b-sft-v2g-c610-merged.replies.jsonl
+== akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610-merged rc=0
+{"ruleset": "v2", "items": 300, "agreement": 0.2906, "mean": {"agreement": 0.2906, "valid_call_rate": 0.9897, "clean_rate": 0.9856, "parse_rate": 1.0, "plan_rate": 0.9544}}
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-13T16:16:21-0500 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/rhdeck/main/ap-JQc1zI9AYNz8AxmYBOW2LZ
+exit 0 wall_s 694

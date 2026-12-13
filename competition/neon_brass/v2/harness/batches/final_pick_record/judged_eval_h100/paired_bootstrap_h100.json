@@ -1,0 +1,32 @@
+{
+ "items": 300,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "hardware": "H100 (Modal), halo:hopper-1.3.0 image",
+ "bootstrap": "paired over items, 10000 resamples, rng seed 0, 95% percentile CI",
+ "replies_sha256": {
+  "gemma-4-E2B-it.replies.jsonl": "6224a97042932f056200cd3e95d1e02e7c9c98936193078a408cd1821ee4a149",
+  "neon-brass-e2b-sft-v2g-c610.replies.jsonl": "60b7db903ab5399191e582a69c035b9cbb7f2ee21ffc6447f4b5d28215c22b9c"
+ },
+ "mean": {
+  "base": 0.0801,
+  "v2g_c610": 0.2906
+ },
+ "paired": {
+  "v2g_c610-base": {
+   "diff": 0.2106,
+   "ci95": [
+    0.1737,
+    0.2482
+   ]
+  }
+ },
+ "items_better_worse_equal": [
+  138,
+  35,
+  127
+ ]
+}

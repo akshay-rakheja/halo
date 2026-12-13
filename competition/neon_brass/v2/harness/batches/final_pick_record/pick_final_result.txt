@@ -1,0 +1,6 @@
+cand         agree  valid  parse   games wins     ret  gate1 gate2
+inc_v2f_c360  0.2841 0.9844 1.0000   30/30    2   1.888   True  True
+v2g_c300    0.2487 0.9886 1.0000     -/-    -     nan  False False
+v2g_c610    0.2691 0.9893 1.0000   30/30    5   2.817   True  True
+grpo_s50    0.2854 0.9878 1.0000   30/30    4   2.519   True  True
+pick: v2g_c610
