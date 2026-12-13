@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: google/gemma-4-E2B-it
 - Category (optimization tracks): n/a (post-training)
 - Reference row (optimization tracks): n/a (post-training)
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
+- Best-use tracks: modal
 - Team lead: @akshay-rakheja
 - Branch of the public fork that holds the final code: work
 
@@ -62,6 +62,8 @@ python3 competition/neon_brass/halo_task/eval.py --model akshayrakheja/neon-bras
 
 It needs one H100 and takes about 10 minutes. The same command with `--model google/gemma-4-E2B-it` scores the base model.
 
+We ran both commands once more with no Hugging Face token, from a clean export of this branch, on one H100 each in Halo's image. They scored 0.08 and 0.2906 again, seed for seed. The record is in `competition/neon_brass/v2/harness/batches/final_pick_record/repro_check/`.
+
 ## What it builds on
 
 <!-- To confirm with the participant (builds_on). -->
@@ -74,6 +76,11 @@ It needs one H100 and takes about 10 minutes. The same command with `--model goo
 - **Hardware.** Game results depend on latency: at laptop speed the same model makes far fewer decisions per game and wins less.
 - **GRPO.** Its 600-tick rollout reward barely moved in 50 steps.
 - **Regressions.** We ran no general-capability regression eval.
+
+## Platforms and agents
+
+- **Modal** ran the SFT stages v2e to v2g, the GRPO challenger, every game behind the results, the takeovers, the decision evals and the reproduce check. The writeup's "Platforms used" section has the details and the cost.
+- **Claude Code** was the coding agent: Opus 5.5 for the main sessions, with Fable 5.2 and Haiku 5.5 subagents. The trajectories, with secrets and email addresses removed, are at https://huggingface.co/datasets/akshayrakheja/neon-brass-halo-trajectories.
 
 ## Acknowledgment
 
