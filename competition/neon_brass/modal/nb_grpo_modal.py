@@ -95,7 +95,8 @@ image = (
         "'exec /opt/vllm-env/bin/python -m vllm.entrypoints.cli.main serve \"$@\"' "
         "> /usr/local/bin/vllm-serve && chmod +x /usr/local/bin/vllm-serve"
     )
-    .run_commands(f"python3 -c {shlex.quote(_GODOT_INSTALL)}")
+    # one line: a Dockerfile RUN cannot hold the script's newlines (the 2026-12-13 smoke build failed on them)
+    .run_commands(f"python3 -c {shlex.quote(_GODOT_INSTALL.strip().replace(chr(10), '; '))}")
     .env(
         {
             "PYTHONPATH": "/workspace",
