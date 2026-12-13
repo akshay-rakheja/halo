@@ -172,6 +172,8 @@ def _run(config: str, model: str, out: str, max_steps: int, lane_tar: str, lane_
     t0 = time.time()
     out_dir = f"/mnt/nb/outputs/{out}"
     os.makedirs(out_dir, exist_ok=True)
+    # the trainer refuses a non-empty output_dir, so it writes to out_dir/train (checkpoints at train/checkpoint-N);
+    # launch.json, logs/ and exit.json stay in out_dir (the 2026-12-13 smoke failed on this)
     logs = f"{out_dir}/logs"
     os.makedirs(logs, exist_ok=True)
     info = {"config": config, "model": model, "out": out_dir, "max_steps": max_steps, "lane_tar": lane_tar,
@@ -210,7 +212,7 @@ def _run(config: str, model: str, out: str, max_steps: int, lane_tar: str, lane_
                "PYTHONPATH": f"/workspace:{LANE}/harness/grpo_halo", "DIST_NCCL_TIMEOUT_MINUTES": "30"}
         cmd = (f"bash /overlay/job_entry.sh torchrun --nproc_per_node=1 competition/neon_brass/modal/train_nb_env_v2.py "
                f"{shlex.quote(config)} --model_name_or_path={shlex.quote(model)} --max_steps={int(max_steps)} "
-               f"--output_dir={shlex.quote(out_dir)} --rollout_server_url=http://localhost:8000 {extra}")
+               f"--output_dir={shlex.quote(out_dir + '/train')} --rollout_server_url=http://localhost:8000 {extra}")
         _log(cmd)
         with open(f"{logs}/trainer.log", "w") as tl:
             p = subprocess.Popen(["bash", "-lc", cmd], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
