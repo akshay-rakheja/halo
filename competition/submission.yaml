@@ -122,7 +122,7 @@ finetune:
   generated_with: ["local llama.cpp: akshayrakheja/neon-brass-gemma4-e2b-sft-v2d", "modal: akshayrakheja/neon-brass-gemma4-e2b-sft-v2f-c360"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python3 competition/neon_brass/halo_task/eval.py --model google/gemma-4-E2B-it --items hf://akshayrakheja/neon-brass-decision-eval:eval_v2.jsonl --seeds 0 1 2"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/akshayrakheja/neon-brass-decision-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/akshayrakheja_/status/2132275343130308730"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
