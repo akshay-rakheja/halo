@@ -94,3 +94,4 @@ Halo trained every stage. The game code, its scripted players, the data builders
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @akshay-rakheja, 2026-12-08
+- Rules read and accepted by: @rhdeck, 2026-12-13
