@@ -66,7 +66,14 @@ We ran both commands once more with no Hugging Face token, from a clean export o
 
 ## What it builds on
 
-<!-- To confirm with the participant (builds_on). -->
+- **google/gemma-4-E2B-it**: the base model (Gemma terms).
+- **Godot Engine 4.7.2**: the engine the game is built on (MIT).
+- **llama.cpp**: GGUF conversion and the inference server for every game (MIT).
+- **vLLM**: the rollout server of the GRPO challenger, from Halo's vLLM image (Apache-2.0).
+- **DAgger** (Ross, Gordon and Bagnell, AISTATS 2011): the method behind DAgger by takeover.
+- **GRPO** (Shao et al., DeepSeekMath, 2024): the method of the GRPO challenger.
+
+Halo trained every stage. The game code, its scripted players, the data builders, the eval and the training data are ours. The game's art and audio credits are in the game repo's ASSETS.md and are not part of this branch.
 
 ## Limits
 
